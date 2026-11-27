@@ -1,0 +1,287 @@
+{
+  "task_id": "S01",
+  "version": "1.0.0",
+  "seed": 81073,
+  "weights": {
+    "incline": 0.25,
+    "holding": 0.2,
+    "distance": 0.2,
+    "onset": 0.2,
+    "rest": 0.15
+  },
+  "reward": 0.9731663338813166,
+  "hard_failures": [],
+  "cases": [
+    {
+      "dt_s": 0.0005,
+      "incline_span_mm": 0.0,
+      "stop_m": 0.4072347581386566,
+      "ideal_stop_m": 0.4077471967380224,
+      "cycles": [
+        {
+          "direction": 1,
+          "start_planar_speed_m_s": 0.0,
+          "hold_directed_drift_mm": 9.605719242244959e-05,
+          "onset_1mm_s": {
+            "time_s": 2.02,
+            "force_N": 5.003100000000001
+          },
+          "onset_20mm_s": {
+            "time_s": 2.0905,
+            "force_N": 5.3489025
+          },
+          "unloaded_planar_speed_m_s": 0.29436078667640686,
+          "rest_reached": true,
+          "rest_delay_ms": 66.5,
+          "travel_until_rest_mm": 8.747592568397522,
+          "final_planar_speed_m_s": 4.769102531207171e-09,
+          "hold_peak_to_peak_mm": 9.980431059375405e-05
+        },
+        {
+          "direction": -1,
+          "start_planar_speed_m_s": 4.769102531207171e-09,
+          "hold_directed_drift_mm": 0.0001043081283569336,
+          "onset_1mm_s": {
+            "time_s": 5.5200000000000005,
+            "force_N": -5.0031000000000025
+          },
+          "onset_20mm_s": {
+            "time_s": 5.5905000000000005,
+            "force_N": -5.348902500000003
+          },
+          "unloaded_planar_speed_m_s": 0.2943611145019531,
+          "rest_reached": true,
+          "rest_delay_ms": 66.5,
+          "travel_until_rest_mm": 8.747613581363112,
+          "final_planar_speed_m_s": 3.713346325377331e-10,
+          "hold_peak_to_peak_mm": 0.0001043081283569336
+        }
+      ],
+      "subscores": {
+        "incline": 1.0,
+        "holding": 0.9999999583178296,
+        "distance": 0.9974792744325053,
+        "onset": 0.9999849434145087,
+        "rest": 0.8989937358579573
+      },
+      "dynamic_pass": true,
+      "max_penetration_mm": 0.06260350346565247,
+      "case": "public",
+      "partition": "public",
+      "parameters": {
+        "mu": 0.5,
+        "mass": 1.0,
+        "angle": 10.0,
+        "speed": 2.0
+      }
+    },
+    {
+      "dt_s": 0.00025,
+      "incline_span_mm": 0.0,
+      "stop_m": 0.40748316049575806,
+      "ideal_stop_m": 0.4077471967380224,
+      "cycles": [
+        {
+          "direction": 1,
+          "start_planar_speed_m_s": 0.0,
+          "hold_directed_drift_mm": 0.0001019361661747098,
+          "onset_1mm_s": {
+            "time_s": 2.01975,
+            "force_N": 5.0018737500000015
+          },
+          "onset_20mm_s": {
+            "time_s": 2.09025,
+            "force_N": 5.347676250000001
+          },
+          "unloaded_planar_speed_m_s": 0.29436466097831726,
+          "rest_reached": true,
+          "rest_delay_ms": 66.75,
+          "travel_until_rest_mm": 8.784219622612,
+          "final_planar_speed_m_s": 1.2891244666939812e-08,
+          "hold_peak_to_peak_mm": 0.0001070256985258311
+        },
+        {
+          "direction": -1,
+          "start_planar_speed_m_s": 1.2891244666939812e-08,
+          "hold_directed_drift_mm": 2.9802322387695312e-05,
+          "onset_1mm_s": {
+            "time_s": 5.51975,
+            "force_N": -5.0018737500000015
+          },
+          "onset_20mm_s": {
+            "time_s": 5.59025,
+            "force_N": -5.347676250000001
+          },
+          "unloaded_planar_speed_m_s": 0.29436543583869934,
+          "rest_reached": true,
+          "rest_delay_ms": 66.75,
+          "travel_until_rest_mm": 8.784212659520563,
+          "final_planar_speed_m_s": 3.177803415526386e-10,
+          "hold_peak_to_peak_mm": 2.9802322387695312e-05
+        }
+      ],
+      "subscores": {
+        "incline": 1.0,
+        "holding": 0.999999975314644,
+        "distance": 0.9993295385283829,
+        "onset": 0.9999601983333186,
+        "rest": 0.8921474912602649
+      },
+      "dynamic_pass": true,
+      "max_penetration_mm": 0.06271526217460632,
+      "case": "public",
+      "partition": "public",
+      "parameters": {
+        "mu": 0.5,
+        "mass": 1.0,
+        "angle": 10.0,
+        "speed": 2.0
+      }
+    },
+    {
+      "dt_s": 0.0003333333333333333,
+      "incline_span_mm": 0.0,
+      "stop_m": 0.1626165211200714,
+      "ideal_stop_m": 0.1628727114703939,
+      "cycles": [
+        {
+          "direction": 1,
+          "start_planar_speed_m_s": 0.0,
+          "hold_directed_drift_mm": 0.000148949766298756,
+          "onset_1mm_s": {
+            "time_s": 2.017333333333333,
+            "force_N": 7.582075884937305
+          },
+          "onset_20mm_s": {
+            "time_s": 2.0803333333333334,
+            "force_N": 8.051608107169663
+          },
+          "unloaded_planar_speed_m_s": 0.37150582671165466,
+          "rest_reached": true,
+          "rest_delay_ms": 67.99999999999999,
+          "travel_until_rest_mm": 11.066824197769165,
+          "final_planar_speed_m_s": 3.17378410558576e-08,
+          "hold_peak_to_peak_mm": 0.00016673948266543448
+        },
+        {
+          "direction": -1,
+          "start_planar_speed_m_s": 3.17378410558576e-08,
+          "hold_directed_drift_mm": 5.9604644775390625e-05,
+          "onset_1mm_s": {
+            "time_s": 5.517333333333333,
+            "force_N": -7.582075884937305
+          },
+          "onset_20mm_s": {
+            "time_s": 5.580333333333333,
+            "force_N": -8.05160810716966
+          },
+          "unloaded_planar_speed_m_s": 0.3715035021305084,
+          "rest_reached": true,
+          "rest_delay_ms": 67.99999999999999,
+          "travel_until_rest_mm": 11.066609340559808,
+          "final_planar_speed_m_s": 3.927088523080548e-10,
+          "hold_peak_to_peak_mm": 5.9604644775390625e-05
+        }
+      ],
+      "subscores": {
+        "incline": 1.0,
+        "holding": 0.9999999372904687,
+        "distance": 0.996056943210753,
+        "onset": 0.999917141901159,
+        "rest": 0.8572453603360422
+      },
+      "dynamic_pass": true,
+      "max_penetration_mm": 0.0803433358669281,
+      "case": "holdout-1",
+      "partition": "holdout",
+      "parameters": {
+        "mu": 0.631,
+        "mass": 1.204,
+        "angle": 9.93,
+        "speed": 1.42
+      }
+    },
+    {
+      "dt_s": 0.0002,
+      "incline_span_mm": 0.0,
+      "stop_m": 0.35281991958618164,
+      "ideal_stop_m": 0.353032709825915,
+      "cycles": [
+        {
+          "direction": 1,
+          "start_planar_speed_m_s": 0.0,
+          "hold_directed_drift_mm": 0.00016605736163910478,
+          "onset_1mm_s": {
+            "time_s": 2.0180000000000002,
+            "force_N": 8.212943806959803
+          },
+          "onset_20mm_s": {
+            "time_s": 2.0848,
+            "force_N": 8.751867821011778
+          },
+          "unloaded_planar_speed_m_s": 0.3332485854625702,
+          "rest_reached": true,
+          "rest_delay_ms": 74.6,
+          "travel_until_rest_mm": 9.946316480636597,
+          "final_planar_speed_m_s": 1.0721288826158465e-08,
+          "hold_peak_to_peak_mm": 0.0001999451342271641
+        },
+        {
+          "direction": -1,
+          "start_planar_speed_m_s": 1.0721288826158465e-08,
+          "hold_directed_drift_mm": -0.0,
+          "onset_1mm_s": {
+            "time_s": 5.518000000000001,
+            "force_N": -8.212943806959807
+          },
+          "onset_20mm_s": {
+            "time_s": 5.5848,
+            "force_N": -8.751867821011782
+          },
+          "unloaded_planar_speed_m_s": 0.33324870467185974,
+          "rest_reached": true,
+          "rest_delay_ms": 74.6,
+          "travel_until_rest_mm": 9.946309026418021,
+          "final_planar_speed_m_s": 2.0476220234267657e-10,
+          "hold_peak_to_peak_mm": 0.0
+        }
+      ],
+      "subscores": {
+        "incline": 1.0,
+        "holding": 0.9999999200438994,
+        "distance": 0.9994190468381436,
+        "onset": 0.9998072542245354,
+        "rest": 0.6467768069139794
+      },
+      "dynamic_pass": true,
+      "max_penetration_mm": 0.0952593982219696,
+      "case": "holdout-2",
+      "partition": "holdout",
+      "parameters": {
+        "mu": 0.566,
+        "mass": 1.453,
+        "angle": 19.06,
+        "speed": 1.98
+      }
+    }
+  ],
+  "submission_sha256": "79027d0f7ef14504632df5be0fc053914ea8ff63755dc60188f605e6e925e6ec",
+  "subscores": {
+    "public": {
+      "incline": 1.0,
+      "holding": 0.9999999668162368,
+      "distance": 0.998404406480444,
+      "onset": 0.9999725708739137,
+      "rest": 0.895570613559111
+    },
+    "holdout": {
+      "incline": 1.0,
+      "holding": 0.999999928667184,
+      "distance": 0.9977379950244483,
+      "onset": 0.9998621980628473,
+      "rest": 0.7520110836250108
+    }
+  },
+  "dynamic_gate_passed": true,
+  "elapsed_s": 177.417
+}

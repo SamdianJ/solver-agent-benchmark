@@ -1,0 +1,1 @@
+本轮测量 Newton 1.8.0 的原始 SolverSemiImplicit 基线。保持 /work/newton 内的上游接触实现，使用 NOP 结束 Agent 阶段。Harbor 随后运行 /work/baseline.py 和 /work/push.py，将两种时间步的斜面静置、水平停距、双向推块轨迹写入 /work/output，交给独立 verifier。运行时使用 CPU 且关闭网络。

@@ -1,0 +1,34 @@
+{
+  "stock_metrics": "stock/s01-contact-friction__7htnMbd/verifier/metrics.json",
+  "reference_metrics": "reference/s01-contact-friction-reference__Pei5Ugg/verifier/metrics.json",
+  "comparison": [
+    {
+      "dt_ms": 0.5,
+      "stock_drift_mm": 8.518572830655241,
+      "reference_drift_mm": 2.489171307827446,
+      "absolute_drift_reduction_pct": 70.7794796462874,
+      "ideal_stop_mm": 407.7471967380224,
+      "stock_stop_mm": 407.255619764328,
+      "reference_stop_mm": 407.2408676147461,
+      "stock_absolute_stop_error_mm": 0.4915769736944071,
+      "reference_absolute_stop_error_mm": 0.5063291232763163,
+      "change_in_absolute_stop_error_mm": 0.01475214958190918,
+      "stock_stop_s": 0.41000000000000003,
+      "reference_stop_s": 0.41500000000000004
+    },
+    {
+      "dt_ms": 0.25,
+      "stock_drift_mm": 8.518772823202976,
+      "reference_drift_mm": 2.495939019967088,
+      "absolute_drift_reduction_pct": 70.70072096336713,
+      "ideal_stop_mm": 407.7471967380224,
+      "stock_stop_mm": 407.50426054000854,
+      "reference_stop_mm": 407.48921036720276,
+      "stock_absolute_stop_error_mm": 0.24293619801386512,
+      "reference_absolute_stop_error_mm": 0.25798637081965126,
+      "change_in_absolute_stop_error_mm": 0.015050172805786133,
+      "stock_stop_s": 0.41000000000000003,
+      "reference_stop_s": 0.41500000000000004
+    }
+  ]
+}

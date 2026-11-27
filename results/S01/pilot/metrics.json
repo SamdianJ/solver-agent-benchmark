@@ -1,0 +1,78 @@
+{
+  "setup": {
+    "solver": "SolverSemiImplicit",
+    "device": "cpu",
+    "python": "3.12.16",
+    "newton": "1.8.0",
+    "warp": "1.19.0",
+    "numpy": "2.5.3",
+    "contact_kernel_sha256": "42543200c4fbc7fb1d352688659d63af489b234e7ecda09bf087749659dde21c",
+    "half_extents_m": [
+      0.1,
+      0.1,
+      0.05
+    ],
+    "mass_kg": 1.0,
+    "gravity_m_s2": 9.81,
+    "mu": 0.5,
+    "kf_Ns_m": 100.0,
+    "ke_N_m": 50000.0,
+    "kd_Ns_m": 100.0,
+    "ka_m": 0,
+    "incline_deg": 10,
+    "initial_horizontal_speed_m_s": 2,
+    "initial_normal_gap_m": 0.001,
+    "angular_damping": 0,
+    "settle_s": 0.5,
+    "measure_s": 2.0,
+    "sample_s": 0.005,
+    "dt_s": [
+      0.0005,
+      0.00025
+    ]
+  },
+  "rest_speed_m_s": 0.001,
+  "rest_hold_s": 0.1,
+  "measurements": [
+    {
+      "dt_s": 0.0005,
+      "incline": {
+        "drift_m": 0.008518572830655241,
+        "mean_downslope_speed_m_s": 0.0042592864153276205,
+        "terminal_downslope_speed_m_s": 0.004258410711350228,
+        "ideal_drift_m": 0.0,
+        "critical_angle_deg": 26.56505117707799
+      },
+      "horizontal": {
+        "stopped": true,
+        "stop_time_s": 0.41000000000000003,
+        "stop_distance_m": 0.407255619764328,
+        "ideal_stop_distance_m": 0.4077471967380224,
+        "relative_error_pct": -0.12055925279854662,
+        "final_displacement_m": 0.4072548747062683,
+        "terminal_planar_speed_m_s": 8.420419843751424e-08,
+        "last_100ms_mean_planar_speed_m_s": 5.2438474206242724e-08
+      }
+    },
+    {
+      "dt_s": 0.00025,
+      "incline": {
+        "drift_m": 0.008518772823202975,
+        "mean_downslope_speed_m_s": 0.004259386411601488,
+        "terminal_downslope_speed_m_s": 0.004259262503118546,
+        "ideal_drift_m": 0.0,
+        "critical_angle_deg": 26.56505117707799
+      },
+      "horizontal": {
+        "stopped": true,
+        "stop_time_s": 0.41000000000000003,
+        "stop_distance_m": 0.40750426054000854,
+        "ideal_stop_distance_m": 0.4077471967380224,
+        "relative_error_pct": -0.05958010256289503,
+        "final_displacement_m": 0.40750423073768616,
+        "terminal_planar_speed_m_s": 6.952322793687184e-09,
+        "last_100ms_mean_planar_speed_m_s": 1.4179018756675443e-08
+      }
+    }
+  ]
+}

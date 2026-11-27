@@ -1,0 +1,59 @@
+--- a/newton/_src/solvers/semi_implicit/kernels_contact.py
++++ b/newton/_src/solvers/semi_implicit/kernels_contact.py
+@@ -402,6 +402,7 @@
+     rigid_contact_damping: wp.array[float],
+     rigid_contact_friction_scale: wp.array[float],
+     force_in_world_frame: bool,
++    quartic_low_speed: bool,
+     body_f: wp.array[wp.spatial_vector],
+     tid: int,
+ ):
+@@ -530,6 +531,14 @@
+             slip_limit = friction_limit / kf
+             if speed_sq > slip_limit * slip_limit:
+                 ft = vt * (friction_limit / wp.sqrt(speed_sq))
++            elif quartic_low_speed:
++                # Below the Coulomb cap, F/Fmax = 1 - (1 - speed/slip_limit)^4.
++                # Factor out velocity to keep the force well defined at rest.
++                gain = 4.0 * kf
++                if speed_sq > 0.0:
++                    u = 1.0 - wp.sqrt(speed_sq) / slip_limit
++                    gain = kf * (1.0 + u) * (1.0 + u * u)
++                ft = gain * vt
+ 
+     f_total = n * (fn + fd) + ft
+     # f_total = n * (fn + fd)
+@@ -572,6 +581,7 @@
+     rigid_contact_damping: wp.array[float],
+     rigid_contact_friction_scale: wp.array[float],
+     force_in_world_frame: bool,
++    quartic_low_speed: bool,
+     body_f: wp.array[wp.spatial_vector],
+ ):
+     tid = wp.tid()
+@@ -601,6 +611,7 @@
+         rigid_contact_damping,
+         rigid_contact_friction_scale,
+         force_in_world_frame,
++        quartic_low_speed,
+         body_f,
+         tid,
+     )
+@@ -690,6 +701,7 @@
+                 contacts.rigid_contact_damping,
+                 contacts.rigid_contact_friction,
+                 force_in_world_frame,
++                True,  # quartic_low_speed for SolverSemiImplicit
+             ],
+             outputs=[body_f_out],
+             device=model.device,
+--- a/newton/_src/solvers/featherstone/solver_featherstone.py
++++ b/newton/_src/solvers/featherstone/solver_featherstone.py
+@@ -776,6 +776,7 @@
+                             contacts.rigid_contact_damping,
+                             contacts.rigid_contact_friction,
+                             False,
++                            False,  # quartic_low_speed
+                         ],
+                         outputs=[body_f],
+                         device=model.device,
