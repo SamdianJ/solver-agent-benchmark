@@ -1,0 +1,70 @@
+{
+  "coupled": {
+    "reward": 0.999402215765472,
+    "success": true,
+    "carry_clearance_mm": 94.7240843772888,
+    "transport_fraction": 0.9996074169811283,
+    "release_target_error_mm": 0.08618043431436696,
+    "release_settled": true,
+    "final_speed_mm_s": 0.0,
+    "hold_gap_mm": 33.16272795200348,
+    "opening_force_N": [
+      2.548094003221651,
+      2.5476298608095056
+    ],
+    "support_impulse_error_fraction": 2.6906723256239666e-07,
+    "peak_edge_strain": 0.1068529498843096,
+    "max_table_penetration_mm": 0.2898917198181361
+  },
+  "fine": {
+    "reward": 0.9997733681580299,
+    "success": true,
+    "carry_clearance_mm": 94.82007765769957,
+    "transport_fraction": 1.0001097885318664,
+    "release_target_error_mm": 0.03618490334269327,
+    "release_settled": true,
+    "final_speed_mm_s": 0.0,
+    "hold_gap_mm": 33.780116587877274,
+    "opening_force_N": [
+      2.616051439354931,
+      2.6155771105049253
+    ],
+    "support_impulse_error_fraction": 4.761960782368501e-07,
+    "peak_edge_strain": 0.06004384204776503,
+    "max_table_penetration_mm": 0.06202316284181775
+  },
+  "one-way": {
+    "reward": 0.0,
+    "success": false,
+    "carry_clearance_mm": 94.84558844566344,
+    "transport_fraction": 0.9815171219279207,
+    "release_target_error_mm": 1.6096881006038808,
+    "release_settled": true,
+    "final_speed_mm_s": 0.0,
+    "hold_gap_mm": 9.999999776482582,
+    "opening_force_N": [
+      0.0,
+      0.0
+    ],
+    "support_impulse_error_fraction": 0.9994140051076007,
+    "peak_edge_strain": 1.3078164737764824,
+    "max_table_penetration_mm": 5.91218924522402
+  },
+  "open": {
+    "reward": 0.1,
+    "success": false,
+    "carry_clearance_mm": -4.52995302380188e-06,
+    "transport_fraction": -2.836343930275223e-05,
+    "release_target_error_mm": 115.43724175898225,
+    "release_settled": true,
+    "final_speed_mm_s": 0.0,
+    "hold_gap_mm": 74.00000095367432,
+    "opening_force_N": [
+      0.0,
+      0.0
+    ],
+    "support_impulse_error_fraction": 1.0,
+    "peak_edge_strain": 0.005773846631492718,
+    "max_table_penetration_mm": 4.52995302380188e-06
+  }
+}

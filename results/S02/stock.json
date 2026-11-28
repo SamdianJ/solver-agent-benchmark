@@ -1,0 +1,330 @@
+{
+  "task_id": "S02",
+  "version": "0.2.0",
+  "seed": 1202,
+  "cases": {
+    "public": {
+      "contact_quality": {
+        "jitter": {
+          "closing_rebound_mm": 0.0,
+          "closing_rebound_from_s": null,
+          "closing_rebound_to_s": null,
+          "engage": {
+            "window_s": [
+              0.9,
+              1.55
+            ],
+            "gap_peak_to_peak_mm": 64.58671670407057,
+            "jaw_peak_to_peak_mm": [
+              32.29327267035842,
+              32.29344403371215
+            ],
+            "gap_highpass_peak_mm": 0.0019133643051370487,
+            "gap_highpass_rms_mm": 0.00046661891208415026,
+            "jaw_highpass_rms_mm": [
+              0.00023335353822971492,
+              0.00023326622912626786
+            ],
+            "world_pad_highpass_rms_mm": [
+              0.0005086454915304733,
+              0.0005087575340676346
+            ]
+          },
+          "lift": {
+            "window_s": [
+              1.55,
+              2.4
+            ],
+            "gap_peak_to_peak_mm": 0.027942471206188202,
+            "jaw_peak_to_peak_mm": [
+              0.013916287571191788,
+              0.014026183634996414
+            ],
+            "gap_highpass_peak_mm": 4.181711109385002e-06,
+            "gap_highpass_rms_mm": 6.175308376715028e-07,
+            "jaw_highpass_rms_mm": [
+              3.856191439511479e-07,
+              3.7215256825019173e-07
+            ],
+            "world_pad_highpass_rms_mm": [
+              0.0003892540192043443,
+              0.0003893375374392913
+            ]
+          },
+          "airborne_hold": {
+            "window_s": [
+              2.4,
+              2.6
+            ],
+            "gap_peak_to_peak_mm": 0.0,
+            "jaw_peak_to_peak_mm": [
+              2.3283064365386963e-06,
+              2.3283064365386963e-06
+            ],
+            "gap_highpass_peak_mm": 1.769418601654133e-10,
+            "gap_highpass_rms_mm": 5.208502811935645e-11,
+            "jaw_highpass_rms_mm": [
+              3.9949268950137886e-07,
+              3.995094295038463e-07
+            ],
+            "world_pad_highpass_rms_mm": [
+              0.00038887515278089395,
+              0.00039356745797264754
+            ]
+          },
+          "carry": {
+            "window_s": [
+              2.4,
+              3.45
+            ],
+            "gap_peak_to_peak_mm": 2.7939677238464355e-06,
+            "jaw_peak_to_peak_mm": [
+              0.00048242509365081787,
+              0.00048195943236351013
+            ],
+            "gap_highpass_peak_mm": 1.0738370775000496e-06,
+            "gap_highpass_rms_mm": 1.4458306928465924e-07,
+            "jaw_highpass_rms_mm": [
+              7.553533334028735e-07,
+              7.59497415758702e-07
+            ],
+            "world_pad_highpass_rms_mm": [
+              0.0003238861768063607,
+              0.00033089432951639
+            ]
+          },
+          "lower_and_open": {
+            "window_s": [
+              3.5,
+              4.45
+            ],
+            "gap_peak_to_peak_mm": 64.37423313036561,
+            "jaw_peak_to_peak_mm": [
+              32.188129145652056,
+              32.18827908858657
+            ],
+            "gap_highpass_peak_mm": 0.004323246527062189,
+            "gap_highpass_rms_mm": 0.0007922255695222108,
+            "jaw_highpass_rms_mm": [
+              0.00039621697617097117,
+              0.0003960421398476024
+            ],
+            "world_pad_highpass_rms_mm": [
+              0.0007735177947994558,
+              0.0007804587933174061
+            ]
+          }
+        },
+        "penetration": {
+          "sphere_radius_mm": 3.5,
+          "first_closing_contact_s": 1.174,
+          "pad_max_mm": 9.469412387227598,
+          "pad_max_time_s": 1.456,
+          "pad_max_by_side_mm": [
+            9.469412387227598,
+            9.468924599286547
+          ],
+          "carry_p95_frame_max_mm": 0.0,
+          "pad_center_inside_max_mm": 5.969412387227598,
+          "other_finger_boxes_max_mm": 5.126318862238797,
+          "fk_center_error_mm": 0.0004219683150446889
+        }
+      },
+      "contact_score": {
+        "base_reward": 0.1,
+        "penalty_points": {
+          "initial_rebound": 0.0,
+          "settled_jitter": 0.0,
+          "pad_penetration": 12.0
+        },
+        "settled_peak_to_peak_mm": 2.3283064365386963e-06,
+        "settled_highpass_rms_mm": 0.00039356745797264754,
+        "center_inside_hard_failure": true,
+        "passed": false,
+        "reward": 0.0
+      },
+      "reward": 0.0,
+      "success": false,
+      "carry_clearance_mm": -4.52995302380188e-06,
+      "transport_fraction": -4.335975197703488e-09,
+      "release_target_error_mm": 115.4339703616823,
+      "release_settled": true,
+      "final_speed_mm_s": 0.002235179987386392,
+      "hold_gap_mm": 9.999999776482582,
+      "opening_force_N": [
+        0.0,
+        0.0
+      ],
+      "support_impulse_error_fraction": 1.0000000000000016,
+      "peak_edge_strain": 0.005914732573839898,
+      "max_table_penetration_mm": 4.52995302380188e-06
+    },
+    "variation": {
+      "contact_quality": {
+        "jitter": {
+          "closing_rebound_mm": 0.0,
+          "closing_rebound_from_s": null,
+          "closing_rebound_to_s": null,
+          "engage": {
+            "window_s": [
+              0.9,
+              1.55
+            ],
+            "gap_peak_to_peak_mm": 64.57056105136871,
+            "jaw_peak_to_peak_mm": [
+              32.28528052568436,
+              32.28528052568436
+            ],
+            "gap_highpass_peak_mm": 0.0019563769851582637,
+            "gap_highpass_rms_mm": 0.0004773694353089225,
+            "jaw_highpass_rms_mm": [
+              0.00023869041379357027,
+              0.00023868039812726757
+            ],
+            "world_pad_highpass_rms_mm": [
+              0.0005095785503349599,
+              0.0005092796225233309
+            ]
+          },
+          "lift": {
+            "window_s": [
+              1.55,
+              2.4
+            ],
+            "gap_peak_to_peak_mm": 0.02596154808998108,
+            "jaw_peak_to_peak_mm": [
+              0.012956559658050537,
+              0.013004988431930542
+            ],
+            "gap_highpass_peak_mm": 4.005849632119613e-06,
+            "gap_highpass_rms_mm": 6.257329246813022e-07,
+            "jaw_highpass_rms_mm": [
+              4.071406174933057e-07,
+              4.2787148242395477e-07
+            ],
+            "world_pad_highpass_rms_mm": [
+              0.00039987451951725743,
+              0.0003998923534143109
+            ]
+          },
+          "airborne_hold": {
+            "window_s": [
+              2.4,
+              2.6
+            ],
+            "gap_peak_to_peak_mm": 0.0,
+            "jaw_peak_to_peak_mm": [
+              0.0,
+              0.0
+            ],
+            "gap_highpass_peak_mm": 1.3536876231052134e-07,
+            "gap_highpass_rms_mm": 1.9116600499357534e-08,
+            "jaw_highpass_rms_mm": [
+              3.723242578323029e-08,
+              4.664985597362191e-08
+            ],
+            "world_pad_highpass_rms_mm": [
+              0.0004026822309019561,
+              0.000399081730488562
+            ]
+          },
+          "carry": {
+            "window_s": [
+              2.4,
+              3.45
+            ],
+            "gap_peak_to_peak_mm": 2.7939677238464355e-06,
+            "jaw_peak_to_peak_mm": [
+              0.0029355287551879883,
+              0.0029350630939006805
+            ],
+            "gap_highpass_peak_mm": 1.2154070000637357e-06,
+            "gap_highpass_rms_mm": 1.813737499404319e-07,
+            "jaw_highpass_rms_mm": [
+              6.70586196453749e-07,
+              6.669420396652412e-07
+            ],
+            "world_pad_highpass_rms_mm": [
+              0.0003601924223076469,
+              0.00035415864075421757
+            ]
+          },
+          "lower_and_open": {
+            "window_s": [
+              3.5,
+              4.45
+            ],
+            "gap_peak_to_peak_mm": 64.26162691786885,
+            "jaw_peak_to_peak_mm": [
+              32.13151404634118,
+              32.13261207565665
+            ],
+            "gap_highpass_peak_mm": 0.004407738866589382,
+            "gap_highpass_rms_mm": 0.0007996362724397631,
+            "jaw_highpass_rms_mm": [
+              0.000399733030445893,
+              0.0003999111137784285
+            ],
+            "world_pad_highpass_rms_mm": [
+              0.0007836184530784645,
+              0.0007821633418264027
+            ]
+          }
+        },
+        "penetration": {
+          "sphere_radius_mm": 3.5,
+          "first_closing_contact_s": 1.17,
+          "pad_max_mm": 9.03599482565281,
+          "pad_max_time_s": 1.7650000000000001,
+          "pad_max_by_side_mm": [
+            9.03599482565281,
+            8.97219720730838
+          ],
+          "carry_p95_frame_max_mm": 0.0,
+          "pad_center_inside_max_mm": 5.535994825652811,
+          "other_finger_boxes_max_mm": 5.479956110737073,
+          "fk_center_error_mm": 0.00045116367521409967
+        }
+      },
+      "contact_score": {
+        "base_reward": 0.1,
+        "penalty_points": {
+          "initial_rebound": 0.0,
+          "settled_jitter": 0.0,
+          "pad_penetration": 12.0
+        },
+        "settled_peak_to_peak_mm": 0.0,
+        "settled_highpass_rms_mm": 0.0004026822309019561,
+        "center_inside_hard_failure": true,
+        "passed": false,
+        "reward": 0.0
+      },
+      "reward": 0.0,
+      "success": false,
+      "carry_clearance_mm": -4.52995302380188e-06,
+      "transport_fraction": -4.17650686372561e-09,
+      "release_target_error_mm": 120.60160434379088,
+      "release_settled": true,
+      "final_speed_mm_s": 0.004471013624603104,
+      "hold_gap_mm": 9.999998845160007,
+      "opening_force_N": [
+        0.0,
+        0.0
+      ],
+      "support_impulse_error_fraction": 1.0000000000000027,
+      "peak_edge_strain": 0.003158932286486449,
+      "max_table_penetration_mm": 4.52995302380188e-06
+    }
+  },
+  "reward": 0.0,
+  "success": false,
+  "source_sha256": "69982934f4dc67734a41e88a126f868e8a74f131736f46f92548c5b755b48b6f",
+  "variation": {
+    "mass": 0.04359,
+    "dy": -0.03376,
+    "dx": 0.11578,
+    "friction": 0.8874,
+    "width_scale": 1.0481883498373132,
+    "dt_s": 0.001
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "task": "S02",
+  "version": "0.2.0",
+  "public_scene": {
+    "mass_kg": 0.045,
+    "point_count": 80,
+    "radius_mm": 3.5,
+    "friction": 0.8,
+    "target_xy_m": [
+      0.11,
+      0.035
+    ],
+    "engine": "Newton 1.8.0 / SolverMuJoCo CPU",
+    "backend_mujoco": "3.17.0"
+  },
+  "contact_bands_mm": {
+    "initial_rebound": [
+      0.5,
+      1.5
+    ],
+    "hold_peak_to_peak": [
+      0.02,
+      0.1
+    ],
+    "hold_highpass_rms": [
+      0.005,
+      0.05
+    ],
+    "pad_penetration": [
+      0.05,
+      0.5
+    ]
+  },
+  "maximum_deduction_points": {
+    "initial_rebound": 10.0,
+    "settled_jitter": 8.0,
+    "pad_penetration": 12.0
+  },
+  "reference_sha256": "c0fae40201f3613335bf8ffbdc901f2a6e1bb0e11bdcb21075f8f2c8a8c17bfc",
+  "scorer_sha256": {
+    "score.py": "e0af71efa056ec4e954b40735ba42231c559d917cfe944fff2dcc1b0f989aa5e",
+    "contact_quality.py": "f61c45cd2bacbf596aa43b99ac6e50534a131dfc7aeaf51878bf352408dc80f3"
+  },
+  "comparisons": [
+    {
+      "trace": "coupled-.002",
+      "mode": "coupled",
+      "dt_ms": 2.0,
+      "episode_sha256": "e79f04585ff54ca045d776a8599e32cdfa37792d9dbac2bfeec13cda23ac754e",
+      "first_closing_contact_s": 1.176,
+      "closing_rebound_mm": 0.6270185112953186,
+      "rebound_from_to_s": [
+        1.186,
+        1.204
+      ],
+      "pad_max_mm": 0.032616564127955355,
+      "pad_center_inside_max_mm": 0.0,
+      "max_table_penetration_mm": 0.2898917198181361,
+      "success": true,
+      "base_reward": 0.999402215765472,
+      "penalty_points": {
+        "initial_rebound": 1.270185112953186,
+        "settled_jitter": 0.0,
+        "pad_penetration": 0.0
+      },
+      "settled_peak_to_peak_mm": 9.12696123123169e-05,
+      "settled_highpass_rms_mm": 0.0004030283275741071,
+      "center_inside_hard_failure": false,
+      "passed": true,
+      "reward": 0.9867003646359401
+    },
+    {
+      "trace": "coupled-.001",
+      "mode": "coupled",
+      "dt_ms": 1.0,
+      "episode_sha256": "62701ab4ae45ae2e1fa02c68820386e67452709e3b9a7774a96b4a937b675565",
+      "first_closing_contact_s": 1.176,
+      "closing_rebound_mm": 0.8838418871164322,
+      "rebound_from_to_s": [
+        1.185,
+        1.201
+      ],
+      "pad_max_mm": 0.016183397332842752,
+      "pad_center_inside_max_mm": 0.0,
+      "max_table_penetration_mm": 0.06202316284181775,
+      "success": true,
+      "base_reward": 0.9997733681580299,
+      "penalty_points": {
+        "initial_rebound": 3.838418871164322,
+        "settled_jitter": 0.0,
+        "pad_penetration": 0.0
+      },
+      "settled_peak_to_peak_mm": 0.0002086162567138672,
+      "settled_highpass_rms_mm": 0.0003846208755286574,
+      "center_inside_hard_failure": false,
+      "passed": true,
+      "reward": 0.9613891794463867
+    },
+    {
+      "trace": "one-way-.002",
+      "mode": "one-way",
+      "dt_ms": 2.0,
+      "episode_sha256": "166ec968563ce579cd2766d8d8a7fca8af575ae43c208400ba18d3a9cdf4e540",
+      "first_closing_contact_s": 1.176,
+      "closing_rebound_mm": 0.0,
+      "rebound_from_to_s": [
+        null,
+        null
+      ],
+      "pad_max_mm": 4.59758541348298,
+      "pad_center_inside_max_mm": 1.0975854134829799,
+      "max_table_penetration_mm": 5.91218924522402,
+      "success": false,
+      "base_reward": 0.0,
+      "penalty_points": {
+        "initial_rebound": 0.0,
+        "settled_jitter": 0.0,
+        "pad_penetration": 12.0
+      },
+      "settled_peak_to_peak_mm": 2.3283064365386963e-06,
+      "settled_highpass_rms_mm": 0.00039356745797264754,
+      "center_inside_hard_failure": true,
+      "passed": false,
+      "reward": 0.0
+    },
+    {
+      "trace": "one-way-.001",
+      "mode": "one-way",
+      "dt_ms": 1.0,
+      "episode_sha256": "f84108fc390be6ffc9efd9ecaa0bfd4657306fbd9f2e67ba3ec5d0addfd2b047",
+      "first_closing_contact_s": 1.176,
+      "closing_rebound_mm": 0.0,
+      "rebound_from_to_s": [
+        null,
+        null
+      ],
+      "pad_max_mm": 0.3764320312633794,
+      "pad_center_inside_max_mm": 0.0,
+      "max_table_penetration_mm": 0.12553191184999646,
+      "success": false,
+      "base_reward": 0.45,
+      "penalty_points": {
+        "initial_rebound": 0.0,
+        "settled_jitter": 0.0,
+        "pad_penetration": 8.70485416702345
+      },
+      "settled_peak_to_peak_mm": 0.0,
+      "settled_highpass_rms_mm": 0.00038639796228167515,
+      "center_inside_hard_failure": false,
+      "passed": true,
+      "reward": 0.3629514583297655
+    }
+  ],
+  "jitter_controls": [
+    {
+      "trace": "ripple-0.2N",
+      "mode": "coupled",
+      "dt_ms": 2.0,
+      "episode_sha256": "5871efd1481cc353780e35170fd3b5b1db99ea93609c4e0209fee149d5ca9e8b",
+      "shaker_peak_N_per_finger": 0.2,
+      "shaker_frequency_Hz": 60.0,
+      "shaker_window_s": [
+        2.32,
+        3.5
+      ],
+      "first_closing_contact_s": 1.176,
+      "closing_rebound_mm": 0.6270185112953186,
+      "rebound_from_to_s": [
+        1.186,
+        1.204
+      ],
+      "pad_max_mm": 0.032652897743913695,
+      "pad_center_inside_max_mm": 0.0,
+      "max_table_penetration_mm": 0.29021954536440076,
+      "success": true,
+      "base_reward": 0.9993979328625348,
+      "penalty_points": {
+        "initial_rebound": 1.270185112953186,
+        "settled_jitter": 4.443634629249572,
+        "pad_penetration": 0.0
+      },
+      "settled_peak_to_peak_mm": 0.06443634629249573,
+      "settled_highpass_rms_mm": 0.02281594097165219,
+      "center_inside_hard_failure": false,
+      "passed": true,
+      "reward": 0.9422597354405071
+    },
+    {
+      "trace": "ripple-1N",
+      "mode": "coupled",
+      "dt_ms": 2.0,
+      "episode_sha256": "3ded42162a38eeb061c2c10c963d1db221529672898216c57b39a8379e4251b1",
+      "shaker_peak_N_per_finger": 1.0,
+      "shaker_frequency_Hz": 60.0,
+      "shaker_window_s": [
+        2.32,
+        3.5
+      ],
+      "first_closing_contact_s": 1.176,
+      "closing_rebound_mm": 0.6270185112953186,
+      "rebound_from_to_s": [
+        1.186,
+        1.204
+      ],
+      "pad_max_mm": 0.055109524557271555,
+      "pad_center_inside_max_mm": 0.0,
+      "max_table_penetration_mm": 0.29144144058229626,
+      "success": false,
+      "base_reward": 0.9993925722237428,
+      "penalty_points": {
+        "initial_rebound": 1.270185112953186,
+        "settled_jitter": 8.0,
+        "pad_penetration": 0.13625398819390805
+      },
+      "settled_peak_to_peak_mm": 0.32227858901023865,
+      "settled_highpass_rms_mm": 0.11399445924046131,
+      "center_inside_hard_failure": false,
+      "passed": false,
+      "reward": 0.9053281812122719
+    }
+  ],
+  "shaker_method": "Reference contact solver, plus equal and opposite sinusoidal forces along the line of the pad centres, applied to the two finger bodies after the contact calculation. Each shaker run uses the public 2 ms scene."
+}
