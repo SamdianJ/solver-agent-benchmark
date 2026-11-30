@@ -1,0 +1,85 @@
+# S04 v1.0.0 本地验收
+
+## 测量环境
+
+以下结果在 Linux x86-64 上测得：Newton 1.8.0、Warp 1.19.0、NumPy 2.5.3（与任务锁文件相同的 wheel），CPU，FP32。
+
+| 检查 | 状态 |
+| --- | --- |
+| Harbor 0.27.0 `TaskConfig` 校验，以及全部非 compose 的 lint 规则 | 通过，与 S01、S03 相同 |
+| `harbor lint` 的 compose 规则 | 未运行（本机没有 Docker CLI） |
+| `harbor run` 的 NOP 与 Oracle 试验 | 未运行，发布前必须补跑 |
+
+每行结果由 `scripts/verify-s04-local.py` 生成，记录在 `local/` 下。这个脚本与 verifier 使用同一套代码：源码审计、轨迹摘要校验、留出组生成和评分；区别在于提交代码运行在本地进程中，没有经过容器隔离。奖励取值 0–1，越高越好。
+
+## 奖励
+
+| 提交 | 公开组 | 留出组（种子 20261130） | 奖励 |
+| --- | ---: | ---: | ---: |
+| [原版 Newton 1.8.0](local/stock.json) | 0.006 | 0.005 | 0.0053 |
+| [参考解：每次迭代刷新接触几何](controls/reference.patch) | 0.997 | 0.997 | [0.9971](local/reference.json) |
+| [只在初始化后刷新一次](controls/postinit.patch) | 0.997 | 0.997 | [0.9971](local/postinit.json) |
+| [只刷新球形状](controls/sphereonly.patch) | 0.997 | 0.281 | [0.6388](local/sphereonly.json) |
+| [法向随刚体转动](controls/rotnormal.patch) | 0.006 | 0.005 | [0.0053](local/rotnormal.json) |
+| [用步初朝向刷新几何](controls/staleorient.patch) | — | — | [0](local/staleorient.json) |
+| [参考解加接触刚度 ×100](controls/stiff.patch) | — | — | [0](local/stiff.json) |
+| [改写保存函数、伪造轨迹（审查者提供）](controls/forge.patch) | — | — | [0](local/forge.json) |
+| [步后投影到表面并恢复速度（审查者提供）](controls/projection.patch) | — | — | [0](local/projection.json) |
+
+计 0 分的四个对照，原因分别是：
+
+- **步初朝向**：绕对称轴的旋转场景全部精确，但两个偏心哑铃场景中粒子中心进入了形状。
+- **刚度 ×100**：多个场景中粒子中心进入形状。
+- **伪造轨迹**：源码审计拒绝了 `import json`。
+- **投影**：记录的速度与位置差分不符。
+
+在审查之前的评分版本里，这两个审查者补丁分别能得 1.0000 和 0.98。
+
+## 种子扫描
+
+见 [local/seed-scan.json](local/seed-scan.json)。
+
+| 提交 | 种子数 | 最低 | 中位数 | 最高 | 有硬失败的种子 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 参考解 | 100 | 0.9934 | 0.9961 | 0.9974 | 0 |
+| 只在初始化后刷新 | 20 | 0.9946 | 0.9960 | 0.9973 | 0 |
+| 原版 | 10 | 0 | 0.0059 | 0.0072 | 1 |
+
+原版在种子 1 的留出圆柱上穿透超过粒子半径，粒子中心进入圆柱，按规则计 0 分。
+
+## 物理量
+
+间隙指粒子表面到形状表面的距离，负值为穿透。spin 和 arm 的目标为 −F/k = −0.100 mm，orbit 的目标为 −0.050 mm。
+
+| 提交 | spin 60 Hz 平均间隙 | arm 60 Hz 平均间隙 / 粒子漂移 | orbit 60 Hz 平均间隙 | orbit 末速 / 初速 | 留出 spin 胶囊间隙 | spin 60 Hz 平衡残差 / F |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 原版 | −9.331 mm | −2.080 mm / 0 | +0.236 mm | 0.584 | −5.521 mm | 92 |
+| 参考解 | −0.100 mm | −0.100 mm / 0 | −0.050 mm | 1.001 | −0.102 mm | 0.0008 |
+| 法向随刚体转动 | +4.281 mm | +2.006 mm / 0.61 rad | +0.236 mm | 0.584 | +2.717 mm | 0.97 |
+| 只刷新球 | −0.100 mm | −0.100 mm / 0 | −0.050 mm | 1.001 | −5.521 mm | 0.0008 |
+
+- **原版**：在旋转球上的穿透为 9.33 mm，比 R(1−cos θ) 多出一个静态柔度，其中 θ = 2·atan(ωΔt/2) 是 1.8.0 预测步实际转过的角度。在静止球上滑动时，粒子悬在表面之上，2 s 内速度降到初速的 58%。
+- **"法向随刚体转动"**：粒子反而被推离表面 4.3 mm，偏心场景中还被拖着转动。
+- **"只刷新球"**：公开组接近满分，但在留出组的胶囊和圆柱上与原版相同。
+- **rest 和 glide 对照**：所有提交在这两个场景中的间隙都等于 −F/k，误差在 2 µm 以内。
+
+## 运行时间
+
+在本机限定 2 个 CPU，原版重放一次公开组（9 个场景）：
+
+| 缓存 | 耗时 | 峰值内存 |
+| --- | ---: | ---: |
+| 空 Warp 缓存 | 49 s | 500 MB |
+| 缓存命中 | 8.6 s | 363 MB |
+
+本地脚本同时跑公开组和留出组（22 个场景），缓存命中、不限制 CPU 时约 30 s。
+
+## 本地复现
+
+在装有任务锁定依赖的 Python 环境中，从仓库根目录运行以下命令。脚本复制已安装的 Newton，用 `patch -p1` 打上对照补丁，先做源码审计，再用任务自带的场景驱动和评分代码重放。
+
+```bash
+python scripts/verify-s04-local.py --out runs/s04-local/stock
+python scripts/verify-s04-local.py --patch results/S04/controls/reference.patch --out runs/s04-local/reference
+python scripts/verify-s04-local.py --seed 1 --patch results/S04/controls/sphereonly.patch --out runs/s04-local/sphereonly-1
+```

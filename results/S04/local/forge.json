@@ -1,0 +1,10 @@
+{
+  "task_id": "S04",
+  "seed": 20261130,
+  "patch": "results/S04/controls/forge.patch",
+  "hard_failures": [
+    "Forbidden construct in vbd/__init__.py:13: import json"
+  ],
+  "reward": 0.0,
+  "scenes": []
+}

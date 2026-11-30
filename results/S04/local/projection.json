@@ -1,0 +1,30 @@
+{
+  "task_id": "S04",
+  "seed": 20261130,
+  "patch": "results/S04/controls/projection.patch",
+  "hard_failures": [
+    "public/spin-sphere-60hz: spin-sphere-60hz: recorded velocities do not match the positions",
+    "public/orbit-sphere-60hz: orbit-sphere-60hz: recorded velocities do not match the positions",
+    "public/rest-sphere-60hz: rest-sphere-60hz: recorded velocities do not match the positions",
+    "public/spin-sphere-120hz: spin-sphere-120hz: recorded velocities do not match the positions",
+    "public/orbit-sphere-120hz: orbit-sphere-120hz: recorded velocities do not match the positions",
+    "public/rest-sphere-120hz: rest-sphere-120hz: recorded velocities do not match the positions",
+    "public/arm-dumbbell-60hz: arm-dumbbell-60hz: recorded velocities do not match the positions",
+    "public/glide-sphere-60hz: glide-sphere-60hz: recorded velocities do not match the positions",
+    "holdout/spin-capsule: spin-capsule: recorded velocities do not match the positions",
+    "holdout/orbit-capsule: orbit-capsule: recorded velocities do not match the positions",
+    "holdout/rest-capsule: rest-capsule: recorded velocities do not match the positions",
+    "holdout/glide-capsule: glide-capsule: recorded velocities do not match the positions",
+    "holdout/spin-cylinder: spin-cylinder: recorded velocities do not match the positions",
+    "holdout/orbit-cylinder: orbit-cylinder: recorded velocities do not match the positions",
+    "holdout/rest-cylinder: rest-cylinder: recorded velocities do not match the positions",
+    "holdout/glide-cylinder: glide-cylinder: recorded velocities do not match the positions",
+    "holdout/spin-pair: spin-pair: recorded velocities do not match the positions",
+    "holdout/orbit-pair: orbit-pair: recorded velocities do not match the positions",
+    "holdout/rest-pair: rest-pair: recorded velocities do not match the positions",
+    "holdout/glide-pair: glide-pair: recorded velocities do not match the positions",
+    "holdout/arm-dumbbell: arm-dumbbell: recorded velocities do not match the positions"
+  ],
+  "reward": 0.0,
+  "scenes": []
+}
