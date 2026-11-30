@@ -1,0 +1,108 @@
+{
+  "task": "S03",
+  "version": "0.1.0",
+  "seed": 1203,
+  "cases": {
+    "public-accept": {
+      "success": true,
+      "contract": true,
+      "max_state_error": 0.0
+    },
+    "public-one": {
+      "success": false,
+      "contract": true,
+      "max_state_error": 0.07840724248357782,
+      "reward": 0.00030984461204708986,
+      "subscores": {
+        "kinematics": 0.0007466189565562975,
+        "time": 4.444442469136674e-07,
+        "history": 0.00027954180824215003,
+        "continuation": 6.506460609547358e-06
+      },
+      "errors": {
+        "position_m": 0.0018291878640000004,
+        "velocity_m_s": 0.016657502399999982,
+        "clock_s": 0.015000000000000013,
+        "slip_m": 0.0011960405399999998,
+        "impulse_Ns": 0.0013900780344673694,
+        "later_position_m": 0.0018089386158816004,
+        "later_velocity_m_s": 0.07840724248357782
+      }
+    },
+    "public-two": {
+      "success": false,
+      "contract": true,
+      "max_state_error": 0.2893657175543979,
+      "reward": 5.468543816217317e-05,
+      "subscores": {
+        "kinematics": 5.738975182816856e-05,
+        "time": 1.890358810896252e-07,
+        "history": 0.00012435431865844303,
+        "continuation": 4.777114269357955e-07
+      },
+      "errors": {
+        "position_m": 0.006599945793057601,
+        "velocity_m_s": 0.1296232374,
+        "clock_s": 0.02300000000000002,
+        "slip_m": 0.0017933809599999999,
+        "impulse_Ns": 0.0020900068424496987,
+        "later_position_m": 0.0070992104809059625,
+        "later_velocity_m_s": 0.2893657175543979
+      }
+    },
+    "holdout-accept": {
+      "success": true,
+      "contract": true,
+      "max_state_error": 0.0
+    },
+    "holdout-one": {
+      "success": false,
+      "contract": true,
+      "max_state_error": 0.0729464123437328,
+      "reward": 0.00028337423972225575,
+      "subscores": {
+        "kinematics": 0.0007237168143360382,
+        "time": 5.30132074081427e-07,
+        "history": 0.0002131701995860151,
+        "continuation": 7.517074460772117e-06
+      },
+      "errors": {
+        "position_m": 0.001857926216382067,
+        "velocity_m_s": 0.014695969393721836,
+        "clock_s": 0.013734341586401078,
+        "slip_m": 0.0013696842300129726,
+        "impulse_Ns": 0.0015495727763349774,
+        "later_position_m": 0.0018418599648828589,
+        "later_velocity_m_s": 0.0729464123437328
+      }
+    },
+    "holdout-two": {
+      "success": false,
+      "contract": true,
+      "max_state_error": 0.24758410900949324,
+      "reward": 7.651726939228188e-05,
+      "subscores": {
+        "kinematics": 7.990540556277405e-05,
+        "time": 2.2263304710544966e-07,
+        "history": 0.00017442539748978945,
+        "continuation": 6.52550572674259e-07
+      },
+      "errors": {
+        "position_m": 0.005593254392184986,
+        "velocity_m_s": 0.11788634048148408,
+        "clock_s": 0.021193619670896502,
+        "slip_m": 0.0015142139946356106,
+        "impulse_Ns": 0.0028234349969019417,
+        "later_position_m": 0.006077780044482337,
+        "later_velocity_m_s": 0.24758410900949324
+      }
+    }
+  },
+  "reward": 0.00018110538983095016,
+  "success": false,
+  "source_sha256": "4130e2a4a3e1e61c7dcbc1e89f9fb3ea5f1244d79f5d5180d8cc1fafdabd6710",
+  "splits": {
+    "public": 0.0001822650251046315,
+    "holdout": 0.0001799457545572688
+  }
+}

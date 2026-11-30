@@ -6,6 +6,7 @@
 | --- | --- | --- | --- |
 | S01 | Newton 1.8.0 · SolverSemiImplicit · Warp CPU | 2 CPU、2 GiB、agent 60 分钟 | [任务卡与评分](tasks/S01/README.md) · [验收结果](results/S01/README.md) |
 | S02 | Newton 1.8.0 · SolverMuJoCo · XPBD 点云 | 2 CPU、2 GiB、agent 60 分钟 | [任务卡与评分](tasks/S02/README.md) · [抓放结果](results/S02/README.md) |
+| S03 | NumPy · 二维滑块与摩擦接触 | 2 CPU、2 GiB、agent 60 分钟 | [失败步回滚](tasks/S03/README.md) · [四种回滚实现的验收结果](results/S03/README.md) |
 
 ## 开始运行
 
