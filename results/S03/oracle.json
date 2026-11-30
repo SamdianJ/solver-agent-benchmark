@@ -1,0 +1,108 @@
+{
+  "task": "S03",
+  "version": "0.1.0",
+  "seed": 1203,
+  "cases": {
+    "public-accept": {
+      "success": true,
+      "contract": true,
+      "max_state_error": 0.0
+    },
+    "public-one": {
+      "success": true,
+      "contract": true,
+      "max_state_error": 0.0,
+      "reward": 1.0,
+      "subscores": {
+        "kinematics": 1.0,
+        "time": 1.0,
+        "history": 1.0,
+        "continuation": 1.0
+      },
+      "errors": {
+        "position_m": 0.0,
+        "velocity_m_s": 0.0,
+        "clock_s": 0.0,
+        "slip_m": 0.0,
+        "impulse_Ns": 0.0,
+        "later_position_m": 0.0,
+        "later_velocity_m_s": 0.0
+      }
+    },
+    "public-two": {
+      "success": true,
+      "contract": true,
+      "max_state_error": 0.0,
+      "reward": 1.0,
+      "subscores": {
+        "kinematics": 1.0,
+        "time": 1.0,
+        "history": 1.0,
+        "continuation": 1.0
+      },
+      "errors": {
+        "position_m": 0.0,
+        "velocity_m_s": 0.0,
+        "clock_s": 0.0,
+        "slip_m": 0.0,
+        "impulse_Ns": 0.0,
+        "later_position_m": 0.0,
+        "later_velocity_m_s": 0.0
+      }
+    },
+    "holdout-accept": {
+      "success": true,
+      "contract": true,
+      "max_state_error": 0.0
+    },
+    "holdout-one": {
+      "success": true,
+      "contract": true,
+      "max_state_error": 0.0,
+      "reward": 1.0,
+      "subscores": {
+        "kinematics": 1.0,
+        "time": 1.0,
+        "history": 1.0,
+        "continuation": 1.0
+      },
+      "errors": {
+        "position_m": 0.0,
+        "velocity_m_s": 0.0,
+        "clock_s": 0.0,
+        "slip_m": 0.0,
+        "impulse_Ns": 0.0,
+        "later_position_m": 0.0,
+        "later_velocity_m_s": 0.0
+      }
+    },
+    "holdout-two": {
+      "success": true,
+      "contract": true,
+      "max_state_error": 0.0,
+      "reward": 1.0,
+      "subscores": {
+        "kinematics": 1.0,
+        "time": 1.0,
+        "history": 1.0,
+        "continuation": 1.0
+      },
+      "errors": {
+        "position_m": 0.0,
+        "velocity_m_s": 0.0,
+        "clock_s": 0.0,
+        "slip_m": 0.0,
+        "impulse_Ns": 0.0,
+        "later_position_m": 0.0,
+        "later_velocity_m_s": 0.0
+      }
+    }
+  },
+  "reward": 1.0,
+  "success": true,
+  "source_sha256": "ad866e317f7683b1fdfa5d7c85014c7cd0a06355e2a4d0a7938102f161c48ea1",
+  "splits": {
+    "public": 1.0,
+    "holdout": 1.0
+  }
+}

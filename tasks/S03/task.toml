@@ -1,0 +1,34 @@
+schema_version = "1.4"
+artifacts = ["/submission/bundle.json"]
+
+[task]
+name = "solver/s03"
+version = "0.1.0"
+description = "Repair rejected-step rollback in a NumPy 2D frictional contact solver."
+keywords = ["numpy", "contact", "rollback", "state-history"]
+
+[agent]
+user = "solver"
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 2048
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 180.0
+
+[verifier.env]
+S03_SEED = "${S03_SEED:-1203}"
+
+[[verifier.collect]]
+command = "python -I /opt/s03/collect.py"
+user = "solver"
+timeout_sec = 30.0
+
+[verifier.environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 2048
