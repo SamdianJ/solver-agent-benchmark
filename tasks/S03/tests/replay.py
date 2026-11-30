@@ -40,15 +40,19 @@ def run(case):
     rows = []
     for dt, _ in schedule(case):
         calls = []
+        decision = None
 
         def checked(trial_state, step):
+            nonlocal decision
             calls.append(float(step))
-            return model.advance(trial_state, step, contact)
+            decision = model.advance(trial_state, step, contact)
+            return decision
 
         accepted = attempt(state, dt, checked)
         bound = all(a is b for a, b in zip(buffers, (state.q, state.v, state.slip)))
         guards = all(a.base is None or np.all(a.base[1::2] == 17.0) for a in buffers)
-        valid = isinstance(accepted, (bool, np.bool_)) and bound and guards and calls == [dt]
+        matches = isinstance(accepted, (bool, np.bool_)) and accepted == decision
+        valid = matches and bound and guards and calls == [dt]
         rows.append({"state": observe(state), "accepted": bool(accepted), "valid": bool(valid)})
     return rows
 

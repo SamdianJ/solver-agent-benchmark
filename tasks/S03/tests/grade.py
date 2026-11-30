@@ -19,7 +19,8 @@ LOG = Path("/logs/verifier")
 
 def install(code):
     source = Path("/submission/bundle.json")
-    if source.is_symlink() or not source.is_file() or source.stat().st_size > 100_000:
+    # Escaped JSON can use six bytes per source byte, plus the fixed model and keys.
+    if source.is_symlink() or not source.is_file() or source.stat().st_size > 400_000:
         raise ValueError("Invalid submission")
     bundle = json.loads(source.read_bytes())
     if set(bundle) != {"model.py", "stepper.py"}:
@@ -27,7 +28,7 @@ def install(code):
     physics = bundle["model.py"].encode()
     if hashlib.sha256(physics).hexdigest() != (HERE / "public.sha256").read_text().split()[0]:
         raise ValueError("Fixed contact model changed")
-    candidate = bundle["stepper.py"].encode()
+    candidate = bundle["stepper.py"].encode("utf-8", errors="surrogateescape")
     if len(candidate) > 64_000:
         raise ValueError("Submission too large")
     (code / "model.py").write_bytes(physics)
