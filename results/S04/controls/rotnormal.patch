@@ -1,0 +1,24 @@
+--- a/newton/_src/solvers/vbd/rigid_vbd_kernels.py
++++ b/newton/_src/solvers/vbd/rigid_vbd_kernels.py
+@@ -2214,6 +2214,12 @@
+ 
+     bx = wp.transform_point(X_wb, contact_body_pos[contact_index])
+     n = contact_normal[contact_index]
++    # SAB-PATCH V3a: carry the detection-time normal with the body rotation since detection
++    if body_q_prev and body_index >= 0:
++        n = wp.quat_rotate(
++            wp.transform_get_rotation(X_wb),
++            wp.quat_rotate_inv(wp.transform_get_rotation(body_q_prev[body_index]), n),
++        )
+ 
+     margin = shape_margin[shape_index] if shape_margin.shape[0] > 0 else 0.0
+     distance = wp.dot(n, particle_pos - bx)
+@@ -6063,6 +6069,8 @@
+             cp_local = body_particle_contact_body_pos[contact_idx]
+             cp_world = wp.transform_point(X_wb, cp_local)
+             n = body_particle_contact_normal[contact_idx]
++            # SAB-PATCH V3a
++            n = wp.quat_rotate(wp.transform_get_rotation(X_wb), wp.quat_rotate_inv(wp.transform_get_rotation(X_wb_prev), n))
+             radius = particle_radius[particle_idx]
+             s_idx = body_particle_contact_shape[contact_idx]
+             margin = shape_margin[s_idx] if s_idx >= 0 and shape_margin.shape[0] > 0 else 0.0

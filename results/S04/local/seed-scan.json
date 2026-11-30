@@ -1,0 +1,816 @@
+{
+ "description": "scripts/verify-s04-local.py over holdout seeds; local CPU, not Harbor",
+ "runs": {
+  "postinit": {
+   "1": {
+    "reward": 0.995674,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.994432
+   },
+   "10": {
+    "reward": 0.996623,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.996331
+   },
+   "11": {
+    "reward": 0.994717,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.992518
+   },
+   "12": {
+    "reward": 0.994566,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.992216
+   },
+   "13": {
+    "reward": 0.996407,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.995899
+   },
+   "14": {
+    "reward": 0.997074,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.997233
+   },
+   "15": {
+    "reward": 0.996627,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.996339
+   },
+   "16": {
+    "reward": 0.996104,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.995292
+   },
+   "17": {
+    "reward": 0.996008,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.995101
+   },
+   "18": {
+    "reward": 0.996005,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.995095
+   },
+   "19": {
+    "reward": 0.997332,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.997749
+   },
+   "2": {
+    "reward": 0.995583,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.994249
+   },
+   "20": {
+    "reward": 0.995998,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.995081
+   },
+   "3": {
+    "reward": 0.995773,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.994629
+   },
+   "4": {
+    "reward": 0.995963,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.995009
+   },
+   "5": {
+    "reward": 0.996673,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.996431
+   },
+   "6": {
+    "reward": 0.996045,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.995174
+   },
+   "7": {
+    "reward": 0.995809,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.994701
+   },
+   "8": {
+    "reward": 0.996042,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.995168
+   },
+   "9": {
+    "reward": 0.996369,
+    "hard_failures": [],
+    "public": 0.996916,
+    "holdout": 0.995822
+   }
+  },
+  "reference": {
+   "1": {
+    "reward": 0.995661,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994388
+   },
+   "10": {
+    "reward": 0.996626,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996317
+   },
+   "100": {
+    "reward": 0.996452,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.99597
+   },
+   "11": {
+    "reward": 0.994783,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.992631
+   },
+   "12": {
+    "reward": 0.994691,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.992446
+   },
+   "13": {
+    "reward": 0.996449,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995962
+   },
+   "14": {
+    "reward": 0.997046,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.997157
+   },
+   "15": {
+    "reward": 0.996648,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.99636
+   },
+   "16": {
+    "reward": 0.996115,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995296
+   },
+   "17": {
+    "reward": 0.996013,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995091
+   },
+   "18": {
+    "reward": 0.996002,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995069
+   },
+   "19": {
+    "reward": 0.997358,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.997781
+   },
+   "2": {
+    "reward": 0.995579,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994224
+   },
+   "20": {
+    "reward": 0.996012,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995088
+   },
+   "21": {
+    "reward": 0.996723,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.99651
+   },
+   "22": {
+    "reward": 0.99634,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995745
+   },
+   "23": {
+    "reward": 0.995494,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994053
+   },
+   "24": {
+    "reward": 0.996527,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996118
+   },
+   "25": {
+    "reward": 0.996028,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995121
+   },
+   "26": {
+    "reward": 0.99647,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996005
+   },
+   "27": {
+    "reward": 0.996665,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996394
+   },
+   "28": {
+    "reward": 0.995309,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.993684
+   },
+   "29": {
+    "reward": 0.996362,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995789
+   },
+   "3": {
+    "reward": 0.99581,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994686
+   },
+   "30": {
+    "reward": 0.996774,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996612
+   },
+   "31": {
+    "reward": 0.995942,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.99495
+   },
+   "32": {
+    "reward": 0.995646,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994357
+   },
+   "33": {
+    "reward": 0.99679,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996645
+   },
+   "34": {
+    "reward": 0.996343,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995751
+   },
+   "35": {
+    "reward": 0.996616,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996297
+   },
+   "36": {
+    "reward": 0.996702,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.99647
+   },
+   "37": {
+    "reward": 0.994946,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.992957
+   },
+   "38": {
+    "reward": 0.995437,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.99394
+   },
+   "39": {
+    "reward": 0.996661,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996388
+   },
+   "4": {
+    "reward": 0.995963,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994991
+   },
+   "40": {
+    "reward": 0.99549,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994044
+   },
+   "41": {
+    "reward": 0.99661,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996286
+   },
+   "42": {
+    "reward": 0.9956,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994265
+   },
+   "43": {
+    "reward": 0.995868,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994802
+   },
+   "44": {
+    "reward": 0.996314,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995693
+   },
+   "45": {
+    "reward": 0.996355,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995776
+   },
+   "46": {
+    "reward": 0.995766,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994597
+   },
+   "47": {
+    "reward": 0.995858,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994782
+   },
+   "48": {
+    "reward": 0.995778,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994621
+   },
+   "49": {
+    "reward": 0.99583,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994724
+   },
+   "5": {
+    "reward": 0.996565,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996195
+   },
+   "50": {
+    "reward": 0.995378,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.993821
+   },
+   "51": {
+    "reward": 0.995962,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994989
+   },
+   "52": {
+    "reward": 0.994338,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.991741
+   },
+   "53": {
+    "reward": 0.99492,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.992904
+   },
+   "54": {
+    "reward": 0.996188,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995441
+   },
+   "55": {
+    "reward": 0.996938,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996941
+   },
+   "56": {
+    "reward": 0.995732,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994529
+   },
+   "57": {
+    "reward": 0.996235,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995536
+   },
+   "58": {
+    "reward": 0.996191,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995447
+   },
+   "59": {
+    "reward": 0.99553,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994125
+   },
+   "6": {
+    "reward": 0.99604,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995145
+   },
+   "60": {
+    "reward": 0.996028,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995122
+   },
+   "61": {
+    "reward": 0.994371,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.991808
+   },
+   "62": {
+    "reward": 0.994038,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.99114
+   },
+   "63": {
+    "reward": 0.996264,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995593
+   },
+   "64": {
+    "reward": 0.996921,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996906
+   },
+   "65": {
+    "reward": 0.994972,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.993009
+   },
+   "66": {
+    "reward": 0.995655,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994374
+   },
+   "67": {
+    "reward": 0.996865,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996795
+   },
+   "68": {
+    "reward": 0.996436,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995936
+   },
+   "69": {
+    "reward": 0.994943,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.992951
+   },
+   "7": {
+    "reward": 0.995876,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994816
+   },
+   "70": {
+    "reward": 0.993369,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.989803
+   },
+   "71": {
+    "reward": 0.996514,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996093
+   },
+   "72": {
+    "reward": 0.996103,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995271
+   },
+   "73": {
+    "reward": 0.994972,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.993009
+   },
+   "74": {
+    "reward": 0.996057,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995179
+   },
+   "75": {
+    "reward": 0.996627,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996318
+   },
+   "76": {
+    "reward": 0.996231,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995527
+   },
+   "77": {
+    "reward": 0.997056,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.997178
+   },
+   "78": {
+    "reward": 0.995555,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994176
+   },
+   "79": {
+    "reward": 0.994873,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.992812
+   },
+   "8": {
+    "reward": 0.99608,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995224
+   },
+   "80": {
+    "reward": 0.995793,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.994652
+   },
+   "81": {
+    "reward": 0.996119,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995303
+   },
+   "82": {
+    "reward": 0.996619,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996304
+   },
+   "83": {
+    "reward": 0.99625,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995565
+   },
+   "84": {
+    "reward": 0.995989,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995044
+   },
+   "85": {
+    "reward": 0.997202,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.997469
+   },
+   "86": {
+    "reward": 0.994914,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.992893
+   },
+   "87": {
+    "reward": 0.996156,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995377
+   },
+   "88": {
+    "reward": 0.995212,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.993489
+   },
+   "89": {
+    "reward": 0.997165,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.997395
+   },
+   "9": {
+    "reward": 0.996295,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995655
+   },
+   "90": {
+    "reward": 0.996596,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996257
+   },
+   "91": {
+    "reward": 0.996154,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995374
+   },
+   "92": {
+    "reward": 0.995998,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.99506
+   },
+   "93": {
+    "reward": 0.99612,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995305
+   },
+   "94": {
+    "reward": 0.995976,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995017
+   },
+   "95": {
+    "reward": 0.996333,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.995732
+   },
+   "96": {
+    "reward": 0.996804,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996673
+   },
+   "97": {
+    "reward": 0.996656,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996377
+   },
+   "98": {
+    "reward": 0.996774,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.996613
+   },
+   "99": {
+    "reward": 0.996673,
+    "hard_failures": [],
+    "public": 0.996935,
+    "holdout": 0.99641
+   }
+  },
+  "stock": {
+   "1": {
+    "reward": 0.0,
+    "hard_failures": [
+     "holdout/spin-cylinder: spin-cylinder: particle centre inside the shape"
+    ],
+    "public": 0.0,
+    "holdout": 0.0
+   },
+   "10": {
+    "reward": 0.006502,
+    "hard_failures": [],
+    "public": 0.005679,
+    "holdout": 0.007326
+   },
+   "2": {
+    "reward": 0.006378,
+    "hard_failures": [],
+    "public": 0.005679,
+    "holdout": 0.007078
+   },
+   "3": {
+    "reward": 0.005541,
+    "hard_failures": [],
+    "public": 0.005679,
+    "holdout": 0.005404
+   },
+   "4": {
+    "reward": 0.007153,
+    "hard_failures": [],
+    "public": 0.005679,
+    "holdout": 0.008626
+   },
+   "5": {
+    "reward": 0.006195,
+    "hard_failures": [],
+    "public": 0.005679,
+    "holdout": 0.006712
+   },
+   "6": {
+    "reward": 0.005222,
+    "hard_failures": [],
+    "public": 0.005679,
+    "holdout": 0.004765
+   },
+   "7": {
+    "reward": 0.005589,
+    "hard_failures": [],
+    "public": 0.005679,
+    "holdout": 0.005498
+   },
+   "8": {
+    "reward": 0.004906,
+    "hard_failures": [],
+    "public": 0.005679,
+    "holdout": 0.004134
+   },
+   "9": {
+    "reward": 0.007111,
+    "hard_failures": [],
+    "public": 0.005679,
+    "holdout": 0.008544
+   }
+  }
+ },
+ "stats": {
+  "postinit": {
+   "n": 20,
+   "min": 0.994566,
+   "median": 0.9960249999999999,
+   "max": 0.997332,
+   "hard_failure_runs": 0
+  },
+  "reference": {
+   "n": 100,
+   "min": 0.993369,
+   "median": 0.9961089999999999,
+   "max": 0.997358,
+   "hard_failure_runs": 0
+  },
+  "stock": {
+   "n": 10,
+   "min": 0.0,
+   "median": 0.005892,
+   "max": 0.007153,
+   "hard_failure_runs": 1
+  }
+ }
+}
