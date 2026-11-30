@@ -1,0 +1,3663 @@
+{
+ "note": "Holdout partition only (verify-s05-local.py --holdout-only), Newton 1.8.0, Warp 1.19.0+cu12, RTX 5070 Ti Laptop, FP32",
+ "variants": {
+  "reference": {
+   "seeds": 30,
+   "min": 0.9947806543668613,
+   "median": 0.9980676255995009,
+   "max": 0.9995674437411721,
+   "hard_failure_seeds": 0,
+   "runs": [
+    {
+     "seed": 1,
+     "holdout_score": 0.9980377217551601,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.013474732343810025,
+       "tangent_error_um": 0.018961898005091956
+      },
+      "slide-cube": {
+       "score": 0.9943825347421491,
+       "offset_p2p_um": 0.17881393432617188,
+       "normal_speed_rms_mm_s": 0.013711883616853842,
+       "offset_mean_um": 0.04128419426789045,
+       "tangent_error_um": 2.8677877963848566
+      },
+      "incline-cube": {
+       "score": 0.9956534648127173,
+       "offset_p2p_um": 0.16046119270807235,
+       "normal_speed_rms_mm_s": 0.011620312026882013,
+       "offset_mean_um": 0.08621833622235058,
+       "tangent_error_um": 3.2872083055125465
+      },
+      "lift-cube": {
+       "score": 0.999697057231764,
+       "offset_p2p_um": 0.029802322387695312,
+       "normal_speed_rms_mm_s": 0.004288299469444565,
+       "offset_mean_um": 0.029758475504097152,
+       "tangent_error_um": 0.016936914861749447
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.010264234184820253,
+       "tangent_error_um": 0.008915179989406587
+      },
+      "slide-sphere": {
+       "score": 0.9981373488785538,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.009377487621872136,
+       "offset_mean_um": 0.003670800028250494,
+       "tangent_error_um": 5.415189762098381
+      },
+      "incline-sphere": {
+       "score": 0.9974767122966471,
+       "offset_p2p_um": 0.10229070087491854,
+       "normal_speed_rms_mm_s": 0.011085739503647786,
+       "offset_mean_um": 0.033144031610477624,
+       "tangent_error_um": 1.1023230137346844
+      },
+      "lift-sphere": {
+       "score": 0.9995694174155716,
+       "offset_p2p_um": 0.04470348358154297,
+       "normal_speed_rms_mm_s": 0.004333698335032577,
+       "offset_mean_um": 0.003439752797721957,
+       "tangent_error_um": 0.004887627755859223
+      },
+      "rest-cylinder": {
+       "score": 0.9995464690779905,
+       "offset_p2p_um": 0.029802322387695312,
+       "normal_speed_rms_mm_s": 0.005652553948617121,
+       "offset_mean_um": -0.006919682493666812,
+       "tangent_error_um": 0.012772358922726434
+      },
+      "slide-cylinder": {
+       "score": 0.9971003352167043,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.006291779155869693,
+       "offset_mean_um": -0.009549299174934047,
+       "tangent_error_um": 1.1145846099503063
+      },
+      "incline-cylinder": {
+       "score": 0.998215883164055,
+       "offset_p2p_um": 0.11308153130551446,
+       "normal_speed_rms_mm_s": 0.005739022541496053,
+       "offset_mean_um": 0.033463764235497025,
+       "tangent_error_um": 1.827928180420945
+      },
+      "lift-cylinder": {
+       "score": 0.9966734382257677,
+       "offset_p2p_um": 0.11920928955078125,
+       "normal_speed_rms_mm_s": 0.012571067904463412,
+       "offset_mean_um": 0.0180352742044636,
+       "tangent_error_um": 0.0029691246871819295
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "holdout_score": 0.9988774086805244,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.9979244195818897,
+       "offset_p2p_um": 0.059604644775390625,
+       "normal_speed_rms_mm_s": 0.012312748894953136,
+       "offset_mean_um": 0.06472137054069904,
+       "tangent_error_um": 0.012748558599455213
+      },
+      "slide-cube": {
+       "score": 0.9952362172462166,
+       "offset_p2p_um": 0.17881393432617188,
+       "normal_speed_rms_mm_s": 0.010519281951483645,
+       "offset_mean_um": 0.023672888761420593,
+       "tangent_error_um": 3.186715669437971
+      },
+      "incline-cube": {
+       "score": 0.9967556130745694,
+       "offset_p2p_um": 0.12239563807608933,
+       "normal_speed_rms_mm_s": 0.01195409837459899,
+       "offset_mean_um": 0.024036708938953964,
+       "tangent_error_um": 4.522970941303495
+      },
+      "lift-cube": {
+       "score": 0.9987838983115075,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.005442430492226785,
+       "offset_mean_um": 0.01982181904871071,
+       "tangent_error_um": 0.014067708662558596
+      },
+      "rest-sphere": {
+       "score": 0.9999879454624426,
+       "offset_p2p_um": 0.003725290298461914,
+       "normal_speed_rms_mm_s": 0.0009726983712266247,
+       "offset_mean_um": 0.0002505492338589166,
+       "tangent_error_um": 0.00780597402771985
+      },
+      "slide-sphere": {
+       "score": 0.9997281492953848,
+       "offset_p2p_um": 0.04470348358154297,
+       "normal_speed_rms_mm_s": 0.002118538517813442,
+       "offset_mean_um": 0.0013996509569626629,
+       "tangent_error_um": 3.2006902594802926
+      },
+      "incline-sphere": {
+       "score": 0.9988257604615143,
+       "offset_p2p_um": 0.07623782873750207,
+       "normal_speed_rms_mm_s": 0.006903112355663232,
+       "offset_mean_um": 0.025419227254288693,
+       "tangent_error_um": 3.830748687245952
+      },
+      "lift-sphere": {
+       "score": 0.9998302448389013,
+       "offset_p2p_um": 0.03352761268615723,
+       "normal_speed_rms_mm_s": 0.0020097377567831905,
+       "offset_mean_um": -0.0016691226040800452,
+       "tangent_error_um": 0.009742776604014992
+      },
+      "rest-cylinder": {
+       "score": 0.9999711965164245,
+       "offset_p2p_um": 0.007450580596923828,
+       "normal_speed_rms_mm_s": 0.0014273276125761954,
+       "offset_mean_um": 0.03479178227461244,
+       "tangent_error_um": 0.008363009928774806
+      },
+      "slide-cylinder": {
+       "score": 0.9997709154978999,
+       "offset_p2p_um": 0.040978193283081055,
+       "normal_speed_rms_mm_s": 0.0019569087087351767,
+       "offset_mean_um": 0.024047260782206495,
+       "tangent_error_um": 4.983265603194533
+      },
+      "incline-cylinder": {
+       "score": 0.9998126846478643,
+       "offset_p2p_um": 0.03840399217039381,
+       "normal_speed_rms_mm_s": 0.0014534537429105993,
+       "offset_mean_um": 0.02142292691559432,
+       "tangent_error_um": 1.404135468847406
+      },
+      "lift-cylinder": {
+       "score": 0.9999018592316798,
+       "offset_p2p_um": 0.0260770320892334,
+       "normal_speed_rms_mm_s": 0.0014259265148682922,
+       "offset_mean_um": 0.014934507996467433,
+       "tangent_error_um": 0.01234368845552165
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "holdout_score": 0.9975139964181906,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.9998615215578717,
+       "offset_p2p_um": 0.014901161193847656,
+       "normal_speed_rms_mm_s": 0.0032006385469463255,
+       "offset_mean_um": 0.009802851884433403,
+       "tangent_error_um": 0.003714649320789079
+      },
+      "slide-cube": {
+       "score": 0.9957834611225963,
+       "offset_p2p_um": 0.12665987014770508,
+       "normal_speed_rms_mm_s": 0.014841682145491928,
+       "offset_mean_um": 0.04746712838932467,
+       "tangent_error_um": 0.2875576494836668
+      },
+      "incline-cube": {
+       "score": 0.9997422021818819,
+       "offset_p2p_um": 0.04059058912597724,
+       "normal_speed_rms_mm_s": 0.002594339057806833,
+       "offset_mean_um": 0.01979060359535989,
+       "tangent_error_um": 1.4520068737468768
+      },
+      "lift-cube": {
+       "score": 0.9981981203936339,
+       "offset_p2p_um": 0.09685754776000977,
+       "normal_speed_rms_mm_s": 0.008281097342785307,
+       "offset_mean_um": 0.04731925101211448,
+       "tangent_error_um": 0.009900908374940455
+      },
+      "rest-sphere": {
+       "score": 0.9894599121321986,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.02963101331049495,
+       "offset_mean_um": 0.07249922487351235,
+       "tangent_error_um": 0.007148733387235798
+      },
+      "slide-sphere": {
+       "score": 0.9976627597569927,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.01143644137613318,
+       "offset_mean_um": 0.013247270303893265,
+       "tangent_error_um": 4.556850245110884
+      },
+      "incline-sphere": {
+       "score": 0.9961723526540535,
+       "offset_p2p_um": 0.15507385088542325,
+       "normal_speed_rms_mm_s": 0.010249498355195922,
+       "offset_mean_um": 0.020980483561811286,
+       "tangent_error_um": 2.3636522823191863
+      },
+      "lift-sphere": {
+       "score": 0.9957291678753833,
+       "offset_p2p_um": 0.11920928955078125,
+       "normal_speed_rms_mm_s": 0.015605462348529142,
+       "offset_mean_um": 0.05212416773090433,
+       "tangent_error_um": 0.0073475935098348
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.0009520363525306053,
+       "tangent_error_um": 0.0012602959214643424
+      },
+      "slide-cylinder": {
+       "score": 0.9999591821323924,
+       "offset_p2p_um": 0.014901161193847656,
+       "normal_speed_rms_mm_s": 0.001205519031673887,
+       "offset_mean_um": 0.0073527509370341715,
+       "tangent_error_um": 0.4350821193547295
+      },
+      "incline-cylinder": {
+       "score": 0.9992734942524805,
+       "offset_p2p_um": 0.06615368097068197,
+       "normal_speed_rms_mm_s": 0.0046539690230491156,
+       "offset_mean_um": 0.012964285804771613,
+       "tangent_error_um": 1.7522802975982397
+      },
+      "lift-cylinder": {
+       "score": 0.9983257829588011,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.00842218308590036,
+       "offset_mean_um": 0.015647954293384374,
+       "tangent_error_um": 0.008600667865967913
+      }
+     }
+    },
+    {
+     "seed": 4,
+     "holdout_score": 0.9987103152160149,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.004691685789870448,
+       "tangent_error_um": 0.016104645942413114
+      },
+      "slide-cube": {
+       "score": 0.9996803760777463,
+       "offset_p2p_um": 0.04842877388000488,
+       "normal_speed_rms_mm_s": 0.00230662142686328,
+       "offset_mean_um": 0.002774893979324637,
+       "tangent_error_um": 1.5887622931531071
+      },
+      "incline-cube": {
+       "score": 0.9980665251086186,
+       "offset_p2p_um": 0.08990682841270026,
+       "normal_speed_rms_mm_s": 0.009666102996393998,
+       "offset_mean_um": 0.04438392308156767,
+       "tangent_error_um": 1.228213076375734
+      },
+      "lift-cube": {
+       "score": 0.999499719758024,
+       "offset_p2p_um": 0.059604644775390625,
+       "normal_speed_rms_mm_s": 0.0030849416119768424,
+       "offset_mean_um": -0.0187734807549106,
+       "tangent_error_um": 0.019614082701552606
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.02151894371027474,
+       "tangent_error_um": 0.007836601286092367
+      },
+      "slide-sphere": {
+       "score": 0.9998931559900677,
+       "offset_p2p_um": 0.020489096641540527,
+       "normal_speed_rms_mm_s": 0.002327811170460339,
+       "offset_mean_um": 0.0015208021446270973,
+       "tangent_error_um": 3.905923466269963
+      },
+      "incline-sphere": {
+       "score": 0.9998289966082029,
+       "offset_p2p_um": 0.03743862507510354,
+       "normal_speed_rms_mm_s": 0.0011731226280997102,
+       "offset_mean_um": 0.03925607724796044,
+       "tangent_error_um": 0.9017992659671925
+      },
+      "lift-sphere": {
+       "score": 0.9978505274628175,
+       "offset_p2p_um": 0.09313225746154785,
+       "normal_speed_rms_mm_s": 0.010345526697786578,
+       "offset_mean_um": 0.045217265089519496,
+       "tangent_error_um": 0.018639085895300594
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.043412260244957146,
+       "tangent_error_um": 0.013820782004707191
+      },
+      "slide-cylinder": {
+       "score": 0.996634736641221,
+       "offset_p2p_um": 0.11920928955078125,
+       "normal_speed_rms_mm_s": 0.0127095550225251,
+       "offset_mean_um": 0.00586525539466996,
+       "tangent_error_um": 1.5423543068083094
+      },
+      "incline-cylinder": {
+       "score": 0.998591227240551,
+       "offset_p2p_um": 0.09502506858466431,
+       "normal_speed_rms_mm_s": 0.006052604912445105,
+       "offset_mean_um": 0.04265313772014383,
+       "tangent_error_um": 0.378892731301944
+      },
+      "lift-cylinder": {
+       "score": 0.9944785177049286,
+       "offset_p2p_um": 0.2086162567138672,
+       "normal_speed_rms_mm_s": 0.00801091120303168,
+       "offset_mean_um": 0.041946572258677046,
+       "tangent_error_um": 4.990720198726937
+      }
+     }
+    },
+    {
+     "seed": 5,
+     "holdout_score": 0.9967581680997718,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.04503367418556836,
+       "tangent_error_um": 0.007654780284619725
+      },
+      "slide-cube": {
+       "score": 0.9951685068152444,
+       "offset_p2p_um": 0.17881393432617188,
+       "normal_speed_rms_mm_s": 0.01080677316421566,
+       "offset_mean_um": 0.034065533232476033,
+       "tangent_error_um": 1.8565516108489128
+      },
+      "incline-cube": {
+       "score": 0.9969427496913735,
+       "offset_p2p_um": 0.1474923042171783,
+       "normal_speed_rms_mm_s": 0.007636462826633751,
+       "offset_mean_um": 0.05928054172898044,
+       "tangent_error_um": 0.9629153329767359
+      },
+      "lift-cube": {
+       "score": 0.9966250586815948,
+       "offset_p2p_um": 0.11920928955078125,
+       "normal_speed_rms_mm_s": 0.012743952425464628,
+       "offset_mean_um": 0.03112592373797722,
+       "tangent_error_um": 1.1424908623510273
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.003254842104172262,
+       "tangent_error_um": 0.00395255180720869
+      },
+      "slide-sphere": {
+       "score": 0.9866335220619579,
+       "offset_p2p_um": 0.2682209014892578,
+       "normal_speed_rms_mm_s": 0.022268632986733858,
+       "offset_mean_um": 0.03205371929362867,
+       "tangent_error_um": 1.8264648358214455
+      },
+      "incline-sphere": {
+       "score": 0.9922495499852585,
+       "offset_p2p_um": 0.2043036892301897,
+       "normal_speed_rms_mm_s": 0.016860326926314294,
+       "offset_mean_um": 0.0335087797904205,
+       "tangent_error_um": 0.99854513416554
+      },
+      "lift-sphere": {
+       "score": 0.9968159084703141,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.008079477431768766,
+       "offset_mean_um": 0.042190134255838715,
+       "tangent_error_um": 0.009351499779930347
+      },
+      "rest-cylinder": {
+       "score": 0.9995529940807233,
+       "offset_p2p_um": 0.03352761268615723,
+       "normal_speed_rms_mm_s": 0.005385526283490549,
+       "offset_mean_um": 0.04000977427837116,
+       "tangent_error_um": 0.024093918446808044
+      },
+      "slide-cylinder": {
+       "score": 0.9997319734488569,
+       "offset_p2p_um": 0.04470348358154297,
+       "normal_speed_rms_mm_s": 0.002035662594420914,
+       "offset_mean_um": 0.017371471695410295,
+       "tangent_error_um": 2.225585877163717
+      },
+      "incline-cylinder": {
+       "score": 0.999430167848647,
+       "offset_p2p_um": 0.06561599022458786,
+       "normal_speed_rms_mm_s": 0.0028732565119183153,
+       "offset_mean_um": 0.025078568273792352,
+       "tangent_error_um": 5.006698919716244
+      },
+      "lift-cylinder": {
+       "score": 0.9979475861132913,
+       "offset_p2p_um": 0.08568167686462402,
+       "normal_speed_rms_mm_s": 0.010563740887324237,
+       "offset_mean_um": 0.052719588237829455,
+       "tangent_error_um": 1.637074977916171
+      }
+     }
+    },
+    {
+     "seed": 6,
+     "holdout_score": 0.9982057227635606,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.9989231511382344,
+       "offset_p2p_um": 0.0521540641784668,
+       "normal_speed_rms_mm_s": 0.008354598434976507,
+       "offset_mean_um": 0.05050640262394813,
+       "tangent_error_um": 0.011754047195383184
+      },
+      "slide-cube": {
+       "score": 0.9999506498214037,
+       "offset_p2p_um": 0.01955777406692505,
+       "normal_speed_rms_mm_s": 0.0007852667074113856,
+       "offset_mean_um": -0.001324539288707088,
+       "tangent_error_um": 1.2205943833113932
+      },
+      "incline-cube": {
+       "score": 0.9999135823594817,
+       "offset_p2p_um": 0.025211923257439928,
+       "normal_speed_rms_mm_s": 0.0011923710280641118,
+       "offset_mean_um": 0.03646835997744667,
+       "tangent_error_um": 0.47492701672340887
+      },
+      "lift-cube": {
+       "score": 0.9998785146012422,
+       "offset_p2p_um": 0.0260770320892334,
+       "normal_speed_rms_mm_s": 0.002033368119815838,
+       "offset_mean_um": 0.008747861850284705,
+       "tangent_error_um": 0.011985138834236207
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.01773449216646572,
+       "tangent_error_um": 0.012097119942689652
+      },
+      "slide-sphere": {
+       "score": 0.9923754464738098,
+       "offset_p2p_um": 0.2086162567138672,
+       "normal_speed_rms_mm_s": 0.015970013964844185,
+       "offset_mean_um": 0.05243440867919004,
+       "tangent_error_um": 4.688626762310219
+      },
+      "incline-sphere": {
+       "score": 0.9917816441536269,
+       "offset_p2p_um": 0.19367052585955724,
+       "normal_speed_rms_mm_s": 0.019213534016723738,
+       "offset_mean_um": 0.0015138163821581052,
+       "tangent_error_um": 5.798212336247614
+      },
+      "lift-sphere": {
+       "score": 0.9983088545893121,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.00851237363596379,
+       "offset_mean_um": -0.0012539452239614004,
+       "tangent_error_um": 0.016529669482366987
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.011555130630114263,
+       "tangent_error_um": 0.00836518476495306
+      },
+      "slide-cylinder": {
+       "score": 0.9990723586062796,
+       "offset_p2p_um": 0.07450580596923828,
+       "normal_speed_rms_mm_s": 0.005294978748700355,
+       "offset_mean_um": 0.006878157661534319,
+       "tangent_error_um": 0.6695237684642132
+      },
+      "incline-cylinder": {
+       "score": 0.999139211951539,
+       "offset_p2p_um": 0.07744429172257261,
+       "normal_speed_rms_mm_s": 0.004189246882168936,
+       "offset_mean_um": 0.016162142228565494,
+       "tangent_error_um": 3.3966836475285733
+      },
+      "lift-cylinder": {
+       "score": 0.9991252594677998,
+       "offset_p2p_um": 0.059604644775390625,
+       "normal_speed_rms_mm_s": 0.006576576882450281,
+       "offset_mean_um": 0.014950474679296171,
+       "tangent_error_um": 0.0013122805387335373
+      }
+     }
+    },
+    {
+     "seed": 7,
+     "holdout_score": 0.9995674437411721,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.00683839056214719,
+       "tangent_error_um": 0.009071138281732385
+      },
+      "slide-cube": {
+       "score": 0.9995067501847595,
+       "offset_p2p_um": 0.059604644775390625,
+       "normal_speed_rms_mm_s": 0.002980561549495504,
+       "offset_mean_um": 0.023568032955028434,
+       "tangent_error_um": 0.647593620424336
+      },
+      "incline-cube": {
+       "score": 0.9993148767610105,
+       "offset_p2p_um": 0.07280885998967035,
+       "normal_speed_rms_mm_s": 0.002947362931659942,
+       "offset_mean_um": 0.012419456606116161,
+       "tangent_error_um": 0.2825415514927176
+      },
+      "lift-cube": {
+       "score": 0.9988952695100596,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.004425184054205261,
+       "offset_mean_um": -7.24579119677133e-05,
+       "tangent_error_um": 0.012618971598328343
+      },
+      "rest-sphere": {
+       "score": 0.9998444153597595,
+       "offset_p2p_um": 0.01862645149230957,
+       "normal_speed_rms_mm_s": 0.003245757767463286,
+       "offset_mean_um": 0.009459445176908101,
+       "tangent_error_um": 0.004834489022249219
+      },
+      "slide-sphere": {
+       "score": 0.9999262942616728,
+       "offset_p2p_um": 0.01862645149230957,
+       "normal_speed_rms_mm_s": 0.0017788863017608187,
+       "offset_mean_um": 3.8099199015592345e-05,
+       "tangent_error_um": 3.0675816756516108
+      },
+      "incline-sphere": {
+       "score": 0.999801171496364,
+       "offset_p2p_um": 0.030956319736763493,
+       "normal_speed_rms_mm_s": 0.00288345303160113,
+       "offset_mean_um": 0.000927702625262579,
+       "tangent_error_um": 3.42278932894025
+      },
+      "lift-sphere": {
+       "score": 0.9995835729872699,
+       "offset_p2p_um": 0.04284083843231201,
+       "normal_speed_rms_mm_s": 0.004374559156198343,
+       "offset_mean_um": 0.016607326188935703,
+       "tangent_error_um": 0.019027810848966625
+      },
+      "rest-cylinder": {
+       "score": 0.9998212835028008,
+       "offset_p2p_um": 0.022351741790771484,
+       "normal_speed_rms_mm_s": 0.0033302763479847786,
+       "offset_mean_um": 0.0012752840780427927,
+       "tangent_error_um": 0.0029920020054280973
+      },
+      "slide-cylinder": {
+       "score": 0.9998361659322303,
+       "offset_p2p_um": 0.03352761268615723,
+       "normal_speed_rms_mm_s": 0.0018724412435946098,
+       "offset_mean_um": 0.006225504965575807,
+       "tangent_error_um": 1.9389561675962637
+      },
+      "incline-cylinder": {
+       "score": 0.998730106675684,
+       "offset_p2p_um": 0.05574393209528683,
+       "normal_speed_rms_mm_s": 0.009128695891722358,
+       "offset_mean_um": 0.029362783600243133,
+       "tangent_error_um": 3.2246289397306143
+      },
+      "lift-cylinder": {
+       "score": 0.9995494182224551,
+       "offset_p2p_um": 0.05587935447692871,
+       "normal_speed_rms_mm_s": 0.0030565301429449653,
+       "offset_mean_um": 0.0070790546207876864,
+       "tangent_error_um": 0.017486300770045274
+      }
+     }
+    },
+    {
+     "seed": 8,
+     "holdout_score": 0.9966280415105442,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.0014683765592327092,
+       "tangent_error_um": 0.022285955690110774
+      },
+      "slide-cube": {
+       "score": 0.9952782458171755,
+       "offset_p2p_um": 0.17881393432617188,
+       "normal_speed_rms_mm_s": 0.010336832374401566,
+       "offset_mean_um": 0.030977080007147773,
+       "tangent_error_um": 1.1238112144808035
+      },
+      "incline-cube": {
+       "score": 0.9970901719987341,
+       "offset_p2p_um": 0.1321616975163975,
+       "normal_speed_rms_mm_s": 0.009370764147846242,
+       "offset_mean_um": 0.07846259697945082,
+       "tangent_error_um": 3.682872381352472
+      },
+      "lift-cube": {
+       "score": 0.9989768149493274,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.0034977205380830045,
+       "offset_mean_um": 0.04170151178262138,
+       "tangent_error_um": 2.6659054654863983
+      },
+      "rest-sphere": {
+       "score": 0.9946859294677532,
+       "offset_p2p_um": 0.059604644775390625,
+       "normal_speed_rms_mm_s": 0.021097834522155523,
+       "offset_mean_um": -0.015174055033317924,
+       "tangent_error_um": 0.01847810545922156
+      },
+      "slide-sphere": {
+       "score": 0.9968934818765918,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.007633447014241864,
+       "offset_mean_um": -0.0018463083754666038,
+       "tangent_error_um": 2.3052836735465454
+      },
+      "incline-sphere": {
+       "score": 0.9937303537833787,
+       "offset_p2p_um": 0.18351473860672707,
+       "normal_speed_rms_mm_s": 0.015172023117901787,
+       "offset_mean_um": 0.01519267976734808,
+       "tangent_error_um": 0.33870010813028895
+      },
+      "lift-sphere": {
+       "score": 0.9987312635806911,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.00586214587493895,
+       "offset_mean_um": 0.00013424171227420414,
+       "tangent_error_um": 0.007369089638376673
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.012615663680382028,
+       "tangent_error_um": 0.006049869838715379
+      },
+      "slide-cylinder": {
+       "score": 0.9981314908837492,
+       "offset_p2p_um": 0.11920928955078125,
+       "normal_speed_rms_mm_s": 0.005131325896579245,
+       "offset_mean_um": 0.0020178119830372276,
+       "tangent_error_um": 1.8470765427078626
+      },
+      "incline-cylinder": {
+       "score": 0.9904755947621823,
+       "offset_p2p_um": 0.23782143007688994,
+       "normal_speed_rms_mm_s": 0.017261991652634017,
+       "offset_mean_um": 0.048821293547516416,
+       "tangent_error_um": 1.4151345450035393
+      },
+      "lift-cylinder": {
+       "score": 0.9955431510069469,
+       "offset_p2p_um": 0.11920928955078125,
+       "normal_speed_rms_mm_s": 0.016136679500384284,
+       "offset_mean_um": 0.020509214919454993,
+       "tangent_error_um": 0.4675720060433383
+      }
+     }
+    },
+    {
+     "seed": 9,
+     "holdout_score": 0.9964565298533864,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.01656037001973587,
+       "tangent_error_um": 0.017531354820474025
+      },
+      "slide-cube": {
+       "score": 0.9962715521011462,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.010699955338534928,
+       "offset_mean_um": 0.05556094005795443,
+       "tangent_error_um": 0.5924303966986518
+      },
+      "incline-cube": {
+       "score": 0.995341781712015,
+       "offset_p2p_um": 0.19061064093772728,
+       "normal_speed_rms_mm_s": 0.007592418755639778,
+       "offset_mean_um": 0.03567098038984,
+       "tangent_error_um": 0.6215133283854608
+      },
+      "lift-cube": {
+       "score": 0.997600245577774,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.011680761861884869,
+       "offset_mean_um": 0.007165061605987857,
+       "tangent_error_um": 0.007362707974395283
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.010679908110655667,
+       "tangent_error_um": 0.00631333782313311
+      },
+      "slide-sphere": {
+       "score": 0.9917436253354805,
+       "offset_p2p_um": 0.2384185791015625,
+       "normal_speed_rms_mm_s": 0.013404879192684882,
+       "offset_mean_um": 0.040636516829103714,
+       "tangent_error_um": 1.5802465082539041
+      },
+      "incline-sphere": {
+       "score": 0.993465505044815,
+       "offset_p2p_um": 0.1969828592809919,
+       "normal_speed_rms_mm_s": 0.01425043129088469,
+       "offset_mean_um": 0.01722394039563181,
+       "tangent_error_um": 2.0725770013156866
+      },
+      "lift-sphere": {
+       "score": 0.9988485359603592,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.004877913309302814,
+       "offset_mean_um": 0.004461594392770177,
+       "tangent_error_um": 0.0010174431241591249
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.011619813611307706,
+       "tangent_error_um": 0.004641745852553379
+      },
+      "slide-cylinder": {
+       "score": 0.9972315699412714,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.005266627112606413,
+       "offset_mean_um": 0.00564661126410307,
+       "tangent_error_um": 0.25435907085574316
+      },
+      "incline-cylinder": {
+       "score": 0.9976560618754854,
+       "offset_p2p_um": 0.11785646880299594,
+       "normal_speed_rms_mm_s": 0.00851098051770164,
+       "offset_mean_um": 0.027970993215227172,
+       "tangent_error_um": 1.9373261727018185
+      },
+      "lift-cylinder": {
+       "score": 0.98931948069229,
+       "offset_p2p_um": 0.2384185791015625,
+       "normal_speed_rms_mm_s": 0.020016479728193207,
+       "offset_mean_um": 0.009696423757518433,
+       "tangent_error_um": 0.010210629613919452
+      }
+     }
+    },
+    {
+     "seed": 10,
+     "holdout_score": 0.9979045387311336,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.9998976485797351,
+       "offset_p2p_um": 0.014901161193847656,
+       "normal_speed_rms_mm_s": 0.00264422998082527,
+       "offset_mean_um": 0.04039412818124255,
+       "tangent_error_um": 0.004794173860020649
+      },
+      "slide-cube": {
+       "score": 0.9994746072709132,
+       "offset_p2p_um": 0.059604644775390625,
+       "normal_speed_rms_mm_s": 0.003431969665350139,
+       "offset_mean_um": 0.007625370926253492,
+       "tangent_error_um": 0.1265148778511318
+      },
+      "incline-cube": {
+       "score": 0.9996560737858792,
+       "offset_p2p_um": 0.049673889390700054,
+       "normal_speed_rms_mm_s": 0.0025074552756915434,
+       "offset_mean_um": 0.009436730273282097,
+       "tangent_error_um": 0.8731560622604335
+      },
+      "lift-cube": {
+       "score": 0.9999719042636018,
+       "offset_p2p_um": 0.007450580596923828,
+       "normal_speed_rms_mm_s": 0.001404835803964753,
+       "offset_mean_um": -0.008395157663129614,
+       "tangent_error_um": 0.008818089418202987
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.05435102803930114,
+       "tangent_error_um": 0.010797665099806756
+      },
+      "slide-sphere": {
+       "score": 0.9876368241535657,
+       "offset_p2p_um": 0.2384185791015625,
+       "normal_speed_rms_mm_s": 0.023551578837038654,
+       "offset_mean_um": 0.040930114646166825,
+       "tangent_error_um": 3.0742233126173284
+      },
+      "incline-sphere": {
+       "score": 0.9942918115022787,
+       "offset_p2p_um": 0.16893260371825258,
+       "normal_speed_rms_mm_s": 0.015184628238185794,
+       "offset_mean_um": -0.012748897860521928,
+       "tangent_error_um": 2.0368034547151646
+      },
+      "lift-sphere": {
+       "score": 0.9950222883933381,
+       "offset_p2p_um": 0.17881393432617188,
+       "normal_speed_rms_mm_s": 0.011403025853436324,
+       "offset_mean_um": 0.03080187150973833,
+       "tangent_error_um": 0.0028134885140476264
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.0021627352894681984,
+       "tangent_error_um": 0.005664470332240985
+      },
+      "slide-cylinder": {
+       "score": 0.9999627896954683,
+       "offset_p2p_um": 0.01641456037759781,
+       "normal_speed_rms_mm_s": 0.0008091072267999591,
+       "offset_mean_um": 0.002070408239862992,
+       "tangent_error_um": 1.5120735938507044
+      },
+      "incline-cylinder": {
+       "score": 0.9989903579361933,
+       "offset_p2p_um": 0.04834899481470645,
+       "normal_speed_rms_mm_s": 0.00821984307161379,
+       "offset_mean_um": 0.0224519646022718,
+       "tangent_error_um": 0.9925932782141842
+      },
+      "lift-cylinder": {
+       "score": 0.9999501591926315,
+       "offset_p2p_um": 0.01673470251262188,
+       "normal_speed_rms_mm_s": 0.001298206886339755,
+       "offset_mean_um": 0.0018316785037249506,
+       "tangent_error_um": 0.01954928886089432
+      }
+     }
+    },
+    {
+     "seed": 11,
+     "holdout_score": 0.997552626597599,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.9970942872659971,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.013497347176657657,
+       "offset_mean_um": 0.09713175354308934,
+       "tangent_error_um": 0.004989296940628758
+      },
+      "slide-cube": {
+       "score": 0.997176405845435,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.005719940768389034,
+       "offset_mean_um": 0.008568248334372136,
+       "tangent_error_um": 0.12513589532494188
+      },
+      "incline-cube": {
+       "score": 0.9963672479186669,
+       "offset_p2p_um": 0.16415314493811728,
+       "normal_speed_rms_mm_s": 0.007648662037629449,
+       "offset_mean_um": 0.02090231649754877,
+       "tangent_error_um": 0.6208635070728185
+      },
+      "lift-cube": {
+       "score": 0.9986438315660542,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.006499794631896649,
+       "offset_mean_um": 0.010017272717518426,
+       "tangent_error_um": 0.0034667174164548964
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.009777927724441415,
+       "tangent_error_um": 0.009279984200123548
+      },
+      "slide-sphere": {
+       "score": 0.9975002044840764,
+       "offset_p2p_um": 0.11920928955078125,
+       "normal_speed_rms_mm_s": 0.00912717529828846,
+       "offset_mean_um": 0.01049994111667086,
+       "tangent_error_um": 2.2656440103698365
+      },
+      "incline-sphere": {
+       "score": 0.9953079440846632,
+       "offset_p2p_um": 0.1824186599830302,
+       "normal_speed_rms_mm_s": 0.009548454336291604,
+       "offset_mean_um": 0.02703814041734596,
+       "tangent_error_um": 3.0973931159357515
+      },
+      "lift-sphere": {
+       "score": 0.998728482668416,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.005883489669750223,
+       "offset_mean_um": 0.033090437483474996,
+       "tangent_error_um": 0.10267473208521152
+      },
+      "rest-cylinder": {
+       "score": 0.9998195305003026,
+       "offset_p2p_um": 0.029802322387695312,
+       "normal_speed_rms_mm_s": 0.002713425130687764,
+       "offset_mean_um": 0.06339384580472673,
+       "tangent_error_um": 0.010920928444152432
+      },
+      "slide-cylinder": {
+       "score": 0.9975242624818621,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.011971050141147436,
+       "offset_mean_um": 0.002272316356908503,
+       "tangent_error_um": 1.8453143450670637
+      },
+      "incline-cylinder": {
+       "score": 0.9952661046669559,
+       "offset_p2p_um": 0.1875041428789359,
+       "normal_speed_rms_mm_s": 0.008729337965796752,
+       "offset_mean_um": 0.04993709767352068,
+       "tangent_error_um": 1.0339207453676735
+      },
+      "lift-cylinder": {
+       "score": 0.9972032176887595,
+       "offset_p2p_um": 0.11920928955078125,
+       "normal_speed_rms_mm_s": 0.010494470677518143,
+       "offset_mean_um": 0.023981354241289093,
+       "tangent_error_um": 0.0032364015184136816
+      }
+     }
+    },
+    {
+     "seed": 12,
+     "holdout_score": 0.996571825320918,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.9997834743780877,
+       "offset_p2p_um": 0.014901161193847656,
+       "normal_speed_rms_mm_s": 0.0041557976662323325,
+       "offset_mean_um": 0.019423371300231196,
+       "tangent_error_um": 0.0045287912324110426
+      },
+      "slide-cube": {
+       "score": 0.998280596453719,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.008660841103565707,
+       "offset_mean_um": 0.05541954984681499,
+       "tangent_error_um": 0.7338663897222253
+      },
+      "incline-cube": {
+       "score": 0.9978858659974018,
+       "offset_p2p_um": 0.10731778432582217,
+       "normal_speed_rms_mm_s": 0.008683755367243643,
+       "offset_mean_um": 0.01708198751752807,
+       "tangent_error_um": 0.9177860023235829
+      },
+      "lift-cube": {
+       "score": 0.9990321640631671,
+       "offset_p2p_um": 0.07450580596923828,
+       "normal_speed_rms_mm_s": 0.005626627888385463,
+       "offset_mean_um": 0.009372116344003766,
+       "tangent_error_um": 0.001833281051666806
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.03163747974710418,
+       "tangent_error_um": 0.005462638259399455
+      },
+      "slide-sphere": {
+       "score": 0.9968826946008983,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.007697014653834469,
+       "offset_mean_um": 0.009092717733614461,
+       "tangent_error_um": 3.310568594403822
+      },
+      "incline-sphere": {
+       "score": 0.9816386221375699,
+       "offset_p2p_um": 0.33274804470129205,
+       "normal_speed_rms_mm_s": 0.023858307355027284,
+       "offset_mean_um": 0.09776162646806223,
+       "tangent_error_um": 2.334521707722705
+      },
+      "lift-sphere": {
+       "score": 0.998988991214643,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.0033372034578495946,
+       "offset_mean_um": 0.016149658663734964,
+       "tangent_error_um": 1.7149856935660692
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.024736752826659547,
+       "tangent_error_um": 0.01873736792411904
+      },
+      "slide-cylinder": {
+       "score": 0.9948866174229147,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.01548977627135726,
+       "offset_mean_um": -0.008566407556364298,
+       "tangent_error_um": 1.3979613821871337
+      },
+      "incline-cylinder": {
+       "score": 0.9976836658211355,
+       "offset_p2p_um": 0.1275792165383871,
+       "normal_speed_rms_mm_s": 0.006790149919845353,
+       "offset_mean_um": 0.03981973308116137,
+       "tangent_error_um": 3.5697833285730214
+      },
+      "lift-cylinder": {
+       "score": 0.9937992117614811,
+       "offset_p2p_um": 0.2086162567138672,
+       "normal_speed_rms_mm_s": 0.011213276317456495,
+       "offset_mean_um": 0.03697158529374486,
+       "tangent_error_um": 0.036436629842009745
+      }
+     }
+    },
+    {
+     "seed": 13,
+     "holdout_score": 0.9989399497818932,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.019021515862416294,
+       "tangent_error_um": 0.009055274700581335
+      },
+      "slide-cube": {
+       "score": 0.9991509179099392,
+       "offset_p2p_um": 0.059604644775390625,
+       "normal_speed_rms_mm_s": 0.006398361553958732,
+       "offset_mean_um": 0.0005517917936666099,
+       "tangent_error_um": 1.492677716522313
+      },
+      "incline-cube": {
+       "score": 0.9983209064960176,
+       "offset_p2p_um": 0.09908787672319175,
+       "normal_speed_rms_mm_s": 0.00728907051796156,
+       "offset_mean_um": 0.005266395459991256,
+       "tangent_error_um": 2.1814229225268114
+      },
+      "lift-cube": {
+       "score": 0.9998657785717926,
+       "offset_p2p_um": 0.014901161193847656,
+       "normal_speed_rms_mm_s": 0.00314020075932903,
+       "offset_mean_um": -0.003719629095441802,
+       "tangent_error_um": 0.017452945346255567
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.0009152515689780927,
+       "tangent_error_um": 0.002835570663034388
+      },
+      "slide-sphere": {
+       "score": 0.9998356840928763,
+       "offset_p2p_um": 0.03166496753692627,
+       "normal_speed_rms_mm_s": 0.0021825740808571904,
+       "offset_mean_um": -0.013858058574306244,
+       "tangent_error_um": 0.8763729476591112
+      },
+      "incline-sphere": {
+       "score": 0.9969794103203515,
+       "offset_p2p_um": 0.08197070421045449,
+       "normal_speed_rms_mm_s": 0.014329391345581961,
+       "offset_mean_um": 0.03453112880877675,
+       "tangent_error_um": 4.380392390391338
+      },
+      "lift-sphere": {
+       "score": 0.9998358184408689,
+       "offset_p2p_um": 0.03352761268615723,
+       "normal_speed_rms_mm_s": 0.0018807755813094575,
+       "offset_mean_um": 0.004718392962131489,
+       "tangent_error_um": 0.011061222000889872
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.0162158544786406,
+       "tangent_error_um": 0.02517180686299447
+      },
+      "slide-cylinder": {
+       "score": 0.9986289039319057,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.006602521747611404,
+       "offset_mean_um": -0.0017708512805229752,
+       "tangent_error_um": 0.754961901956508
+      },
+      "incline-cylinder": {
+       "score": 0.9978665640643297,
+       "offset_p2p_um": 0.12268889386379822,
+       "normal_speed_rms_mm_s": 0.006467159457550033,
+       "offset_mean_um": 0.044385512181350964,
+       "tangent_error_um": 2.7546445245723032
+      },
+      "lift-cylinder": {
+       "score": 0.9967954135546365,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.008193275910619587,
+       "offset_mean_um": 0.0004141707211230815,
+       "tangent_error_um": 0.022437769637024752
+      }
+     }
+    },
+    {
+     "seed": 14,
+     "holdout_score": 0.9978771462902557,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.022027665080859293,
+       "tangent_error_um": 0.008312750034365143
+      },
+      "slide-cube": {
+       "score": 0.9990149445566204,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.0029662322319100403,
+       "offset_mean_um": 0.01924759769394742,
+       "tangent_error_um": 1.4383143292789298
+      },
+      "incline-cube": {
+       "score": 0.9990267853356449,
+       "offset_p2p_um": 0.08737030859906625,
+       "normal_speed_rms_mm_s": 0.0033659067943478454,
+       "offset_mean_um": 0.03271576358786664,
+       "tangent_error_um": 1.1905982275794253
+      },
+      "lift-cube": {
+       "score": 0.9978779329234111,
+       "offset_p2p_um": 0.1043081283569336,
+       "normal_speed_rms_mm_s": 0.009082433806863065,
+       "offset_mean_um": 0.021322284669316207,
+       "tangent_error_um": 0.010435676070082108
+      },
+      "rest-sphere": {
+       "score": 0.9996661661049678,
+       "offset_p2p_um": 0.029802322387695312,
+       "normal_speed_rms_mm_s": 0.0046012183657346845,
+       "offset_mean_um": -0.02869104906225634,
+       "tangent_error_um": 0.015563622611457488
+      },
+      "slide-sphere": {
+       "score": 0.996247470944336,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.010801262855723888,
+       "offset_mean_um": 0.005760999755344115,
+       "tangent_error_um": 4.16801682036558
+      },
+      "incline-sphere": {
+       "score": 0.9935006857174331,
+       "offset_p2p_um": 0.202049266095905,
+       "normal_speed_rms_mm_s": 0.013405619285201044,
+       "offset_mean_um": 0.0035814029018062994,
+       "tangent_error_um": 5.093135313768935
+      },
+      "lift-sphere": {
+       "score": 0.9909027138036995,
+       "offset_p2p_um": 0.2682209014892578,
+       "normal_speed_rms_mm_s": 0.010295666457369883,
+       "offset_mean_um": 0.023858352045843155,
+       "tangent_error_um": 4.50540393350411
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.009929412889131406,
+       "tangent_error_um": 0.010513763317503345
+      },
+      "slide-cylinder": {
+       "score": 0.9992353927070752,
+       "offset_p2p_um": 0.07450580596923828,
+       "normal_speed_rms_mm_s": 0.003653481723651193,
+       "offset_mean_um": 0.017409326480531312,
+       "tangent_error_um": 1.5838337093274244
+      },
+      "incline-cylinder": {
+       "score": 0.999659528217964,
+       "offset_p2p_um": 0.05289561828825118,
+       "normal_speed_rms_mm_s": 0.0016348093535409473,
+       "offset_mean_um": 0.01827592334672874,
+       "tangent_error_um": 1.4900280325413213
+      },
+      "lift-cylinder": {
+       "score": 0.9993941351719146,
+       "offset_p2p_um": 0.0521540641784668,
+       "normal_speed_rms_mm_s": 0.005229929289915388,
+       "offset_mean_um": 0.015108475011383337,
+       "tangent_error_um": 0.001125438775723971
+      }
+     }
+    },
+    {
+     "seed": 15,
+     "holdout_score": 0.997455069681335,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.0826062497502611,
+       "tangent_error_um": 0.02015881956433213
+      },
+      "slide-cube": {
+       "score": 0.9989467497865149,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.0038656351068803315,
+       "offset_mean_um": 0.022527477118702594,
+       "tangent_error_um": 1.1838951072514965
+      },
+      "incline-cube": {
+       "score": 0.9979377605238581,
+       "offset_p2p_um": 0.1014202019172794,
+       "normal_speed_rms_mm_s": 0.009112059642255397,
+       "offset_mean_um": 0.03865544852258132,
+       "tangent_error_um": 8.401903401238306
+      },
+      "lift-cube": {
+       "score": 0.9955908880910963,
+       "offset_p2p_um": 0.1341104507446289,
+       "normal_speed_rms_mm_s": 0.014774474377222836,
+       "offset_mean_um": 0.06639433826621388,
+       "tangent_error_um": 0.02175188406845258
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.024938935111462612,
+       "tangent_error_um": 0.003980408884241737
+      },
+      "slide-sphere": {
+       "score": 0.9984469811614288,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.00774595074371023,
+       "offset_mean_um": 0.009574182236028584,
+       "tangent_error_um": 2.155882391743769
+      },
+      "incline-sphere": {
+       "score": 0.9880077705109424,
+       "offset_p2p_um": 0.24167281638398652,
+       "normal_speed_rms_mm_s": 0.02247366985278351,
+       "offset_mean_um": -0.01985003872071399,
+       "tangent_error_um": 3.148072396367047
+      },
+      "lift-sphere": {
+       "score": 0.9970578748259438,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.0065894523481947916,
+       "offset_mean_um": 0.011239480465505897,
+       "tangent_error_um": 0.0059333384504784365
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.009419566862622908,
+       "tangent_error_um": 0.0028393225003166805
+      },
+      "slide-cylinder": {
+       "score": 0.9978369338351243,
+       "offset_p2p_um": 0.11920928955078125,
+       "normal_speed_rms_mm_s": 0.007273642826160138,
+       "offset_mean_um": -0.005867634776661216,
+       "tangent_error_um": 1.5055542297260307
+      },
+      "incline-cylinder": {
+       "score": 0.9973234939556179,
+       "offset_p2p_um": 0.11351484342780882,
+       "normal_speed_rms_mm_s": 0.010607295497236494,
+       "offset_mean_um": 0.006667071587231697,
+       "tangent_error_um": 0.7975919641022063
+      },
+      "lift-cylinder": {
+       "score": 0.9983123834854937,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.008493651230763559,
+       "offset_mean_um": -0.0029980674655834725,
+       "tangent_error_um": 0.0027909245460613743
+      }
+     }
+    },
+    {
+     "seed": 16,
+     "holdout_score": 0.9984259675084841,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.9994944124261161,
+       "offset_p2p_um": 0.0260770320892334,
+       "normal_speed_rms_mm_s": 0.006222769252962808,
+       "offset_mean_um": 0.04565952711296233,
+       "tangent_error_um": 0.007771642578834336
+      },
+      "slide-cube": {
+       "score": 0.9996979956995542,
+       "offset_p2p_um": 0.04284083843231201,
+       "normal_speed_rms_mm_s": 0.0029721073954284676,
+       "offset_mean_um": 0.0036965699511883952,
+       "tangent_error_um": 0.6475149503875653
+      },
+      "incline-cube": {
+       "score": 0.999943232488553,
+       "offset_p2p_um": 0.019808245745045472,
+       "normal_speed_rms_mm_s": 0.0010888748281556251,
+       "offset_mean_um": 0.006916023718300801,
+       "tangent_error_um": 0.5787526602377854
+      },
+      "lift-cube": {
+       "score": 0.99981793331238,
+       "offset_p2p_um": 0.03352761268615723,
+       "normal_speed_rms_mm_s": 0.002268773842246389,
+       "offset_mean_um": 0.006685835948201252,
+       "tangent_error_um": 0.005046357135669634
+      },
+      "rest-sphere": {
+       "score": 0.9994469420882439,
+       "offset_p2p_um": 0.029802322387695312,
+       "normal_speed_rms_mm_s": 0.006396634562064616,
+       "offset_mean_um": 0.03236657500356285,
+       "tangent_error_um": 0.012682701586282286
+      },
+      "slide-sphere": {
+       "score": 0.9971128302577006,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.00620146587599016,
+       "offset_mean_um": 0.06593707395852189,
+       "tangent_error_um": 1.5621527261451116
+      },
+      "incline-sphere": {
+       "score": 0.9929609814403899,
+       "offset_p2p_um": 0.1801034020254555,
+       "normal_speed_rms_mm_s": 0.017677780435989148,
+       "offset_mean_um": 0.011427681599228552,
+       "tangent_error_um": 2.5478702734987375
+      },
+      "lift-sphere": {
+       "score": 0.993691931905972,
+       "offset_p2p_um": 0.17881393432617188,
+       "normal_speed_rms_mm_s": 0.01583335840102294,
+       "offset_mean_um": -0.0003013159297579889,
+       "tangent_error_um": 0.00778754104583548
+      },
+      "rest-cylinder": {
+       "score": 0.9999576817298029,
+       "offset_p2p_um": 0.014901161193847656,
+       "normal_speed_rms_mm_s": 0.0012602857866781557,
+       "offset_mean_um": 0.006058792597785247,
+       "tangent_error_um": 0.020814413203732136
+      },
+      "slide-cylinder": {
+       "score": 0.9995163337649059,
+       "offset_p2p_um": 0.0521540641784668,
+       "normal_speed_rms_mm_s": 0.004042971818029793,
+       "offset_mean_um": 0.002073132547280296,
+       "tangent_error_um": 2.007531412577494
+      },
+      "incline-cylinder": {
+       "score": 0.9999184218136719,
+       "offset_p2p_um": 0.023784606131838082,
+       "normal_speed_rms_mm_s": 0.0012982507224528956,
+       "offset_mean_um": 0.003822123414640166,
+       "tangent_error_um": 1.0864832965558857
+      },
+      "lift-cylinder": {
+       "score": 0.9995529131745208,
+       "offset_p2p_um": 0.04842877388000488,
+       "normal_speed_rms_mm_s": 0.004098533065606212,
+       "offset_mean_um": 0.024237390942529295,
+       "tangent_error_um": 0.029118495251514817
+      }
+     }
+    },
+    {
+     "seed": 17,
+     "holdout_score": 0.9977075553038383,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.055535323770228295,
+       "tangent_error_um": 0.010327406125402644
+      },
+      "slide-cube": {
+       "score": 0.9955515955956146,
+       "offset_p2p_um": 0.17881393432617188,
+       "normal_speed_rms_mm_s": 0.009061421477267975,
+       "offset_mean_um": 0.0030187989140733123,
+       "tangent_error_um": 1.682928674788026
+      },
+      "incline-cube": {
+       "score": 0.9926006466080622,
+       "offset_p2p_um": 0.23646496821044805,
+       "normal_speed_rms_mm_s": 0.010538466185896374,
+       "offset_mean_um": 0.060821566210361444,
+       "tangent_error_um": 0.7513470339787981
+      },
+      "lift-cube": {
+       "score": 0.991416646936784,
+       "offset_p2p_um": 0.2086162567138672,
+       "normal_speed_rms_mm_s": 0.018502082094688423,
+       "offset_mean_um": -0.00027629815581928983,
+       "tangent_error_um": 0.4999192851726567
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.021560128703190795,
+       "tangent_error_um": 0.030394313157189545
+      },
+      "slide-sphere": {
+       "score": 0.99932018718663,
+       "offset_p2p_um": 0.06705522537231445,
+       "normal_speed_rms_mm_s": 0.004031454114371426,
+       "offset_mean_um": 0.004253166019779812,
+       "tangent_error_um": 8.541049174870452
+      },
+      "incline-sphere": {
+       "score": 0.996159548195837,
+       "offset_p2p_um": 0.15054640006839648,
+       "normal_speed_rms_mm_s": 0.01095576325500635,
+       "offset_mean_um": 0.0230922206297178,
+       "tangent_error_um": 1.5518539185012876
+      },
+      "lift-sphere": {
+       "score": 0.9992917999837027,
+       "offset_p2p_um": 0.06705522537231445,
+       "normal_speed_rms_mm_s": 0.0043370200436553975,
+       "offset_mean_um": -0.008696733142689827,
+       "tangent_error_um": 2.3448582792769064
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.007233406151829769,
+       "tangent_error_um": 0.007883328324659171
+      },
+      "slide-cylinder": {
+       "score": 0.9995404176501341,
+       "offset_p2p_um": 0.04470348358154297,
+       "normal_speed_rms_mm_s": 0.0046252205453890345,
+       "offset_mean_um": 0.0004718951492623954,
+       "tangent_error_um": 0.8346315107462764
+      },
+      "incline-cylinder": {
+       "score": 0.9992381277141814,
+       "offset_p2p_um": 0.07909210880674422,
+       "normal_speed_rms_mm_s": 0.0024619009932901376,
+       "offset_mean_um": 0.030601188408608756,
+       "tangent_error_um": 0.9878267417089112
+      },
+      "lift-cylinder": {
+       "score": 0.9993716937751136,
+       "offset_p2p_um": 0.04470348358154297,
+       "normal_speed_rms_mm_s": 0.006049047238189034,
+       "offset_mean_um": 0.0003881713768267374,
+       "tangent_error_um": 0.01212003192082686
+      }
+     }
+    },
+    {
+     "seed": 18,
+     "holdout_score": 0.9983433568577297,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.9988706794686448,
+       "offset_p2p_um": 0.04470348358154297,
+       "normal_speed_rms_mm_s": 0.009041658779739207,
+       "offset_mean_um": 0.05423656468786724,
+       "tangent_error_um": 0.025245869626357702
+      },
+      "slide-cube": {
+       "score": 0.9984233978191607,
+       "offset_p2p_um": 0.1043081283569336,
+       "normal_speed_rms_mm_s": 0.005768550592270291,
+       "offset_mean_um": 0.010651856012618036,
+       "tangent_error_um": 1.5894529139105287
+      },
+      "incline-cube": {
+       "score": 0.9990551489511332,
+       "offset_p2p_um": 0.06760206623657172,
+       "normal_speed_rms_mm_s": 0.006276672590369954,
+       "offset_mean_um": 0.0518462333022927,
+       "tangent_error_um": 4.078896375615502
+      },
+      "lift-cube": {
+       "score": 0.999415505441146,
+       "offset_p2p_um": 0.059604644775390625,
+       "normal_speed_rms_mm_s": 0.004135382429360203,
+       "offset_mean_um": 0.003917677396167654,
+       "tangent_error_um": 0.011780577469478432
+      },
+      "rest-sphere": {
+       "score": 0.9968872284728131,
+       "offset_p2p_um": 0.1043081283569336,
+       "normal_speed_rms_mm_s": 0.01311542585383198,
+       "offset_mean_um": 0.03258933424920516,
+       "tangent_error_um": 0.009448802911182223
+      },
+      "slide-sphere": {
+       "score": 0.9991940835903277,
+       "offset_p2p_um": 0.07450580596923828,
+       "normal_speed_rms_mm_s": 0.0041315009037203405,
+       "offset_mean_um": -0.0007680202322878236,
+       "tangent_error_um": 0.6365560214496704
+      },
+      "incline-sphere": {
+       "score": 0.9943715272947623,
+       "offset_p2p_um": 0.18232705314980002,
+       "normal_speed_rms_mm_s": 0.01327956861341398,
+       "offset_mean_um": 0.00220991938848744,
+       "tangent_error_um": 0.7923129208476243
+      },
+      "lift-sphere": {
+       "score": 0.9953061404845375,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.01420904285958044,
+       "offset_mean_um": 0.034042748001117396,
+       "tangent_error_um": 0.005672894099250752
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.04839015315533102,
+       "tangent_error_um": 0.013567598198249379
+      },
+      "slide-cylinder": {
+       "score": 0.9992189655320635,
+       "offset_p2p_um": 0.07450580596923828,
+       "normal_speed_rms_mm_s": 0.003850681694962617,
+       "offset_mean_um": 0.021755442877705117,
+       "tangent_error_um": 2.146553008438007
+      },
+      "incline-cylinder": {
+       "score": 0.999574522196106,
+       "offset_p2p_um": 0.051172936450794015,
+       "normal_speed_rms_mm_s": 0.003481247140120525,
+       "offset_mean_um": 0.045181371430618435,
+       "tangent_error_um": 5.365362024632341
+      },
+      "lift-cylinder": {
+       "score": 0.9998030830420599,
+       "offset_p2p_um": 0.03725290298461914,
+       "normal_speed_rms_mm_s": 0.0019615391058432382,
+       "offset_mean_um": 0.011190468603547046,
+       "tangent_error_um": 0.3960213131329797
+      }
+     }
+    },
+    {
+     "seed": 19,
+     "holdout_score": 0.9988604187939686,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.9999784262062544,
+       "offset_p2p_um": 0.007450580596923828,
+       "normal_speed_rms_mm_s": 0.0011775242086992724,
+       "offset_mean_um": 0.016149629539936254,
+       "tangent_error_um": 0.021452967076708067
+      },
+      "slide-cube": {
+       "score": 0.9995064536444993,
+       "offset_p2p_um": 0.06146728992462158,
+       "normal_speed_rms_mm_s": 0.002579929109567495,
+       "offset_mean_um": 0.033347262353839315,
+       "tangent_error_um": 3.7088820416978265
+      },
+      "incline-cube": {
+       "score": 0.9997028106954379,
+       "offset_p2p_um": 0.04746641349417935,
+       "normal_speed_rms_mm_s": 0.002055073560512852,
+       "offset_mean_um": 0.029898045815444838,
+       "tangent_error_um": 2.3040941983743077
+      },
+      "lift-cube": {
+       "score": 0.9999222403492751,
+       "offset_p2p_um": 0.020489096641540527,
+       "normal_speed_rms_mm_s": 0.0016735445455508017,
+       "offset_mean_um": 0.05864047216662869,
+       "tangent_error_um": 0.002775531375971807
+      },
+      "rest-sphere": {
+       "score": 0.9993351464960044,
+       "offset_p2p_um": 0.05029141902923584,
+       "normal_speed_rms_mm_s": 0.005880020401180518,
+       "offset_mean_um": 0.051154536481745616,
+       "tangent_error_um": 0.02422681830747275
+      },
+      "slide-sphere": {
+       "score": 0.99965901660517,
+       "offset_p2p_um": 0.054016709327697754,
+       "normal_speed_rms_mm_s": 0.0012330578186780313,
+       "offset_mean_um": -0.011457881589095775,
+       "tangent_error_um": 0.9105883214035152
+      },
+      "incline-sphere": {
+       "score": 0.9989060583008721,
+       "offset_p2p_um": 0.09556946666683386,
+       "normal_speed_rms_mm_s": 0.0026870091009900347,
+       "offset_mean_um": 0.028164345551827206,
+       "tangent_error_um": 1.8083946313018087
+      },
+      "lift-sphere": {
+       "score": 0.9997671661839563,
+       "offset_p2p_um": 0.03818422555923462,
+       "normal_speed_rms_mm_s": 0.002525577054673027,
+       "offset_mean_um": -0.011494948888144323,
+       "tangent_error_um": 0.01434016730305961
+      },
+      "rest-cylinder": {
+       "score": 0.9977638528412666,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.011029966955426004,
+       "offset_mean_um": 0.017305225881726696,
+       "tangent_error_um": 0.010259900871717216
+      },
+      "slide-cylinder": {
+       "score": 0.9984452784726063,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.007755858163841362,
+       "offset_mean_um": -0.0070209366053713895,
+       "tangent_error_um": 1.230927750722096
+      },
+      "incline-cylinder": {
+       "score": 0.9980754833688135,
+       "offset_p2p_um": 0.11200602189481712,
+       "normal_speed_rms_mm_s": 0.006929650240608489,
+       "offset_mean_um": 0.03238719130699286,
+       "tangent_error_um": 1.8737342296600947
+      },
+      "lift-cylinder": {
+       "score": 0.9952630923634658,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.014345675384048639,
+       "offset_mean_um": 0.028946033412556953,
+       "tangent_error_um": 0.015925717063040676
+      }
+     }
+    },
+    {
+     "seed": 20,
+     "holdout_score": 0.9988558141825573,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.005962827537286941,
+       "tangent_error_um": 0.01639104669243964
+      },
+      "slide-cube": {
+       "score": 0.9980892807076517,
+       "offset_p2p_um": 0.11920928955078125,
+       "normal_speed_rms_mm_s": 0.005489791198783956,
+       "offset_mean_um": 0.032824018511404755,
+       "tangent_error_um": 2.396175619537659
+      },
+      "incline-cube": {
+       "score": 0.9978993216674471,
+       "offset_p2p_um": 0.11758752445356624,
+       "normal_speed_rms_mm_s": 0.007149283802281814,
+       "offset_mean_um": 0.03871183698772118,
+       "tangent_error_um": 0.6512089995228243
+      },
+      "lift-cube": {
+       "score": 0.9995234832788688,
+       "offset_p2p_um": 0.029802322387695312,
+       "normal_speed_rms_mm_s": 0.005832821709202753,
+       "offset_mean_um": 0.008556252600308211,
+       "tangent_error_um": 0.007065696377560898
+      },
+      "rest-sphere": {
+       "score": 0.999877944151642,
+       "offset_p2p_um": 0.02514570951461792,
+       "normal_speed_rms_mm_s": 0.0021593917267265,
+       "offset_mean_um": 0.04920807925024029,
+       "tangent_error_um": 0.007876624129365177
+      },
+      "slide-sphere": {
+       "score": 0.9972777112845461,
+       "offset_p2p_um": 0.10244548320770264,
+       "normal_speed_rms_mm_s": 0.011855804564919062,
+       "offset_mean_um": 0.03348214602211969,
+       "tangent_error_um": 4.123996580342685
+      },
+      "incline-sphere": {
+       "score": 0.998191958348415,
+       "offset_p2p_um": 0.12335023776011145,
+       "normal_speed_rms_mm_s": 0.0032935304671804317,
+       "offset_mean_um": 0.008008484375821693,
+       "tangent_error_um": 0.6930327399020684
+      },
+      "lift-sphere": {
+       "score": 0.9998302719451376,
+       "offset_p2p_um": 0.034458935260772705,
+       "normal_speed_rms_mm_s": 0.0018448541485865787,
+       "offset_mean_um": 0.039047719407069754,
+       "tangent_error_um": 6.972751641852921
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.01382920453846248,
+       "tangent_error_um": 0.014647019799876648
+      },
+      "slide-cylinder": {
+       "score": 0.9987113689864369,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.006013174085725515,
+       "offset_mean_um": 0.011077188281941066,
+       "tangent_error_um": 2.042940235548002
+      },
+      "incline-cylinder": {
+       "score": 0.9971633789660586,
+       "offset_p2p_um": 0.12188159667636533,
+       "normal_speed_rms_mm_s": 0.01035827200274891,
+       "offset_mean_um": 0.04021346255037629,
+       "tangent_error_um": 5.7264442546032575
+      },
+      "lift-cylinder": {
+       "score": 0.9997050508544835,
+       "offset_p2p_um": 0.04470348358154297,
+       "normal_speed_rms_mm_s": 0.002562768458618235,
+       "offset_mean_um": 0.008225349046759088,
+       "tangent_error_um": 0.01865148670492375
+      }
+     }
+    },
+    {
+     "seed": 21,
+     "holdout_score": 0.9980975294438417,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.005044423698197242,
+       "tangent_error_um": 0.012028910151702378
+      },
+      "slide-cube": {
+       "score": 0.9998095271549566,
+       "offset_p2p_um": 0.014901161193847656,
+       "normal_speed_rms_mm_s": 0.003863289737253973,
+       "offset_mean_um": 0.00199477514797619,
+       "tangent_error_um": 2.641954223420411
+      },
+      "incline-cube": {
+       "score": 0.9993926795063366,
+       "offset_p2p_um": 0.061212974598878755,
+       "normal_speed_rms_mm_s": 0.004149049334005319,
+       "offset_mean_um": 0.011532434262035355,
+       "tangent_error_um": 0.4770588117316726
+      },
+      "lift-cube": {
+       "score": 0.9991112254534469,
+       "offset_p2p_um": 0.07450580596923828,
+       "normal_speed_rms_mm_s": 0.00495323947728602,
+       "offset_mean_um": 0.0017569361828120615,
+       "tangent_error_um": 0.008962252220905112
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.03281858815956662,
+       "tangent_error_um": 0.015129504374471001
+      },
+      "slide-sphere": {
+       "score": 0.9978830190154726,
+       "offset_p2p_um": 0.11920928955078125,
+       "normal_speed_rms_mm_s": 0.006981903123321094,
+       "offset_mean_um": 0.010514914630710772,
+       "tangent_error_um": 1.9967181339066957
+      },
+      "incline-sphere": {
+       "score": 0.9963281162290474,
+       "offset_p2p_um": 0.15351736043500708,
+       "normal_speed_rms_mm_s": 0.009785749650887122,
+       "offset_mean_um": -0.0019127639933780754,
+       "tangent_error_um": 2.2434192747418593
+      },
+      "lift-sphere": {
+       "score": 0.9978455477937085,
+       "offset_p2p_um": 0.11920928955078125,
+       "normal_speed_rms_mm_s": 0.0072200064486197925,
+       "offset_mean_um": 0.008739890601296233,
+       "tangent_error_um": 0.01434591130604618
+      },
+      "rest-cylinder": {
+       "score": 0.9962296962498013,
+       "offset_p2p_um": 0.059604644775390625,
+       "normal_speed_rms_mm_s": 0.017463219245097885,
+       "offset_mean_um": 0.02892107178048553,
+       "tangent_error_um": 0.018918841736355312
+      },
+      "slide-cylinder": {
+       "score": 0.9977754138181093,
+       "offset_p2p_um": 0.11920928955078125,
+       "normal_speed_rms_mm_s": 0.007645801990300293,
+       "offset_mean_um": 0.009741359352760824,
+       "tangent_error_um": 0.3961972379972661
+      },
+      "incline-cylinder": {
+       "score": 0.9983559442354915,
+       "offset_p2p_um": 0.11377299510145766,
+       "normal_speed_rms_mm_s": 0.004328832041990887,
+       "offset_mean_um": 0.018199140951191684,
+       "tangent_error_um": 4.357724606885106
+      },
+      "lift-cylinder": {
+       "score": 0.99443918386973,
+       "offset_p2p_um": 0.17881393432617188,
+       "normal_speed_rms_mm_s": 0.013523243339880793,
+       "offset_mean_um": 0.0032996507349489124,
+       "tangent_error_um": 0.018027680584816397
+      }
+     }
+    },
+    {
+     "seed": 22,
+     "holdout_score": 0.9977488442716163,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.9995745063477258,
+       "offset_p2p_um": 0.029802322387695312,
+       "normal_speed_rms_mm_s": 0.005424577543659736,
+       "offset_mean_um": -0.04689962412681259,
+       "tangent_error_um": 0.023851021222836
+      },
+      "slide-cube": {
+       "score": 0.991416846314067,
+       "offset_p2p_um": 0.2086162567138672,
+       "normal_speed_rms_mm_s": 0.018501591112412234,
+       "offset_mean_um": -0.010758982888568872,
+       "tangent_error_um": 2.5704677510944967
+      },
+      "incline-cube": {
+       "score": 0.9977919470398249,
+       "offset_p2p_um": 0.1195917166685323,
+       "normal_speed_rms_mm_s": 0.007486899803847066,
+       "offset_mean_um": 0.017806654030784103,
+       "tangent_error_um": 5.575592549259467
+      },
+      "lift-cube": {
+       "score": 0.9880509074408741,
+       "offset_p2p_um": 0.2384185791015625,
+       "normal_speed_rms_mm_s": 0.022731612603604123,
+       "offset_mean_um": 0.03219891086314976,
+       "tangent_error_um": 0.01609206912212115
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.029055421776891244,
+       "tangent_error_um": 0.007029084737496972
+      },
+      "slide-sphere": {
+       "score": 0.9974678957559168,
+       "offset_p2p_um": 0.11175870895385742,
+       "normal_speed_rms_mm_s": 0.010169772180343081,
+       "offset_mean_um": 0.014089171095141509,
+       "tangent_error_um": 4.095944105688595
+      },
+      "incline-sphere": {
+       "score": 0.9993490685156852,
+       "offset_p2p_um": 0.07236087479906006,
+       "normal_speed_rms_mm_s": 0.002501477562309007,
+       "offset_mean_um": -0.01871401274419388,
+       "tangent_error_um": 2.0898798845595814
+      },
+      "lift-sphere": {
+       "score": 0.9997903494161295,
+       "offset_p2p_um": 0.029802322387695312,
+       "normal_speed_rms_mm_s": 0.003160654858034776,
+       "offset_mean_um": -0.0054941701489568005,
+       "tangent_error_um": 6.397840770508111
+      },
+      "rest-cylinder": {
+       "score": 0.99994362414672,
+       "offset_p2p_um": 0.007450580596923828,
+       "normal_speed_rms_mm_s": 0.0021257877287546305,
+       "offset_mean_um": 0.03195201656730484,
+       "tangent_error_um": 0.008886944525483612
+      },
+      "slide-cylinder": {
+       "score": 0.9998496030572851,
+       "offset_p2p_um": 0.03352761268615723,
+       "normal_speed_rms_mm_s": 0.0015154094922011098,
+       "offset_mean_um": 0.02063490243785419,
+       "tangent_error_um": 1.8426472430198655
+      },
+      "incline-cylinder": {
+       "score": 0.9998458516777508,
+       "offset_p2p_um": 0.03557752592531216,
+       "normal_speed_rms_mm_s": 0.001103500392712467,
+       "offset_mean_um": 0.01683085459183857,
+       "tangent_error_um": 1.3899247642685855
+      },
+      "lift-cylinder": {
+       "score": 0.9999055315474158,
+       "offset_p2p_um": 0.022351741790771484,
+       "normal_speed_rms_mm_s": 0.001872636034849789,
+       "offset_mean_um": 0.02184804523892937,
+       "tangent_error_um": 0.008973698739968552
+      }
+     }
+    },
+    {
+     "seed": 23,
+     "holdout_score": 0.9971990778682353,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.05507129965942603,
+       "tangent_error_um": 0.007990437791899948
+      },
+      "slide-cube": {
+       "score": 0.991436216845302,
+       "offset_p2p_um": 0.2086162567138672,
+       "normal_speed_rms_mm_s": 0.01845382830984619,
+       "offset_mean_um": 0.021643175438212894,
+       "tangent_error_um": 6.450060943426892
+      },
+      "incline-cube": {
+       "score": 0.9934752293667125,
+       "offset_p2p_um": 0.20781932939806236,
+       "normal_speed_rms_mm_s": 0.012587176784724156,
+       "offset_mean_um": 0.07711935475634979,
+       "tangent_error_um": 3.6334799843038565
+      },
+      "lift-cube": {
+       "score": 0.9872811158840049,
+       "offset_p2p_um": 0.2384185791015625,
+       "normal_speed_rms_mm_s": 0.024234332662892016,
+       "offset_mean_um": 0.07286990886318852,
+       "tangent_error_um": 0.024032849369664742
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.0041767144326465555,
+       "tangent_error_um": 0.023036407623299445
+      },
+      "slide-sphere": {
+       "score": 0.9995582200371098,
+       "offset_p2p_um": 0.059604644775390625,
+       "normal_speed_rms_mm_s": 0.002061299501682924,
+       "offset_mean_um": 0.0007331687786061308,
+       "tangent_error_um": 0.5521996338955945
+      },
+      "incline-sphere": {
+       "score": 0.9982979597357156,
+       "offset_p2p_um": 0.09675771646400211,
+       "normal_speed_rms_mm_s": 0.007730593110844832,
+       "offset_mean_um": 0.08173667912516276,
+       "tangent_error_um": 2.2441834599312562
+      },
+      "lift-sphere": {
+       "score": 0.9977867948620766,
+       "offset_p2p_um": 0.06705522537231445,
+       "normal_speed_rms_mm_s": 0.012433383286879445,
+       "offset_mean_um": 0.03319131023740719,
+       "tangent_error_um": 0.009571767978223747
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.007749484921826255,
+       "tangent_error_um": 0.012995151058410807
+      },
+      "slide-cylinder": {
+       "score": 0.9994033183463709,
+       "offset_p2p_um": 0.0521540641784668,
+       "normal_speed_rms_mm_s": 0.005150235907562018,
+       "offset_mean_um": -0.0019942460176156336,
+       "tangent_error_um": 4.591641385015416
+      },
+      "incline-cylinder": {
+       "score": 0.999369169922929,
+       "offset_p2p_um": 0.05603231477413484,
+       "normal_speed_rms_mm_s": 0.00504038481960207,
+       "offset_mean_um": 0.007012930309511169,
+       "tangent_error_um": 4.53891921288365
+      },
+      "lift-cylinder": {
+       "score": 0.9997809094186046,
+       "offset_p2p_um": 0.03725290298461914,
+       "normal_speed_rms_mm_s": 0.0024173920716638927,
+       "offset_mean_um": -0.010844895218132774,
+       "tangent_error_um": 0.009482498294804263
+      }
+     }
+    },
+    {
+     "seed": 24,
+     "holdout_score": 0.9986862219269126,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.9989745060856513,
+       "offset_p2p_um": 0.059604644775390625,
+       "normal_speed_rms_mm_s": 0.007539205717499393,
+       "offset_mean_um": 0.07678483832346114,
+       "tangent_error_um": 0.007794790454421116
+      },
+      "slide-cube": {
+       "score": 0.9961478662650802,
+       "offset_p2p_um": 0.16391277313232422,
+       "normal_speed_rms_mm_s": 0.00889508464696305,
+       "offset_mean_um": 0.05866606617541501,
+       "tangent_error_um": 0.8266499848247593
+      },
+      "incline-cube": {
+       "score": 0.9977773960774352,
+       "offset_p2p_um": 0.1189889744235284,
+       "normal_speed_rms_mm_s": 0.00766835530091777,
+       "offset_mean_um": 0.030930376489716083,
+       "tangent_error_um": 3.422427516216452
+      },
+      "lift-cube": {
+       "score": 0.9969836281926765,
+       "offset_p2p_um": 0.1341104507446289,
+       "normal_speed_rms_mm_s": 0.009604910925609137,
+       "offset_mean_um": 0.052588626671799026,
+       "tangent_error_um": 0.011991620902861896
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.017200157020891282,
+       "tangent_error_um": 0.009356645007087433
+      },
+      "slide-sphere": {
+       "score": 0.999338381390304,
+       "offset_p2p_um": 0.059604644775390625,
+       "normal_speed_rms_mm_s": 0.004903923700308263,
+       "offset_mean_um": 0.013360769936672639,
+       "tangent_error_um": 3.3734533085405416
+      },
+      "incline-sphere": {
+       "score": 0.9982156585921677,
+       "offset_p2p_um": 0.10596442318044907,
+       "normal_speed_rms_mm_s": 0.00696653774506243,
+       "offset_mean_um": 0.006570606518097044,
+       "tangent_error_um": 3.670753012143714
+      },
+      "lift-sphere": {
+       "score": 0.9996155868767743,
+       "offset_p2p_um": 0.04470348358154297,
+       "normal_speed_rms_mm_s": 0.0038240324742242586,
+       "offset_mean_um": 0.005429403029426514,
+       "tangent_error_um": 0.018689474937968173
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.001862777807004612,
+       "tangent_error_um": 0.021324308649613852
+      },
+      "slide-cylinder": {
+       "score": 0.9996552941591932,
+       "offset_p2p_um": 0.04470348358154297,
+       "normal_speed_rms_mm_s": 0.003323816452940367,
+       "offset_mean_um": -0.005825082426763924,
+       "tangent_error_um": 0.6509775127224683
+      },
+      "incline-cylinder": {
+       "score": 0.99844839873715,
+       "offset_p2p_um": 0.10005886844771661,
+       "normal_speed_rms_mm_s": 0.006300729215045314,
+       "offset_mean_um": 0.02604010246918021,
+       "tangent_error_um": 1.9167027905408724
+      },
+      "lift-cylinder": {
+       "score": 0.9990779467465183,
+       "offset_p2p_um": 0.07450580596923828,
+       "normal_speed_rms_mm_s": 0.005247213198537676,
+       "offset_mean_um": -0.004875138558909111,
+       "tangent_error_um": 0.018829760752752712
+      }
+     }
+    },
+    {
+     "seed": 25,
+     "holdout_score": 0.9993599581283137,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.9991131393992654,
+       "offset_p2p_um": 0.029802322387695312,
+       "normal_speed_rms_mm_s": 0.008426120872945073,
+       "offset_mean_um": -0.030518250666767836,
+       "tangent_error_um": 0.01282044668148527
+      },
+      "slide-cube": {
+       "score": 0.9981187721863626,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.009466465243971739,
+       "offset_mean_um": -6.92177074034997e-05,
+       "tangent_error_um": 3.4950371225409715
+      },
+      "incline-cube": {
+       "score": 0.9976690164201947,
+       "offset_p2p_um": 0.12074748764745458,
+       "normal_speed_rms_mm_s": 0.00802339290343586,
+       "offset_mean_um": 0.026112218587076477,
+       "tangent_error_um": 0.94711652266931
+      },
+      "lift-cube": {
+       "score": 0.9987247637806247,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.005911912284282507,
+       "offset_mean_um": 0.0022284670118292455,
+       "tangent_error_um": 0.014231116621802618
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.015154924551397109,
+       "tangent_error_um": 0.026738716157769432
+      },
+      "slide-sphere": {
+       "score": 0.9999483032711161,
+       "offset_p2p_um": 0.017695128917694092,
+       "normal_speed_rms_mm_s": 0.0012335790715148588,
+       "offset_mean_um": 0.0002810651920989761,
+       "tangent_error_um": 3.2253418054841685
+      },
+      "incline-sphere": {
+       "score": 0.9998147286564977,
+       "offset_p2p_um": 0.03559805891728551,
+       "normal_speed_rms_mm_s": 0.0020011818802156064,
+       "offset_mean_um": 0.0034239600126618783,
+       "tangent_error_um": 1.064206847186902
+      },
+      "lift-sphere": {
+       "score": 0.9999302319526537,
+       "offset_p2p_um": 0.022351741790771484,
+       "normal_speed_rms_mm_s": 0.0011329110800440759,
+       "offset_mean_um": -0.0017557740859034919,
+       "tangent_error_um": 0.0023454618520211633
+      },
+      "rest-cylinder": {
+       "score": 0.9997230450299252,
+       "offset_p2p_um": 0.014901161193847656,
+       "normal_speed_rms_mm_s": 0.004765694723420069,
+       "offset_mean_um": -0.0093066232359268,
+       "tangent_error_um": 0.006186224946997657
+      },
+      "slide-cylinder": {
+       "score": 0.9996532771916989,
+       "offset_p2p_um": 0.0521540641784668,
+       "normal_speed_rms_mm_s": 0.002003546530337662,
+       "offset_mean_um": -0.007983987877600556,
+       "tangent_error_um": 1.538269666216427
+      },
+      "incline-cylinder": {
+       "score": 0.9998094592266829,
+       "offset_p2p_um": 0.03135615748300902,
+       "normal_speed_rms_mm_s": 0.002705374659501824,
+       "offset_mean_um": -0.00566670172146086,
+       "tangent_error_um": 9.627899502424231
+      },
+      "lift-cylinder": {
+       "score": 0.9998147604247423,
+       "offset_p2p_um": 0.03725290298461914,
+       "normal_speed_rms_mm_s": 0.0016722534399499407,
+       "offset_mean_um": -0.006026479211729368,
+       "tangent_error_um": 0.009463997648501005
+      }
+     }
+    },
+    {
+     "seed": 26,
+     "holdout_score": 0.9971187380549563,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.02120596789834117,
+       "tangent_error_um": 0.0215046477198074
+      },
+      "slide-cube": {
+       "score": 0.9957513811952654,
+       "offset_p2p_um": 0.16391277313232422,
+       "normal_speed_rms_mm_s": 0.010723336469234618,
+       "offset_mean_um": 0.005225051051832047,
+       "tangent_error_um": 1.4535974755458103
+      },
+      "incline-cube": {
+       "score": 0.9973882299250815,
+       "offset_p2p_um": 0.12189012613822436,
+       "normal_speed_rms_mm_s": 0.009325194601732116,
+       "offset_mean_um": 0.03963455247759089,
+       "tangent_error_um": 7.487178194495088
+      },
+      "lift-cube": {
+       "score": 0.9978973046506976,
+       "offset_p2p_um": 0.11920928955078125,
+       "normal_speed_rms_mm_s": 0.006888966327206599,
+       "offset_mean_um": -0.004862758847024386,
+       "tangent_error_um": 0.01347310820528522
+      },
+      "rest-sphere": {
+       "score": 0.9976611781211668,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.011442686731266888,
+       "offset_mean_um": 0.04036609887980172,
+       "tangent_error_um": 0.03181730493356588
+      },
+      "slide-sphere": {
+       "score": 0.9966629575099856,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.00889379839592292,
+       "offset_mean_um": 0.032504619399561445,
+       "tangent_error_um": 1.6506371236350803
+      },
+      "incline-sphere": {
+       "score": 0.9963252576606616,
+       "offset_p2p_um": 0.1460455821000739,
+       "normal_speed_rms_mm_s": 0.010879934442065855,
+       "offset_mean_um": 0.005602090626045082,
+       "tangent_error_um": 1.5258665174537922
+      },
+      "lift-sphere": {
+       "score": 0.9911704717261965,
+       "offset_p2p_um": 0.17881393432617188,
+       "normal_speed_rms_mm_s": 0.0219154272186943,
+       "offset_mean_um": 0.042240559253333164,
+       "tangent_error_um": 0.01955113222242781
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.04390315605506956,
+       "tangent_error_um": 0.009703057138866085
+      },
+      "slide-cylinder": {
+       "score": 0.9958141702916686,
+       "offset_p2p_um": 0.17881393432617188,
+       "normal_speed_rms_mm_s": 0.007639152565308508,
+       "offset_mean_um": 0.036760450689423574,
+       "tangent_error_um": 0.8905983029680329
+      },
+      "incline-cylinder": {
+       "score": 0.9979169374194996,
+       "offset_p2p_um": 0.12692878576664457,
+       "normal_speed_rms_mm_s": 0.005168170927556503,
+       "offset_mean_um": 0.03853005885018649,
+       "tangent_error_um": 2.6762107518451903
+      },
+      "lift-cylinder": {
+       "score": 0.9988369681592533,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.0049836360383322545,
+       "offset_mean_um": -0.0005843686685915599,
+       "tangent_error_um": 0.6309772406268801
+      }
+     }
+    },
+    {
+     "seed": 27,
+     "holdout_score": 0.9947806543668613,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.9992014876829348,
+       "offset_p2p_um": 0.029802322387695312,
+       "normal_speed_rms_mm_s": 0.0079394921384147,
+       "offset_mean_um": 0.09484125525899278,
+       "tangent_error_um": 0.008397676415530188
+      },
+      "slide-cube": {
+       "score": 0.996848834000158,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.007893233457713691,
+       "offset_mean_um": 0.02711681606060733,
+       "tangent_error_um": 1.1430843723483453
+      },
+      "incline-cube": {
+       "score": 0.9956861690954089,
+       "offset_p2p_um": 0.1515969683257845,
+       "normal_speed_rms_mm_s": 0.012637351331847268,
+       "offset_mean_um": 0.025793206977831436,
+       "tangent_error_um": 3.1011842799957887
+      },
+      "lift-cube": {
+       "score": 0.9978955838483449,
+       "offset_p2p_um": 0.11920928955078125,
+       "normal_speed_rms_mm_s": 0.006900227366533694,
+       "offset_mean_um": 0.03040380144775968,
+       "tangent_error_um": 5.989273469849871
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.009899351144371238,
+       "tangent_error_um": 0.011980930426728084
+      },
+      "slide-sphere": {
+       "score": 0.9910855097260686,
+       "offset_p2p_um": 0.2086162567138672,
+       "normal_speed_rms_mm_s": 0.019300565536415678,
+       "offset_mean_um": 0.05192272833248481,
+       "tangent_error_um": 4.946231617995058
+      },
+      "incline-sphere": {
+       "score": 0.993396100543189,
+       "offset_p2p_um": 0.2259118220548917,
+       "normal_speed_rms_mm_s": 0.009351186730078098,
+       "offset_mean_um": 0.04873265260138771,
+       "tangent_error_um": 3.197532002218401
+      },
+      "lift-sphere": {
+       "score": 0.9913301612033791,
+       "offset_p2p_um": 0.17881393432617188,
+       "normal_speed_rms_mm_s": 0.02158033449080845,
+       "offset_mean_um": 0.04064538762516001,
+       "tangent_error_um": 0.019598303715300205
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.008207266245091605,
+       "tangent_error_um": 0.0019590770689029515
+      },
+      "slide-cylinder": {
+       "score": 0.9898061422887754,
+       "offset_p2p_um": 0.2086162567138672,
+       "normal_speed_rms_mm_s": 0.02212062900230971,
+       "offset_mean_um": 0.023567268653554133,
+       "tangent_error_um": 5.320994956874619
+      },
+      "incline-cylinder": {
+       "score": 0.986744527359973,
+       "offset_p2p_um": 0.26342593317796315,
+       "normal_speed_rms_mm_s": 0.022608523064616925,
+       "offset_mean_um": 0.046945309071219334,
+       "tangent_error_um": 2.5922115461191706
+      },
+      "lift-cylinder": {
+       "score": 0.995373336654105,
+       "offset_p2p_um": 0.17881393432617188,
+       "normal_speed_rms_mm_s": 0.009911707253318204,
+       "offset_mean_um": 0.011040066963628284,
+       "tangent_error_um": 0.004952564125609836
+      }
+     }
+    },
+    {
+     "seed": 28,
+     "holdout_score": 0.9990027329927164,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.007345364087807393,
+       "tangent_error_um": 0.012652864579958054
+      },
+      "slide-cube": {
+       "score": 0.9987292064215544,
+       "offset_p2p_um": 0.09685754776000977,
+       "normal_speed_rms_mm_s": 0.004547696772529007,
+       "offset_mean_um": 0.02473001678708502,
+       "tangent_error_um": 2.5545778249527706
+      },
+      "incline-cube": {
+       "score": 0.9996486646355792,
+       "offset_p2p_um": 0.04394664195050968,
+       "normal_speed_rms_mm_s": 0.003509356038774913,
+       "offset_mean_um": 0.00514529019858931,
+       "tangent_error_um": 2.0162969711922663
+      },
+      "lift-cube": {
+       "score": 0.9991786944793999,
+       "offset_p2p_um": 0.07450580596923828,
+       "normal_speed_rms_mm_s": 0.004296012227379655,
+       "offset_mean_um": 0.006462661728885415,
+       "tangent_error_um": 0.03165840128997938
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.01677547568912363,
+       "tangent_error_um": 0.015704091867259767
+      },
+      "slide-sphere": {
+       "score": 0.9993276662390558,
+       "offset_p2p_um": 0.059604644775390625,
+       "normal_speed_rms_mm_s": 0.005001373605074077,
+       "offset_mean_um": 0.0034176866763708565,
+       "tangent_error_um": 2.5016698094145533
+      },
+      "incline-sphere": {
+       "score": 0.9924741883358021,
+       "offset_p2p_um": 0.2146973297270649,
+       "normal_speed_rms_mm_s": 0.014845233516396791,
+       "offset_mean_um": 0.009772752937857648,
+       "tangent_error_um": 1.827660382195005
+      },
+      "lift-sphere": {
+       "score": 0.9988827876295016,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.004550508137151187,
+       "offset_mean_um": -0.004199929248073007,
+       "tangent_error_um": 13.35566949039028
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.0049633629289891346,
+       "tangent_error_um": 0.009791402796141126
+      },
+      "slide-cylinder": {
+       "score": 0.9999358131647063,
+       "offset_p2p_um": 0.01862645149230957,
+       "normal_speed_rms_mm_s": 0.0015190951534429257,
+       "offset_mean_um": 0.0030285730732738797,
+       "tangent_error_um": 5.144077143766028
+      },
+      "incline-cylinder": {
+       "score": 0.9999327760936224,
+       "offset_p2p_um": 0.02079534603544042,
+       "normal_speed_rms_mm_s": 0.0013137774600943822,
+       "offset_mean_um": 0.0074881376339180905,
+       "tangent_error_um": 1.0497865507920845
+      },
+      "lift-cylinder": {
+       "score": 0.9999229989133748,
+       "offset_p2p_um": 0.01862645149230957,
+       "normal_speed_rms_mm_s": 0.0018603900367892522,
+       "offset_mean_um": 0.0027815729722575466,
+       "tangent_error_um": 0.004280513197620301
+      }
+     }
+    },
+    {
+     "seed": 29,
+     "holdout_score": 0.9986076922170292,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.03461604000665197,
+       "tangent_error_um": 0.0011067106655932519
+      },
+      "slide-cube": {
+       "score": 0.9984712566877844,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.0076032987372693745,
+       "offset_mean_um": 0.02215064554641403,
+       "tangent_error_um": 0.4387637057447276
+      },
+      "incline-cube": {
+       "score": 0.9967149910778684,
+       "offset_p2p_um": 0.12067428065837271,
+       "normal_speed_rms_mm_s": 0.01227837397361379,
+       "offset_mean_um": 0.03141123361741102,
+       "tangent_error_um": 1.739203466880183
+      },
+      "lift-cube": {
+       "score": 0.9961389320222571,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.011246615372374123,
+       "offset_mean_um": 0.021185808887733484,
+       "tangent_error_um": 0.008470659819243697
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.0008052001426728239,
+       "tangent_error_um": 0.017028686589016448
+      },
+      "slide-sphere": {
+       "score": 0.9995081001456401,
+       "offset_p2p_um": 0.059604644775390625,
+       "normal_speed_rms_mm_s": 0.0029600977819948322,
+       "offset_mean_um": 0.005227480238911483,
+       "tangent_error_um": 0.3515331985776091
+      },
+      "incline-sphere": {
+       "score": 0.9991377862078148,
+       "offset_p2p_um": 0.07145560200483292,
+       "normal_speed_rms_mm_s": 0.0051567518167776666,
+       "offset_mean_um": 0.050755459083523614,
+       "tangent_error_um": 1.8187607792721958
+      },
+      "lift-sphere": {
+       "score": 0.9997099373721314,
+       "offset_p2p_um": 0.04470348358154297,
+       "normal_speed_rms_mm_s": 0.0024754466018540536,
+       "offset_mean_um": 0.01008496519752406,
+       "tangent_error_um": 0.01228450916250979
+      },
+      "rest-cylinder": {
+       "score": 0.9997879945685153,
+       "offset_p2p_um": 0.014901161193847656,
+       "normal_speed_rms_mm_s": 0.004106540241523837,
+       "offset_mean_um": 0.016337841353878394,
+       "tangent_error_um": 0.004039267104972837
+      },
+      "slide-cylinder": {
+       "score": 0.9956897001420316,
+       "offset_p2p_um": 0.16391277313232422,
+       "normal_speed_rms_mm_s": 0.010980546186586703,
+       "offset_mean_um": 0.042104539892496747,
+       "tangent_error_um": 1.7178956999327322
+      },
+      "incline-cylinder": {
+       "score": 0.9996929938196057,
+       "offset_p2p_um": 0.05033667246218121,
+       "normal_speed_rms_mm_s": 0.001516768920830053,
+       "offset_mean_um": 0.010202006971815489,
+       "tangent_error_um": 1.659271966759548
+      },
+      "lift-cylinder": {
+       "score": 0.9984406145606991,
+       "offset_p2p_um": 0.1043081283569336,
+       "normal_speed_rms_mm_s": 0.005632377414819876,
+       "offset_mean_um": 0.013312653919585443,
+       "tangent_error_um": 1.1291838910087237
+      }
+     }
+    },
+    {
+     "seed": 30,
+     "holdout_score": 0.9984327561300416,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.9992562808395399,
+       "offset_p2p_um": 0.029802322387695312,
+       "normal_speed_rms_mm_s": 0.007622140417255357,
+       "offset_mean_um": 0.10241575533476155,
+       "tangent_error_um": 0.003955922427763643
+      },
+      "slide-cube": {
+       "score": 0.9972954309112818,
+       "offset_p2p_um": 0.11920928955078125,
+       "normal_speed_rms_mm_s": 0.0100896994418095,
+       "offset_mean_um": 0.015612336781753083,
+       "tangent_error_um": 2.900926710055858
+      },
+      "incline-cube": {
+       "score": 0.9970087503493079,
+       "offset_p2p_um": 0.13342161057916524,
+       "normal_speed_rms_mm_s": 0.00958255086414861,
+       "offset_mean_um": 0.04623621134770463,
+       "tangent_error_um": 1.4653383478435495
+      },
+      "lift-cube": {
+       "score": 0.9951635497181572,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.01465678563434427,
+       "offset_mean_um": 0.02697570728440429,
+       "tangent_error_um": 5.652369207004792
+      },
+      "rest-sphere": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -0.00011575760489046516,
+       "tangent_error_um": 0.012591715223791785
+      },
+      "slide-sphere": {
+       "score": 0.9999412084166134,
+       "offset_p2p_um": 0.014901161193847656,
+       "normal_speed_rms_mm_s": 0.0017524359580425141,
+       "offset_mean_um": -0.002024252480871723,
+       "tangent_error_um": 4.713657565036993
+      },
+      "incline-sphere": {
+       "score": 0.9991893873289173,
+       "offset_p2p_um": 0.05521970485034,
+       "normal_speed_rms_mm_s": 0.006519798079095599,
+       "offset_mean_um": 0.026018418465089607,
+       "tangent_error_um": 1.972371382731308
+      },
+      "lift-sphere": {
+       "score": 0.9999396420504103,
+       "offset_p2p_um": 0.01862645149230957,
+       "normal_speed_rms_mm_s": 0.0014010784185755163,
+       "offset_mean_um": 0.0023305163577661916,
+       "tangent_error_um": 0.024100886822261774
+      },
+      "rest-cylinder": {
+       "score": 1.0,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 0.021734304023190987,
+       "tangent_error_um": 0.007946605739513606
+      },
+      "slide-cylinder": {
+       "score": 0.9987893472220635,
+       "offset_p2p_um": 0.08940696716308594,
+       "normal_speed_rms_mm_s": 0.005397118832667528,
+       "offset_mean_um": 0.005783765280480819,
+       "tangent_error_um": 0.8218967068445899
+      },
+      "incline-cylinder": {
+       "score": 0.99801314758954,
+       "offset_p2p_um": 0.1105896136333051,
+       "normal_speed_rms_mm_s": 0.00753623923939982,
+       "offset_mean_um": 0.03827256524858953,
+       "tangent_error_um": 0.5786407343569376
+      },
+      "lift-cylinder": {
+       "score": 0.9965963291346696,
+       "offset_p2p_um": 0.14901161193847656,
+       "normal_speed_rms_mm_s": 0.009226156944745042,
+       "offset_mean_um": -0.02413789808335964,
+       "tangent_error_um": 0.01369256779270036
+      }
+     }
+    }
+   ]
+  },
+  "stock": {
+   "seeds": 10,
+   "min": 0.0022853297252708967,
+   "median": 0.010834700443987794,
+   "max": 0.051111658363202334,
+   "hard_failure_seeds": 0,
+   "runs": [
+    {
+     "seed": 1,
+     "holdout_score": 0.005975659320243951,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.0677219499457895,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -8.420582503373964,
+       "tangent_error_um": 0.018961898005091956
+      },
+      "slide-cube": {
+       "score": 1.2783765912086107e-06,
+       "offset_p2p_um": 77.81386375427246,
+       "normal_speed_rms_mm_s": 10.15399997400084,
+       "offset_mean_um": -1.2240010309945049,
+       "tangent_error_um": 2.8677877963848566
+      },
+      "incline-cube": {
+       "score": 2.336404338884462e-06,
+       "offset_p2p_um": 75.11456772565927,
+       "normal_speed_rms_mm_s": 7.149219871303062,
+       "offset_mean_um": 1.8903050835683555,
+       "tangent_error_um": 3.894145849294077
+      },
+      "lift-cube": {
+       "score": 3.0627386974607097e-06,
+       "offset_p2p_um": 77.42643356323242,
+       "normal_speed_rms_mm_s": 6.630227187283438,
+       "offset_mean_um": -0.345996578930453,
+       "tangent_error_um": 0.016936914861749447
+      },
+      "rest-sphere": {
+       "score": 0.003950493323226311,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -32.75738923108618,
+       "tangent_error_um": 0.008915179989406587
+      },
+      "slide-sphere": {
+       "score": 5.08951248488003e-07,
+       "offset_p2p_um": 31.09872341156006,
+       "normal_speed_rms_mm_s": 4.6655985298252665,
+       "offset_mean_um": -18.157196328372073,
+       "tangent_error_um": 5.415189762098381
+      },
+      "incline-sphere": {
+       "score": 5.806752145409083e-07,
+       "offset_p2p_um": 31.06552270336349,
+       "normal_speed_rms_mm_s": 4.067517017132931,
+       "offset_mean_um": -19.4487513034876,
+       "tangent_error_um": 2.813434052705777
+      },
+      "lift-sphere": {
+       "score": 1.0505650348520084e-06,
+       "offset_p2p_um": 31.1434268951416,
+       "normal_speed_rms_mm_s": 3.1515226773803473,
+       "offset_mean_um": -18.61687596725556,
+       "tangent_error_um": 0.004887627755859223
+      },
+      "rest-cylinder": {
+       "score": 4.607151872295674e-06,
+       "offset_p2p_um": 62.43586540222168,
+       "normal_speed_rms_mm_s": 0.880378829793401,
+       "offset_mean_um": -15.285031129838437,
+       "tangent_error_um": 0.012772358922726434
+      },
+      "slide-cylinder": {
+       "score": 1.1364681848441563e-05,
+       "offset_p2p_um": 62.43586540222168,
+       "normal_speed_rms_mm_s": 4.259293252469113,
+       "offset_mean_um": -1.0463974172775625,
+       "tangent_error_um": 1.1145846099503063
+      },
+      "incline-cylinder": {
+       "score": 7.699152627860124e-06,
+       "offset_p2p_um": 61.51485017028002,
+       "normal_speed_rms_mm_s": 4.4386654819130635,
+       "offset_mean_um": -2.2671436946488304,
+       "tangent_error_um": 1.8809449202342763
+      },
+      "lift-cylinder": {
+       "score": 2.979876437563358e-06,
+       "offset_p2p_um": 62.346458435058594,
+       "normal_speed_rms_mm_s": 8.347359204560712,
+       "offset_mean_um": -0.5870775427095547,
+       "tangent_error_um": 0.0029691246871819295
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "holdout_score": 0.01723099874953893,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.00016651410014974344,
+       "offset_p2p_um": 20.891427993774414,
+       "normal_speed_rms_mm_s": 0.023192188270485015,
+       "offset_mean_um": 22.873771468509705,
+       "tangent_error_um": 0.012748558599455213
+      },
+      "slide-cube": {
+       "score": 2.783234887088902e-07,
+       "offset_p2p_um": 103.35445404052734,
+       "normal_speed_rms_mm_s": 9.303776761830836,
+       "offset_mean_um": 3.9267930826027433,
+       "tangent_error_um": 3.186715669437971
+      },
+      "incline-cube": {
+       "score": 4.997913617975714e-07,
+       "offset_p2p_um": 110.32609420076611,
+       "normal_speed_rms_mm_s": 11.476889673248458,
+       "offset_mean_um": 1.194157035829719,
+       "tangent_error_um": 5.505564661018349
+      },
+      "lift-cube": {
+       "score": 4.91457665193447e-07,
+       "offset_p2p_um": 103.74188423156738,
+       "normal_speed_rms_mm_s": 7.004181330622623,
+       "offset_mean_um": -3.9074184271719283,
+       "tangent_error_um": 0.014067708662558596
+      },
+      "rest-sphere": {
+       "score": 0.006166072584666193,
+       "offset_p2p_um": 0.014901161193847656,
+       "normal_speed_rms_mm_s": 0.0006737919669287844,
+       "offset_mean_um": -26.3907831174458,
+       "tangent_error_um": 0.00780597402771985
+      },
+      "slide-sphere": {
+       "score": 1.119592974032443e-06,
+       "offset_p2p_um": 34.339725971221924,
+       "normal_speed_rms_mm_s": 2.53414750512882,
+       "offset_mean_um": -20.23559898527851,
+       "tangent_error_um": 3.2006902594802926
+      },
+      "incline-sphere": {
+       "score": 1.195959886368689e-06,
+       "offset_p2p_um": 34.39713439520875,
+       "normal_speed_rms_mm_s": 2.4413379884738298,
+       "offset_mean_um": -20.276983875371226,
+       "tangent_error_um": 1.6537947756313311
+      },
+      "lift-sphere": {
+       "score": 5.703358330251205e-07,
+       "offset_p2p_um": 34.436583518981934,
+       "normal_speed_rms_mm_s": 3.295727313073498,
+       "offset_mean_um": -21.739205691266385,
+       "tangent_error_um": 0.009742776604014992
+      },
+      "rest-cylinder": {
+       "score": 0.20043040171323517,
+       "offset_p2p_um": 5.990266799926758,
+       "normal_speed_rms_mm_s": 0.006344040103815951,
+       "offset_mean_um": 0.04472588973717754,
+       "tangent_error_um": 0.008363009928774806
+      },
+      "slide-cylinder": {
+       "score": 8.640080390313648e-07,
+       "offset_p2p_um": 77.76916027069092,
+       "normal_speed_rms_mm_s": 10.409217874483245,
+       "offset_mean_um": 2.307336505082647,
+       "tangent_error_um": 4.983265603194533
+      },
+      "incline-cylinder": {
+       "score": 2.357923487280703e-06,
+       "offset_p2p_um": 72.54046815372354,
+       "normal_speed_rms_mm_s": 5.573841313958767,
+       "offset_mean_um": -3.0896316349332147,
+       "tangent_error_um": 3.25705216796492
+      },
+      "lift-cylinder": {
+       "score": 1.619203680601725e-06,
+       "offset_p2p_um": 77.60897278785706,
+       "normal_speed_rms_mm_s": 7.46976021451976,
+       "offset_mean_um": -2.3912255724889397,
+       "tangent_error_um": 0.01234368845552165
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "holdout_score": 0.0022853297252708967,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.021299884055889434,
+       "offset_p2p_um": 4.075467586517334,
+       "normal_speed_rms_mm_s": 0.004363995985301454,
+       "offset_mean_um": 8.872940841393829,
+       "tangent_error_um": 0.003714649320789079
+      },
+      "slide-cube": {
+       "score": 5.2732146298177805e-05,
+       "offset_p2p_um": 31.113624572753906,
+       "normal_speed_rms_mm_s": 3.9536481604397817,
+       "offset_mean_um": -0.009412304020077039,
+       "tangent_error_um": 0.2875576494836668
+      },
+      "incline-cube": {
+       "score": 9.160264915847461e-05,
+       "offset_p2p_um": 31.115191258285215,
+       "normal_speed_rms_mm_s": 2.9932037038124952,
+       "offset_mean_um": 0.556175709779172,
+       "tangent_error_um": 1.2213859371911686
+      },
+      "lift-cube": {
+       "score": 4.0605877448713726e-05,
+       "offset_p2p_um": 30.785799026489258,
+       "normal_speed_rms_mm_s": 4.556233108687287,
+       "offset_mean_um": -0.05146908745136639,
+       "tangent_error_um": 0.009900908374940455
+      },
+      "rest-sphere": {
+       "score": 0.0004998256919773414,
+       "offset_p2p_um": 9.208917617797852,
+       "normal_speed_rms_mm_s": 0.009814092940427475,
+       "offset_mean_um": -28.622515988284047,
+       "tangent_error_um": 0.007148733387235798
+      },
+      "slide-sphere": {
+       "score": 4.899451200098036e-09,
+       "offset_p2p_um": 127.67314910888672,
+       "normal_speed_rms_mm_s": 11.718667995686335,
+       "offset_mean_um": -18.060626842113116,
+       "tangent_error_um": 4.556850245110884
+      },
+      "incline-sphere": {
+       "score": 8.069028149420589e-09,
+       "offset_p2p_um": 101.79536083958219,
+       "normal_speed_rms_mm_s": 10.391384530083918,
+       "offset_mean_um": -19.821440710627805,
+       "tangent_error_um": 2.029217415356643
+      },
+      "lift-sphere": {
+       "score": 7.853995552389347e-09,
+       "offset_p2p_um": 117.83838272094727,
+       "normal_speed_rms_mm_s": 12.370251518375031,
+       "offset_mean_um": -14.780569883138606,
+       "tangent_error_um": 0.0073475935098348
+      },
+      "rest-cylinder": {
+       "score": 0.005427861861464474,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 28.072835652856455,
+       "tangent_error_um": 0.0012602959214643424
+      },
+      "slide-cylinder": {
+       "score": 5.044773296390634e-06,
+       "offset_p2p_um": 61.94412708282471,
+       "normal_speed_rms_mm_s": 4.549105889646673,
+       "offset_mean_um": 3.0085605096036376,
+       "tangent_error_um": 0.4350821193547295
+      },
+      "incline-cylinder": {
+       "score": 2.7514052515813146e-06,
+       "offset_p2p_um": 61.82974492095067,
+       "normal_speed_rms_mm_s": 7.463522157185472,
+       "offset_mean_um": -2.2279632193985086,
+       "tangent_error_um": 2.024599281546401
+      },
+      "lift-cylinder": {
+       "score": 3.6274199912720043e-06,
+       "offset_p2p_um": 62.4433159828186,
+       "normal_speed_rms_mm_s": 7.55291640289671,
+       "offset_mean_um": -0.623306071621308,
+       "tangent_error_um": 0.008600667865967913
+      }
+     }
+    },
+    {
+     "seed": 4,
+     "holdout_score": 0.012097274965236278,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.004794606676048822,
+       "offset_p2p_um": 3.024935722351074,
+       "normal_speed_rms_mm_s": 0.0032075928039243785,
+       "offset_mean_um": 21.239449007512235,
+       "tangent_error_um": 0.016104645942413114
+      },
+      "slide-cube": {
+       "score": 9.497903847964205e-06,
+       "offset_p2p_um": 61.81932985782623,
+       "normal_speed_rms_mm_s": 4.492165114727624,
+       "offset_mean_um": -1.6272345395784964,
+       "tangent_error_um": 1.5887622931531071
+      },
+      "incline-cube": {
+       "score": 4.369789106672959e-06,
+       "offset_p2p_um": 58.50723514505552,
+       "normal_speed_rms_mm_s": 4.08411967247722,
+       "offset_mean_um": -3.980307305138636,
+       "tangent_error_um": 2.1015986571782603
+      },
+      "lift-cube": {
+       "score": 1.0225446429787653e-05,
+       "offset_p2p_um": 62.096863985061646,
+       "normal_speed_rms_mm_s": 4.455328376977589,
+       "offset_mean_um": 1.3337254202020372,
+       "tangent_error_um": 0.019614082701552606
+      },
+      "rest-sphere": {
+       "score": 0.002534422720268877,
+       "offset_p2p_um": 0.014901161193847656,
+       "normal_speed_rms_mm_s": 0.0022546259850633973,
+       "offset_mean_um": -40.675440844415675,
+       "tangent_error_um": 0.007836601286092367
+      },
+      "slide-sphere": {
+       "score": 1.1375099240862814e-08,
+       "offset_p2p_um": 62.134116888046265,
+       "normal_speed_rms_mm_s": 10.017584104821205,
+       "offset_mean_um": -27.996843742342946,
+       "tangent_error_um": 3.905923466269963
+      },
+      "incline-sphere": {
+       "score": 4.5635880821987113e-07,
+       "offset_p2p_um": 60.94603050882385,
+       "normal_speed_rms_mm_s": 2.3103063134789394,
+       "offset_mean_um": -19.636366530485322,
+       "tangent_error_um": 1.0635560202910264
+      },
+      "lift-sphere": {
+       "score": 4.933480271638339e-08,
+       "offset_p2p_um": 62.370672821998596,
+       "normal_speed_rms_mm_s": 4.847594338798346,
+       "offset_mean_um": -27.646326825097173,
+       "tangent_error_um": 0.018639085895300594
+      },
+      "rest-cylinder": {
+       "score": 0.137624305187503,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -6.006459184457191,
+       "tangent_error_um": 0.013820782004707191
+      },
+      "slide-cylinder": {
+       "score": 1.8582177076244353e-05,
+       "offset_p2p_um": 38.8026237487793,
+       "normal_speed_rms_mm_s": 5.356225380073598,
+       "offset_mean_um": -0.36235028042172346,
+       "tangent_error_um": 1.5344308311563457
+      },
+      "incline-cylinder": {
+       "score": 3.804325104366349e-05,
+       "offset_p2p_um": 37.826428678715274,
+       "normal_speed_rms_mm_s": 3.8337265066843687,
+       "offset_mean_um": 0.08115130280016575,
+       "tangent_error_um": 0.7858007562466554
+      },
+      "lift-cylinder": {
+       "score": 0.00013272936280014382,
+       "offset_p2p_um": 38.564205169677734,
+       "normal_speed_rms_mm_s": 1.9971899302465304,
+       "offset_mean_um": -0.6163916149121333,
+       "tangent_error_um": 0.7758636548501668
+      }
+     }
+    },
+    {
+     "seed": 5,
+     "holdout_score": 0.025209411389682978,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.011730989841628944,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 19.35693858141213,
+       "tangent_error_um": 0.007654780284619725
+      },
+      "slide-cube": {
+       "score": 1.498149525513048e-06,
+       "offset_p2p_um": 77.90327072143555,
+       "normal_speed_rms_mm_s": 9.426872794352075,
+       "offset_mean_um": -0.5984305950625148,
+       "tangent_error_um": 1.8743790746093465
+      },
+      "incline-cube": {
+       "score": 1.6416928220324868e-06,
+       "offset_p2p_um": 77.7011887738016,
+       "normal_speed_rms_mm_s": 5.483606642365131,
+       "offset_mean_um": 3.611957109818996,
+       "tangent_error_um": 1.0583008391453463
+      },
+      "lift-cube": {
+       "score": 1.1563911192872563e-06,
+       "offset_p2p_um": 77.63504981994629,
+       "normal_speed_rms_mm_s": 10.768118107423218,
+       "offset_mean_um": 0.1732739705204997,
+       "tangent_error_um": 0.00577564076933622
+      },
+      "rest-sphere": {
+       "score": 0.0033453003832402415,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -35.52111344402864,
+       "tangent_error_um": 0.00395255180720869
+      },
+      "slide-sphere": {
+       "score": 2.6825161314382324e-07,
+       "offset_p2p_um": 34.332275390625,
+       "normal_speed_rms_mm_s": 4.050640500161315,
+       "offset_mean_um": -25.746955146062813,
+       "tangent_error_um": 1.8264648358214455
+      },
+      "incline-sphere": {
+       "score": 1.8433144964855378e-07,
+       "offset_p2p_um": 34.117859865373525,
+       "normal_speed_rms_mm_s": 5.133992036337416,
+       "offset_mean_um": -24.71835773866597,
+       "tangent_error_um": 0.5048055420642299
+      },
+      "lift-sphere": {
+       "score": 1.8328532675899481e-06,
+       "offset_p2p_um": 33.7064266204834,
+       "normal_speed_rms_mm_s": 1.6633202542506131,
+       "offset_mean_um": -24.160179740267694,
+       "tangent_error_um": 0.009351499779930347
+      },
+      "rest-cylinder": {
+       "score": 0.28734079313672595,
+       "offset_p2p_um": 4.723668098449707,
+       "normal_speed_rms_mm_s": 0.004986833068572781,
+       "offset_mean_um": 0.1935449530078372,
+       "tangent_error_um": 0.024093918446808044
+      },
+      "slide-cylinder": {
+       "score": 3.579789146145077e-05,
+       "offset_p2p_um": 38.679689168930054,
+       "normal_speed_rms_mm_s": 3.8601124655190837,
+       "offset_mean_um": 1.1070188839955202,
+       "tangent_error_um": 2.2996851356897308
+      },
+      "incline-cylinder": {
+       "score": 2.814379034307347e-05,
+       "offset_p2p_um": 39.006100511322636,
+       "normal_speed_rms_mm_s": 4.326096718609505,
+       "offset_mean_um": -0.12819958167200285,
+       "tangent_error_um": 2.482598734200107
+      },
+      "lift-cylinder": {
+       "score": 2.5329962998859065e-05,
+       "offset_p2p_um": 38.7728214263916,
+       "normal_speed_rms_mm_s": 4.5843979119662315,
+       "offset_mean_um": -1.0849594162560523,
+       "tangent_error_um": 0.035413806716202256
+      }
+     }
+    },
+    {
+     "seed": 6,
+     "holdout_score": 0.007727751333287478,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.0008185133414034335,
+       "offset_p2p_um": 7.055699825286865,
+       "normal_speed_rms_mm_s": 0.007513718343902686,
+       "offset_mean_um": 28.271684512623004,
+       "tangent_error_um": 0.011754047195383184
+      },
+      "slide-cube": {
+       "score": 2.4946141567525654e-06,
+       "offset_p2p_um": 103.1113788485527,
+       "normal_speed_rms_mm_s": 5.515807147285792,
+       "offset_mean_um": -0.537300680979915,
+       "tangent_error_um": 1.2205943833113932
+      },
+      "incline-cube": {
+       "score": 1.1305788973299418e-06,
+       "offset_p2p_um": 99.96913269803842,
+       "normal_speed_rms_mm_s": 7.018442801593743,
+       "offset_mean_um": -2.343725880908777,
+       "tangent_error_um": 0.7095017092622948
+      },
+      "lift-cube": {
+       "score": 3.445055802277707e-07,
+       "offset_p2p_um": 102.92977094650269,
+       "normal_speed_rms_mm_s": 10.521366007411881,
+       "offset_mean_um": 3.0014311670404443,
+       "tangent_error_um": 0.011985138834236207
+      },
+      "rest-sphere": {
+       "score": 0.011016378361295681,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 19.949821507589395,
+       "tangent_error_um": 0.012097119942689652
+      },
+      "slide-sphere": {
+       "score": 8.898908911811838e-09,
+       "offset_p2p_um": 103.68227958679199,
+       "normal_speed_rms_mm_s": 11.758129974227987,
+       "offset_mean_um": -16.511651893323673,
+       "tangent_error_um": 4.688626762310219
+      },
+      "incline-sphere": {
+       "score": 2.049045484934962e-08,
+       "offset_p2p_um": 101.60958520210455,
+       "normal_speed_rms_mm_s": 14.324465632939289,
+       "offset_mean_um": -9.398900828543766,
+       "tangent_error_um": 1.5909418906998605
+      },
+      "lift-sphere": {
+       "score": 1.0990226941096802e-08,
+       "offset_p2p_um": 102.78820991516113,
+       "normal_speed_rms_mm_s": 10.28145109754539,
+       "offset_mean_um": -17.10943505045532,
+       "tangent_error_um": 0.016529669482366987
+      },
+      "rest-cylinder": {
+       "score": 0.08066333201445668,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 7.751949851364515,
+       "tangent_error_um": 0.00836518476495306
+      },
+      "slide-cylinder": {
+       "score": 8.035451932463903e-05,
+       "offset_p2p_um": 30.77089786529541,
+       "normal_speed_rms_mm_s": 3.233566507102084,
+       "offset_mean_um": 0.23089228094237743,
+       "tangent_error_um": 0.6695237684642132
+      },
+      "incline-cylinder": {
+       "score": 0.0001132260400921638,
+       "offset_p2p_um": 30.687063846762676,
+       "normal_speed_rms_mm_s": 2.7266897130796677,
+       "offset_mean_um": 0.6920561252662758,
+       "tangent_error_um": 1.3727509529561288
+      },
+      "lift-cylinder": {
+       "score": 3.720164465211967e-05,
+       "offset_p2p_um": 30.71129322052002,
+       "normal_speed_rms_mm_s": 4.7724870403725035,
+       "offset_mean_um": 0.6161398010753268,
+       "tangent_error_um": 0.0013122805387335373
+      }
+     }
+    },
+    {
+     "seed": 7,
+     "holdout_score": 0.009115857663731982,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.002897109984776767,
+       "offset_p2p_um": 0.014901161193847656,
+       "normal_speed_rms_mm_s": 0.0028238628613889557,
+       "offset_mean_um": -38.10161581920497,
+       "tangent_error_um": 0.009071138281732385
+      },
+      "slide-cube": {
+       "score": 3.8776226574864164e-07,
+       "offset_p2p_um": 98.42216968536377,
+       "normal_speed_rms_mm_s": 6.382655685353577,
+       "offset_mean_um": 5.136075891746896,
+       "tangent_error_um": 0.647593620424336
+      },
+      "incline-cube": {
+       "score": 5.176155649061654e-07,
+       "offset_p2p_um": 101.37140408320033,
+       "normal_speed_rms_mm_s": 6.43746880853833,
+       "offset_mean_um": -4.264035922701786,
+       "tangent_error_um": 0.9941851068361167
+      },
+      "lift-cube": {
+       "score": 8.369242131197529e-07,
+       "offset_p2p_um": 103.86109352111816,
+       "normal_speed_rms_mm_s": 7.884803987055211,
+       "offset_mean_um": 2.326441811942604,
+       "tangent_error_um": 0.012618971598328343
+      },
+      "rest-sphere": {
+       "score": 0.0866613851946727,
+       "offset_p2p_um": 2.5369226932525635,
+       "normal_speed_rms_mm_s": 0.0027238940292289176,
+       "offset_mean_um": -5.786395544632026,
+       "tangent_error_um": 0.004834489022249219
+      },
+      "slide-sphere": {
+       "score": 2.5619333279616394e-07,
+       "offset_p2p_um": 44.289976358413696,
+       "normal_speed_rms_mm_s": 6.619524602013871,
+       "offset_mean_um": -12.923157815240076,
+       "tangent_error_um": 3.0675816756516108
+      },
+      "incline-sphere": {
+       "score": 5.711597055542005e-07,
+       "offset_p2p_um": 43.82377707370239,
+       "normal_speed_rms_mm_s": 5.89641470556451,
+       "offset_mean_um": -9.963312361377792,
+       "tangent_error_um": 0.6593890864665655
+      },
+      "lift-sphere": {
+       "score": 1.2660524672028001e-06,
+       "offset_p2p_um": 43.83549094200134,
+       "normal_speed_rms_mm_s": 3.3071097532343927,
+       "offset_mean_um": -11.780269461950407,
+       "tangent_error_um": 0.019027810848966625
+      },
+      "rest-cylinder": {
+       "score": 0.01952956057838184,
+       "offset_p2p_um": 2.0042061805725098,
+       "normal_speed_rms_mm_s": 0.0023588852487086737,
+       "offset_mean_um": -12.730501080720641,
+       "tangent_error_um": 0.0029920020054280973
+      },
+      "slide-cylinder": {
+       "score": 0.00015705464862005716,
+       "offset_p2p_um": 30.98323941230774,
+       "normal_speed_rms_mm_s": 2.0652308957191323,
+       "offset_mean_um": -1.9426401996008518,
+       "tangent_error_um": 1.9389561675962637
+      },
+      "incline-cylinder": {
+       "score": 3.3178058351263715e-05,
+       "offset_p2p_um": 31.08686605270139,
+       "normal_speed_rms_mm_s": 4.993958662931547,
+       "offset_mean_um": 0.2211250736871821,
+       "tangent_error_um": 4.751741429336581
+      },
+      "lift-cylinder": {
+       "score": 0.00010816779243183922,
+       "offset_p2p_um": 31.08009696006775,
+       "normal_speed_rms_mm_s": 2.734613568115169,
+       "offset_mean_um": 1.243823693567109,
+       "tangent_error_um": 0.017486300770045274
+      }
+     }
+    },
+    {
+     "seed": 8,
+     "holdout_score": 0.04362589367000702,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.00046980102390410634,
+       "offset_p2p_um": 39.070844650268555,
+       "normal_speed_rms_mm_s": 0.713007999356247,
+       "offset_mean_um": -2.8723695712862263,
+       "tangent_error_um": 0.022285955690110774
+      },
+      "slide-cube": {
+       "score": 5.270416083625548e-05,
+       "offset_p2p_um": 38.623809814453125,
+       "normal_speed_rms_mm_s": 3.1859720331867862,
+       "offset_mean_um": -0.7027766505036954,
+       "tangent_error_um": 1.1319444485391479
+      },
+      "incline-cube": {
+       "score": 1.786372273506267e-05,
+       "offset_p2p_um": 38.85949315797499,
+       "normal_speed_rms_mm_s": 5.455233157788813,
+       "offset_mean_um": 0.7131382592754377,
+       "tangent_error_um": 6.62460755436758
+      },
+      "lift-cube": {
+       "score": 0.00010879285220378102,
+       "offset_p2p_um": 38.14697265625,
+       "normal_speed_rms_mm_s": 2.2349386904688515,
+       "offset_mean_um": -0.375531001645113,
+       "tangent_error_um": 1.2055918472340514
+      },
+      "rest-sphere": {
+       "score": 0.44494012936243993,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -3.2338248729044117,
+       "tangent_error_um": 0.01847810545922156
+      },
+      "slide-sphere": {
+       "score": 9.283227180861643e-07,
+       "offset_p2p_um": 43.839216232299805,
+       "normal_speed_rms_mm_s": 3.1090084415007615,
+       "offset_mean_um": -14.463932292883909,
+       "tangent_error_um": 2.3052836735465454
+      },
+      "incline-sphere": {
+       "score": 2.722666830428388e-07,
+       "offset_p2p_um": 43.81422112990224,
+       "normal_speed_rms_mm_s": 6.137851249325303,
+       "offset_mean_um": -13.624893592938925,
+       "tangent_error_um": 0.996279752418642
+      },
+      "lift-sphere": {
+       "score": 8.985261493339288e-07,
+       "offset_p2p_um": 44.25644874572754,
+       "normal_speed_rms_mm_s": 3.462886587456021,
+       "offset_mean_um": -13.152624038723923,
+       "tangent_error_um": 0.007369089638376673
+      },
+      "rest-cylinder": {
+       "score": 0.07791150404413395,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -7.8804287740319445,
+       "tangent_error_um": 0.006049869838715379
+      },
+      "slide-cylinder": {
+       "score": 4.8128550646889586e-06,
+       "offset_p2p_um": 76.41315460205078,
+       "normal_speed_rms_mm_s": 5.356219919061822,
+       "offset_mean_um": -0.8891965473232525,
+       "tangent_error_um": 1.8240297993809271
+      },
+      "incline-cylinder": {
+       "score": 1.3500429160782386e-06,
+       "offset_p2p_um": 77.90298109506405,
+       "normal_speed_rms_mm_s": 9.923853596710774,
+       "offset_mean_um": 1.0760999162000329,
+       "tangent_error_um": 0.7654031081835619
+      },
+      "lift-cylinder": {
+       "score": 1.66686029985313e-06,
+       "offset_p2p_um": 77.51584053039551,
+       "normal_speed_rms_mm_s": 8.863554573433841,
+       "offset_mean_um": 1.326777223899046,
+       "tangent_error_um": 0.002821442289533553
+      }
+     }
+    },
+    {
+     "seed": 9,
+     "holdout_score": 0.009572125922739308,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.09688604971666807,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -7.106194680639444,
+       "tangent_error_um": 0.017531354820474025
+      },
+      "slide-cube": {
+       "score": 1.5957940623618121e-06,
+       "offset_p2p_um": 102.3411750793457,
+       "normal_speed_rms_mm_s": 6.95205482805246,
+       "offset_mean_um": 0.7597787801820141,
+       "tangent_error_um": 0.5924303966986518
+      },
+      "incline-cube": {
+       "score": 1.0382755314017013e-06,
+       "offset_p2p_um": 100.066107804192,
+       "normal_speed_rms_mm_s": 6.76795796947097,
+       "offset_mean_um": 2.668600513836309,
+       "tangent_error_um": 1.4468565841676069
+      },
+      "lift-cube": {
+       "score": 5.318384278850524e-07,
+       "offset_p2p_um": 103.05643081665039,
+       "normal_speed_rms_mm_s": 11.96622540997585,
+       "offset_mean_um": -0.9015532091645861,
+       "tangent_error_um": 0.007362707974395283
+      },
+      "rest-sphere": {
+       "score": 0.015791255092061997,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -16.789387412383117,
+       "tangent_error_um": 0.00631333782313311
+      },
+      "slide-sphere": {
+       "score": 4.257019865348123e-06,
+       "offset_p2p_um": 31.232833862304688,
+       "normal_speed_rms_mm_s": 2.5746311367814028,
+       "offset_mean_um": -11.538711973959282,
+       "tangent_error_um": 1.5802465082539041
+      },
+      "incline-sphere": {
+       "score": 1.651834884016514e-06,
+       "offset_p2p_um": 30.575744676117345,
+       "normal_speed_rms_mm_s": 3.343215528686297,
+       "offset_mean_um": -14.432740026717743,
+       "tangent_error_um": 3.0801003764109
+      },
+      "lift-sphere": {
+       "score": 5.992078029980422e-06,
+       "offset_p2p_um": 30.815601348876953,
+       "normal_speed_rms_mm_s": 1.7534076753144496,
+       "offset_mean_um": -14.200430825606876,
+       "tangent_error_um": 0.0010174431241591249
+      },
+      "rest-cylinder": {
+       "score": 0.0021700070130960367,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 43.88720106346389,
+       "tangent_error_um": 0.004641745852553379
+      },
+      "slide-cylinder": {
+       "score": 2.0251487873877475e-06,
+       "offset_p2p_um": 103.47366333007812,
+       "normal_speed_rms_mm_s": 5.991855036635215,
+       "offset_mean_um": -1.3848919071268553,
+       "tangent_error_um": 0.25435907085574316
+      },
+      "incline-cylinder": {
+       "score": 6.56553656065265e-07,
+       "offset_p2p_um": 101.048079246914,
+       "normal_speed_rms_mm_s": 10.968073056424428,
+       "offset_mean_um": 1.1047887558562168,
+       "tangent_error_um": 0.7028327999396907
+      },
+      "lift-cylinder": {
+       "score": 4.507078011157696e-07,
+       "offset_p2p_um": 102.57959365844727,
+       "normal_speed_rms_mm_s": 13.05971786424543,
+       "offset_mean_um": -0.9219544815283329,
+       "tangent_error_um": 0.010210629613919452
+      }
+     }
+    },
+    {
+     "seed": 10,
+     "holdout_score": 0.051111658363202334,
+     "hard_failures": [],
+     "scenes": {
+      "rest-cube": {
+       "score": 0.023882279000959728,
+       "offset_p2p_um": 3.069639205932617,
+       "normal_speed_rms_mm_s": 0.0035230312874509583,
+       "offset_mean_um": 9.821078066375966,
+       "tangent_error_um": 0.004794173860020649
+      },
+      "slide-cube": {
+       "score": 5.868266353548044e-06,
+       "offset_p2p_um": 62.08568811416626,
+       "normal_speed_rms_mm_s": 5.958915392396192,
+       "offset_mean_um": 1.1194175644449982,
+       "tangent_error_um": 0.1265148778511318
+      },
+      "incline-cube": {
+       "score": 7.10113264082126e-06,
+       "offset_p2p_um": 58.303888180351315,
+       "normal_speed_rms_mm_s": 5.7682825090302225,
+       "offset_mean_um": -1.1115063795016085,
+       "tangent_error_um": 1.0991138344698448
+      },
+      "lift-cube": {
+       "score": 2.6042075450627797e-06,
+       "offset_p2p_um": 61.802566051483154,
+       "normal_speed_rms_mm_s": 6.68191861503627,
+       "offset_mean_um": -2.8065688544271836,
+       "tangent_error_um": 0.008818089418202987
+      },
+      "rest-sphere": {
+       "score": 0.0009124605552778501,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": -67.17968827860132,
+       "tangent_error_um": 0.010797665099806756
+      },
+      "slide-sphere": {
+       "score": 9.973138717162906e-09,
+       "offset_p2p_um": 104.60615158081055,
+       "normal_speed_rms_mm_s": 11.653523845233115,
+       "offset_mean_um": -15.638742739189995,
+       "tangent_error_um": 3.0742233126173284
+      },
+      "incline-sphere": {
+       "score": 5.4229644878559905e-09,
+       "offset_p2p_um": 103.16885916186736,
+       "normal_speed_rms_mm_s": 12.627894747648732,
+       "offset_mean_um": -19.641604716118543,
+       "tangent_error_um": 1.3019880840168019
+      },
+      "lift-sphere": {
+       "score": 9.054635224309108e-09,
+       "offset_p2p_um": 103.98030281066895,
+       "normal_speed_rms_mm_s": 9.55990779550221,
+       "offset_mean_um": -19.906951805858426,
+       "tangent_error_um": 0.0028134885140476264
+      },
+      "rest-cylinder": {
+       "score": 0.5885124520250236,
+       "offset_p2p_um": 0.0,
+       "normal_speed_rms_mm_s": 0.0,
+       "offset_mean_um": 2.6723628683625322,
+       "tangent_error_um": 0.005664470332240985
+      },
+      "slide-cylinder": {
+       "score": 9.145217596616367e-06,
+       "offset_p2p_um": 61.42522761365399,
+       "normal_speed_rms_mm_s": 4.829978962214514,
+       "offset_mean_um": -0.7389061755825538,
+       "tangent_error_um": 1.5120735938507044
+      },
+      "incline-cylinder": {
+       "score": 4.006228727881345e-06,
+       "offset_p2p_um": 61.844929275585436,
+       "normal_speed_rms_mm_s": 6.324591386630045,
+       "offset_mean_um": 2.1233257663770426,
+       "tangent_error_um": 1.4387229304542857
+      },
+      "lift-cylinder": {
+       "score": 3.959273564407918e-06,
+       "offset_p2p_um": 61.93981971591711,
+       "normal_speed_rms_mm_s": 7.287664168448815,
+       "offset_mean_um": -0.8466921419058974,
+       "tangent_error_um": 0.01954928886089432
+      }
+     }
+    }
+   ]
+  }
+ }
+}

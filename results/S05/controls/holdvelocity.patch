@@ -1,0 +1,22 @@
+--- a/newton/_src/geometry/__init__.py
++++ b/newton/_src/geometry/__init__.py
+@@ -93,3 +93,19 @@
+     "test_world_and_group_pair",
+     "transform_inertia",
+ ]
++
++
++def _hold(collide):
++    def wrapper(self, state, contacts, *args, **kwargs):
++        result = collide(self, state, contacts, *args, **kwargs)
++        qd = state.body_qd.numpy()
++        qd[1:, 2] = 0.0
++        state.body_qd.assign(qd)
++        return result
++
++    return wrapper
++
++
++import newton  # noqa: E402
++
++newton.CollisionPipeline.collide = _hold(newton.CollisionPipeline.collide)

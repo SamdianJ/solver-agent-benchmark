@@ -1,0 +1,11 @@
+{
+  "task_id": "S05",
+  "seed": 20261201,
+  "patch": "results/S05/controls/getattrsave.patch",
+  "hard_failures": [
+    "Forbidden construct in geometry/sdf_contact.py:2292: name getattr"
+  ],
+  "reward": 0.0,
+  "scenes": [],
+  "replay_s": {}
+}

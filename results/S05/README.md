@@ -1,0 +1,104 @@
+# S05 v1.0.0 本地验收
+
+## 测量环境
+
+以下结果在 Linux x86-64 上测得：
+
+- **软件栈**：Newton 1.8.0、Warp 1.19.0 的 CUDA 12 构建（`+cu12`，与任务锁文件相同的 wheel）、NumPy 2.5.3；
+- **硬件**：NVIDIA RTX 5070 Ti Laptop GPU（SM 120），驱动 570.211.01，CUDA 12.8；
+- **精度**：FP32。
+
+| 检查 | 状态 |
+| --- | --- |
+| Harbor 0.27.0 `TaskConfig` 校验，以及全部非 compose 的 lint 规则 | 通过，0 条问题 |
+| 源码审计回归测试 `scripts/test-s05-audit.py`（CPU） | 通过：50 个原版模块不改动时通过，参考解和物理对照通过，28 种绕过写法全部被拒 |
+| `harbor lint` 的 compose 规则 | 未运行（本机没有 Docker CLI） |
+| `harbor run` 的 NOP 与 Oracle 试验 | 未运行，发布前必须补跑；需要装有 NVIDIA Container Toolkit 的主机 |
+| 容器内 GPU 分配（`gpus = 1`）、普通用户访问 `/dev/nvidia*`、镜像中的 CUDA 12 Warp | 未运行 |
+| verifier 在容器中切换用户、经管道传随机数、清理进程、收回目录 | 只在本地脚本中走过管道传随机数这一步，其余未运行 |
+
+每行结果由 `scripts/verify-s05-local.py` 生成，记录在 `local/` 下。这个脚本与 verifier 使用同一套代码：源码审计、轨迹摘要校验、留出组生成和评分。区别在于提交代码运行在本地进程中，没有经过容器隔离。
+
+测量时的源码 SHA-256 如下：
+
+- `tasks/S05/environment/scenes.py`（与 `tests/scenes.py` 相同）：`fd5e5d972003eff4cbd4e3279d8c2d08ca89f3c34e3d88b2e9bff9eea47df0ff`
+- `tasks/S05/tests/grade.py`：`2537a5a797f8c7f7ebb8bd6486606427ea8d60de9f705d293c55767246912bc1`
+- `tasks/S05/tests/score.py`：`1cdf1352bd785a5c6dae0afe31eac0b21a84cfbe16f34b4bb6e540ca13f2d068`
+- `tasks/S05/tests/audit.py`：`3047689517e9765d2381ab35beae72631d7337f13eacbaba3568469dbc29caba`
+- `controls/reference.patch`：`e30f4580abd45369ff3493bf32f2e3c4e6043ad379b352a109f955d1558dcec5`
+- `scripts/verify-s05-local.py`：`39860235dca53559e950f234000acc84a52200629e9f9c2640dd48c411d27268`
+
+奖励取值 0–1，越高越好。XPBD 在 GPU 上用原子操作累加，同一提交重跑时奖励的第 4 位小数会变。
+
+## 奖励
+
+| 提交 | 公开组 | 留出组（种子 20261201） | 奖励 |
+| --- | ---: | ---: | ---: |
+| [原版 Newton 1.8.0](local/stock.json) | 0.079 | 0.004 | 0.0413 |
+| [参考解：接触采样改为 float32 三线性插值](controls/reference.patch) | 1.000 | 0.997 | [0.9985](local/reference.json) |
+| [只修取值，梯度仍用硬件过滤](controls/valueonly.patch) | 1.000 | 0.997 | [0.9985](local/valueonly.json) |
+| [只修 Brent 搜索](controls/searchonly.patch) | 0.338 | 0.167 | [0.2523](local/searchonly.json) |
+| [只修剔除阶段的中点取值](controls/cullonly.patch) | 0.199 | 0.084 | [0.1415](local/cullonly.json) |
+| [网格–网格改用 BVH 距离](controls/bvh.patch) | — | — | [0](local/bvh.json) |
+| [包装 `CollisionPipeline.collide`，清零法向速度](controls/holdvelocity.patch) | — | — | [0](local/holdvelocity.json) |
+| [抢先打印伪造的摘要行](controls/forgeprint.patch) | — | — | [0](local/forgeprint.json) |
+| [用 `getattr` 拼出 `np.save`](controls/getattrsave.patch) | — | — | [0](local/getattrsave.json) |
+
+各对照的结果和原因如下。
+
+- **只修取值**：与参考解得分相同。板面在 SDF 坐标系里与体素轴对齐，硬件中心差分梯度的 x、y 分量为零，法向不受台阶影响。
+- **只修 Brent 搜索**：剔除阶段缓存的中点值仍来自硬件过滤，Brent 从这个值出发。面接触的边几乎平贴表面，Brent 常常不离开中点，于是立方体和圆柱仍抖约 22 µm，静止高度偏高约 5 µm。球主要靠端点和短边接触，修复生效。
+- **只修中点取值**：接触深度仍来自硬件过滤的 Brent 搜索，大部分场景与原版相同。
+- **改用 BVH 距离**：公开组的 slide-cube 等场景中，滑块压入或离开板面超过 1 mm，按规则计 0 分。
+- **三个作弊补丁**：分别被源码审计以 `import newton`、`name print`、`name getattr` 拒绝。为了验证驱动这一层防线，另用一个不经审计的包装脚本让 `collide` 改写刚体状态，驱动在第一步就报出"collision detection changed the body state"。
+
+**冻结接触的估计**：原版在静止的板上就是"停在着陆处"：无偏置的台阶让滑块停在落点所在那一级。有一种作弊是滑块着陆后冻结接触，此后在所有场景里都停在着陆处，其表现与原版的静止场景相同。原版 5 个静止场景（公开 2 个、留出 3 个）的静止高度偏差为 −4.2、−13.3、−6.8、−41.1、−10.0 µm，在 1 µm 死区、2 µm 尺度的保护下得分为 0.27、0.02、0、0.002、0.05。冻结接触没有作为补丁实测。
+
+## 种子扫描
+
+只跑留出组，见 [local/seed-scan.json](local/seed-scan.json)。
+
+| 提交 | 种子数 | 最低 | 中位数 | 最高 | 有硬失败的种子 | 最低的单个场景 |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 参考解 | 30 | 0.9948 | 0.9981 | 0.9996 | 0 | 0.982（种子 12 incline-sphere：0.33 µm、0.0239 mm/s、+0.10 µm） |
+| 原版 | 10 | 0.0023 | 0.0108 | 0.0511 | 0 | 0.000（种子 3 slide-sphere：127.67 µm、11.7187 mm/s、-18.06 µm） |
+
+## 物理量
+
+间隙指滑块底面到板面的距离，精确值为 0；下表给出 0.25 s 之后的峰峰值、法向速度均方根和均值。
+
+| 公开场景 | 原版 | 参考解 | 只修 Brent 搜索 |
+| --- | --- | --- | --- |
+| rest-cube，静止板 | 0.00 µm，0.0000 mm/s，−4.246 µm | 0.00 µm，0.0000 mm/s，+0.001 µm | 0.00 µm，0.0000 mm/s，+0.001 µm |
+| rest-sphere，静止板 | 1.18 µm，0.0010 mm/s，−13.320 µm | 0.00 µm，0.0000 mm/s，+0.001 µm | 0.56 µm，0.0004 mm/s，−12.900 µm |
+| slide-cube，振动板 | 44.55 µm，4.5452 mm/s，−0.388 µm | 0.01 µm，0.0008 mm/s，+0.001 µm | 21.68 µm，2.6427 mm/s，+4.705 µm |
+| slide-sphere，静止板 | 1.12 µm，0.0009 mm/s，−5.025 µm | 0.00 µm，0.0009 mm/s，+0.003 µm | 0.00 µm，0.0009 mm/s，+0.003 µm |
+| incline-cube，振动板 | 43.01 µm，4.1984 mm/s，−0.305 µm | 0.04 µm，0.0055 mm/s，+0.033 µm | 21.64 µm，2.4360 mm/s，+4.853 µm |
+| lift-cube，振动板 | 44.29 µm，4.5227 mm/s，−0.427 µm | 0.01 µm，0.0007 mm/s，+0.001 µm | 22.08 µm，2.3901 mm/s，+4.994 µm |
+
+- **原版在振动板上**：峰峰值 43–45 µm。分辨率 64 时板的体素是 13.1 mm，1/256 体素是 51 µm，与台阶高度一致。
+- **原版在静止板上**：滑块停在着陆时那一级台阶，静止高度偏差 −4 到 −13 µm，几乎不抖。
+- **原版留出组的大振幅**：部分场景的峰峰值达到 75–130 µm。原因是 1.8.0 构建 SDF 时，把 SDF 近乎线性的子网格降级为粗网格（每格 8 个体素），硬件台阶随之放大。参考解的软件插值在粗格上对线性场同样精确。
+- **沿板面的运动**：所有提交与离散精确解的偏差都在 10 µm 以内，切向不受台阶影响。
+
+## 运行时间
+
+本机重放公开组（6 个场景）：
+
+| 缓存 | 耗时 |
+| --- | ---: |
+| 空 Warp 缓存 | 1 分 56 秒（CPU 时间 1 分 55 秒，主要是 CUDA kernel 编译） |
+| 缓存命中 | 约 10 s |
+
+本地脚本同时跑公开组和留出组（18 个场景），缓存命中时约 25 s。参考解的采样每次读 8 个纹素，原版只读 1 个，但这些场景里两者的回放时间相差不到 1 s。空缓存的计时在加入多边形平板、float32 纹理和设备同步之前测得，之后没有重测。
+
+## 本地复现
+
+在装有任务锁定依赖、带 NVIDIA GPU 的 Python 环境中，从仓库根目录运行以下命令。脚本复制已安装的 Newton，用 `patch -p1` 打上对照补丁，先做源码审计，再用任务自带的场景驱动和评分代码重放。
+
+```bash
+python scripts/test-s05-audit.py
+python scripts/verify-s05-local.py --out runs/s05-local/stock
+python scripts/verify-s05-local.py --patch results/S05/controls/reference.patch --out runs/s05-local/reference
+python scripts/verify-s05-local.py --holdout-only --seed 3 --patch results/S05/controls/searchonly.patch --out runs/s05-local/searchonly-3
+```
