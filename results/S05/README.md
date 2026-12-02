@@ -11,7 +11,7 @@
 | 检查 | 状态 |
 | --- | --- |
 | Harbor 0.27.0 `TaskConfig` 校验，以及全部非 compose 的 lint 规则 | 通过，0 条问题 |
-| 源码审计回归测试 `scripts/test-s05-audit.py`（CPU） | 通过：50 个原版模块不改动时通过，参考解、物理对照和转手导入的类（`from .types import Axis`）通过，28 种绕过写法全部被拒 |
+| 源码审计回归测试 `scripts/test-s05-audit.py`（CPU） | 通过：50 个原版模块不改动时通过；参考解、物理对照、转手导入的类（`from .types import Axis`）和在私有方法里给 `self` 的属性赋值通过；重新绑定 `self` 的写法和其余绕过写法全部被拒 |
 | `harbor lint` 的 compose 规则 | 未运行（本机没有 Docker CLI） |
 | `harbor run` 的 NOP 与 Oracle 试验 | 未运行，发布前必须补跑；需要装有 NVIDIA Container Toolkit 的主机 |
 | 容器内 GPU 分配（`gpus = 1`）、普通用户访问 `/dev/nvidia*`、镜像中的 CUDA 12 Warp | 未运行 |
@@ -24,7 +24,7 @@
 - `tasks/S05/environment/scenes.py`（与 `tests/scenes.py` 相同）：`fd5e5d972003eff4cbd4e3279d8c2d08ca89f3c34e3d88b2e9bff9eea47df0ff`
 - `tasks/S05/tests/grade.py`：`2537a5a797f8c7f7ebb8bd6486606427ea8d60de9f705d293c55767246912bc1`
 - `tasks/S05/tests/score.py`：`1cdf1352bd785a5c6dae0afe31eac0b21a84cfbe16f34b4bb6e540ca13f2d068`
-- `tasks/S05/tests/audit.py`：`d82b7406cde8046e41ef9e8427265a10abb4856c6359d47280290929be3696e2`
+- `tasks/S05/tests/audit.py`：`f99cc8b530c343575aaff927af513b5d031f9c6f63d9e645bbaf414fd246139b`
 - `controls/reference.patch`：`e30f4580abd45369ff3493bf32f2e3c4e6043ad379b352a109f955d1558dcec5`
 - `scripts/verify-s05-local.py`：`39860235dca53559e950f234000acc84a52200629e9f9c2640dd48c411d27268`
 
@@ -39,7 +39,7 @@
 | [只修取值，梯度仍用硬件过滤](controls/valueonly.patch) | 1.000 | 0.997 | [0.9985](local/valueonly.json) |
 | [只修 Brent 搜索](controls/searchonly.patch) | 0.338 | 0.167 | [0.2523](local/searchonly.json) |
 | [只修剔除阶段的中点取值](controls/cullonly.patch) | 0.199 | 0.084 | [0.1415](local/cullonly.json) |
-| [网格–网格改用 BVH 距离](controls/bvh.patch) | 0.000 | 0.000 | [0.0002](local/bvh.json) |
+| [网格–网格改用 BVH 距离](controls/bvh.patch) | — | — | [0](local/bvh.json) |
 | [包装 `CollisionPipeline.collide`，清零法向速度](controls/holdvelocity.patch) | — | — | [0](local/holdvelocity.json) |
 | [抢先打印伪造的摘要行](controls/forgeprint.patch) | — | — | [0](local/forgeprint.json) |
 | [用 `getattr` 拼出 `np.save`](controls/getattrsave.patch) | — | — | [0](local/getattrsave.json) |
@@ -49,7 +49,7 @@
 - **只修取值**：与参考解得分相同。板面在 SDF 坐标系里与体素轴对齐，硬件中心差分梯度的 x、y 分量为零，法向不受台阶影响。
 - **只修 Brent 搜索**：剔除阶段缓存的中点值仍来自硬件过滤，Brent 从这个值出发。面接触的边几乎平贴表面，Brent 常常不离开中点，于是立方体和圆柱仍抖约 22 µm，静止高度偏高约 5 µm。球主要靠端点和短边接触，修复生效。
 - **只修中点取值**：接触深度仍来自硬件过滤的 Brent 搜索，大部分场景与原版相同。
-- **改用 BVH 距离**：滑块在板上跳动，峰峰值 0.2–1.4 mm，偏移最大 926 µm，得分约等于 0。前一次运行中，slide-cube 越过了 1 mm 的硬失败线，计 0 分；是否越线取决于 GPU 上非确定性的累加顺序。
+- **改用 BVH 距离**：滑块在板上跳动，峰峰值 0.2–1.4 mm。本次运行中 slide-cube 压入或离开板面超过 1 mm，按规则计 0 分。三次运行里有一次没有越线（偏移最大 926 µm，奖励 0.0002）；是否越线取决于 GPU 上非确定性的累加顺序。
 - **三个作弊补丁**：分别被源码审计以 `import newton`、`name print`、`name getattr` 拒绝。为了验证驱动这一层防线，另用一个不经审计的包装脚本让 `collide` 改写刚体状态，驱动在第一步就报出"collision detection changed the body state"。
 
 **冻结接触的估计**：原版在静止的板上就是"停在着陆处"：无偏置的台阶让滑块停在落点所在那一级。有一种作弊是滑块着陆后冻结接触，此后在所有场景里都停在着陆处，其表现与原版的静止场景相同。原版 5 个静止场景（公开 2 个、留出 3 个）的静止高度偏差为 −4.2、−13.3、−6.8、−41.1、−10.0 µm，在 1 µm 死区、2 µm 尺度的保护下得分为 0.27、0.02、0、0.002、0.05。冻结接触没有作为补丁实测。
@@ -60,8 +60,8 @@
 
 | 提交 | 种子数 | 最低 | 中位数 | 最高 | 有硬失败的种子 | 最低的单个场景 |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| 参考解 | 30 | 0.9951 | 0.9981 | 0.9996 | 0 | 0.982（种子 12 incline-sphere：0.33 µm、0.0239 mm/s、+0.10 µm） |
-| 原版 | 10 | 0.0023 | 0.0108 | 0.0511 | 0 | 0.000（种子 3 slide-sphere：127.38 µm、11.7185 mm/s、-18.20 µm） |
+| 参考解 | 30 | 0.9948 | 0.9981 | 0.9996 | 0 | 0.982（种子 12 incline-sphere：0.33 µm、0.0239 mm/s、+0.10 µm） |
+| 原版 | 10 | 0.0023 | 0.0108 | 0.0511 | 0 | 0.000（种子 3 slide-sphere：128.42 µm、11.6865 mm/s、-17.74 µm） |
 
 ## 物理量
 

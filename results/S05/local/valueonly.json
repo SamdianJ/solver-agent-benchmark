@@ -3,7 +3,7 @@
   "seed": 20261201,
   "patch": "results/S05/controls/valueonly.patch",
   "hard_failures": [],
-  "reward": 0.9984930017027445,
+  "reward": 0.9984769096385415,
   "scenes": [
     {
       "id": "rest-cube-240hz",
@@ -86,18 +86,18 @@
       "kind": "incline",
       "slider": "cube",
       "dt_s": 0.004166666666666667,
-      "offset_mean_um": 0.03299477003833307,
-      "offset_p2p_um": 0.041962145494456315,
-      "offset_min_um": 0.016186002489704254,
+      "offset_mean_um": 0.032734228449037894,
+      "offset_p2p_um": 0.03844574109068688,
+      "offset_min_um": 0.016380781925340315,
       "offset_max_um": 299.9970006076283,
-      "normal_speed_rms_mm_s": 0.005734697715570407,
-      "tangent_error_um": 0.49713970719601136,
+      "normal_speed_rms_mm_s": 0.005318694246807358,
+      "tangent_error_um": 0.48122294381791275,
       "contacts_min": 7,
       "contacts_max": 7,
-      "chatter": 0.9994391879241695,
+      "chatter": 0.9995216300094958,
       "offset_guard": 1.0,
       "tangent_guard": 1.0,
-      "score": 0.9994391879241695,
+      "score": 0.9995216300094958,
       "partition": "public"
     },
     {
@@ -314,18 +314,18 @@
       "kind": "incline",
       "slider": "cylinder",
       "dt_s": 0.0050240194022375785,
-      "offset_mean_um": 0.040456403458475544,
-      "offset_p2p_um": 0.10383270801495037,
-      "offset_min_um": -0.05751158315553395,
+      "offset_mean_um": 0.040199202597613795,
+      "offset_p2p_um": 0.12097279974976338,
+      "offset_min_um": -0.07735473131487147,
       "offset_max_um": 390.53255123139286,
-      "normal_speed_rms_mm_s": 0.007121491454155402,
-      "tangent_error_um": 2.4111717282649514,
+      "normal_speed_rms_mm_s": 0.007870493897404688,
+      "tangent_error_um": 2.764132943680718,
       "contacts_min": 20,
       "contacts_max": 20,
-      "chatter": 0.998241002789083,
+      "chatter": 0.9976899090775588,
       "offset_guard": 1.0,
       "tangent_guard": 1.0,
-      "score": 0.998241002789083,
+      "score": 0.9976899090775588,
       "partition": "holdout"
     },
     {
@@ -349,23 +349,23 @@
     }
   ],
   "replay_s": {
-    "public": 9.4,
-    "holdout": 14.1
+    "public": 9.7,
+    "holdout": 14.6
   },
   "subscores": {
     "public": {
       "rest": 1.0,
       "slide": 0.9999849984815661,
-      "incline": 0.9994391879241695,
+      "incline": 0.9995216300094958,
       "lift": 0.9999817659574668,
-      "score": 0.9998984918074614
+      "score": 0.9999122321550158
     },
     "holdout": {
       "rest": 0.999248758123319,
       "slide": 0.9947719215476836,
-      "incline": 0.996804628235984,
+      "incline": 0.9966209303321426,
       "lift": 0.9975247384851231,
-      "score": 0.9970875115980274
+      "score": 0.9970415871220671
     }
   }
 }

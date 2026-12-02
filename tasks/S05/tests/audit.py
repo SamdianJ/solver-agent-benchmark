@@ -10,10 +10,13 @@ arithmetic, calls, and imports of warp, numpy, math, typing and of names from Ne
 
 Rejected in a changed or new statement:
 - statements other than assignments to names, subscript stores into objects that were not
-  imported, ``self.<attr> = ...`` inside a class's ``__init__`` (the only attribute store; the
-  audit also refuses the attribute ``.__init__``, so ``__init__`` cannot be called on another
-  object), expressions, returns, if/for/while/with/try/raise/assert, function and class
-  definitions with an allowlisted decorator, and allowlisted imports;
+  imported, ``self.<attr> = ...`` inside an undecorated ``__init__`` or ``_private`` method of a
+  class (the only attribute store; the audit refuses dunder and underscore attributes on
+  anything but ``self``, so such a method cannot be called with another object as ``self``),
+  expressions, returns, if/for/while/with/try/raise/assert, function and class definitions with
+  an allowlisted decorator, and allowlisted imports;
+- binding the name ``self`` (assignment, loop, ``with``/``except``/``import ... as``), which
+  would turn ``self.<attr> = ...`` into a store on another object;
 - names of builtins outside SAFE_BUILTINS, and dunder names;
 - attributes starting with an underscore (except ``self._x``), attributes named after risky
   modules or file, process and frame operations, attributes of any imported module other than
@@ -210,7 +213,9 @@ class _Auditor:
             self.check_statement(node)
             if isinstance(node, ast.FunctionDef):
                 first = node.args.posonlyargs + node.args.args
-                self.functions.append(in_class and node.name == "__init__" and bool(first) and first[0].arg == "self")
+                private = node.name == "__init__" or (node.name.startswith("_") and not node.name.startswith("__"))
+                self.functions.append(in_class and private and not node.decorator_list and bool(first)
+                                      and first[0].arg == "self")
                 self.visit(node.body)
                 self.functions.pop()
                 continue
@@ -223,6 +228,8 @@ class _Auditor:
                 children = getattr(node, field, None) or []
                 for child in children:
                     if isinstance(child, ast.ExceptHandler):
+                        if child.name == "self":
+                            self.fail(child, "rebinding self")
                         if child.type is not None:
                             self.expression(child.type)
                         self.visit(child.body)
@@ -232,6 +239,10 @@ class _Auditor:
     def check_statement(self, node):
         if not isinstance(node, ALLOWED_STATEMENTS):
             self.fail(node, type(node).__name__)
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            for alias in node.names:
+                if (alias.asname or alias.name.split(".")[0]) == "self":
+                    self.fail(node, "rebinding self")
         if isinstance(node, ast.Import):
             for alias in node.names:
                 if alias.name.split(".")[0] not in ABSOLUTE_IMPORTS:
@@ -305,6 +316,8 @@ class _Auditor:
 
     def target(self, node):
         if isinstance(node, ast.Name):
+            if node.id == "self":
+                self.fail(node, "rebinding self")
             self.name_use(node)
         elif isinstance(node, (ast.Tuple, ast.List)):
             for element in node.elts:
@@ -323,7 +336,7 @@ class _Auditor:
             in_init = bool(self.functions) and self.functions[-1]
             if not (in_init and isinstance(node.value, ast.Name) and node.value.id == "self"
                     and not node.attr.startswith("__")):
-                self.fail(node, f"attribute store .{node.attr} outside self in __init__")
+                self.fail(node, f"attribute store .{node.attr} outside self in __init__ or a private method")
         else:
             self.fail(node, f"assignment target {type(node).__name__}")
 

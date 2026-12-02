@@ -3,7 +3,7 @@
   "seed": 20261201,
   "patch": "results/S05/controls/searchonly.patch",
   "hard_failures": [],
-  "reward": 0.2522975449508277,
+  "reward": 0.25229752115288173,
   "scenes": [
     {
       "id": "rest-cube-240hz",
@@ -86,18 +86,18 @@
       "kind": "incline",
       "slider": "cube",
       "dt_s": 0.004166666666666667,
-      "offset_mean_um": 4.853628810624754,
-      "offset_p2p_um": 21.637571119018094,
-      "offset_min_um": 0.014225071613693796,
+      "offset_mean_um": 4.852690214975086,
+      "offset_p2p_um": 21.641954961119925,
+      "offset_min_um": 0.015664600852560717,
       "offset_max_um": 299.9970006076283,
-      "normal_speed_rms_mm_s": 2.4358560488830268,
-      "tangent_error_um": 0.3291626814968352,
+      "normal_speed_rms_mm_s": 2.4359673883523913,
+      "tangent_error_um": 0.25417551203108085,
       "contacts_min": 6,
       "contacts_max": 7,
-      "chatter": 0.0002818106380876963,
-      "offset_guard": 0.21219646941475223,
+      "chatter": 0.0002816732679045121,
+      "offset_guard": 0.2122779226825501,
       "tangent_guard": 1.0,
-      "score": 5.979922244572766e-05,
+      "score": 5.979301618597524e-05,
       "partition": "public"
     },
     {
@@ -314,18 +314,18 @@
       "kind": "incline",
       "slider": "cylinder",
       "dt_s": 0.0050240194022375785,
-      "offset_mean_um": 3.9797178225361742,
-      "offset_p2p_um": 22.29924845876391,
-      "offset_min_um": -0.038953665806862325,
+      "offset_mean_um": 3.977357919523018,
+      "offset_p2p_um": 22.36796043440098,
+      "offset_min_um": -0.05537211789780061,
       "offset_max_um": 390.53255123139286,
-      "normal_speed_rms_mm_s": 1.9693901067197535,
-      "tangent_error_um": 2.285671466367409,
+      "normal_speed_rms_mm_s": 1.9689065506495744,
+      "tangent_error_um": 2.2746935296577857,
       "contacts_min": 18,
       "contacts_max": 20,
-      "chatter": 0.00040317010603003415,
-      "offset_guard": 0.3105899132367499,
+      "chatter": 0.00040093302033914407,
+      "offset_guard": 0.3109293167280323,
       "tangent_guard": 1.0,
-      "score": 0.00012522056825151957,
+      "score": 0.00012466183006775634,
       "partition": "holdout"
     },
     {
@@ -350,22 +350,22 @@
   ],
   "replay_s": {
     "public": 9.5,
-    "holdout": 14.2
+    "holdout": 15.2
   },
   "subscores": {
     "public": {
       "rest": 0.5132748706597776,
       "slide": 0.5000217568458923,
-      "incline": 5.979922244572766e-05,
+      "incline": 5.979301618597524e-05,
       "lift": 5.6348398939127694e-05,
-      "score": 0.33778490043878745
+      "score": 0.33778489940441087
     },
     "holdout": {
       "rest": 0.6668108246367669,
       "slide": 8.13848146006086e-05,
-      "incline": 0.0001910453278772146,
+      "incline": 0.00019085908181596019,
       "lift": 0.00015750307222722323,
-      "score": 0.16681018946286796
+      "score": 0.16681014290135265
     }
   }
 }

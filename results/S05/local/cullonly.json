@@ -3,7 +3,7 @@
   "seed": 20261201,
   "patch": "results/S05/controls/cullonly.patch",
   "hard_failures": [],
-  "reward": 0.1415010879884957,
+  "reward": 0.14150102930858882,
   "scenes": [
     {
       "id": "rest-cube-240hz",
@@ -162,18 +162,18 @@
       "kind": "incline",
       "slider": "cube",
       "dt_s": 0.007898412752038057,
-      "offset_mean_um": 5.125347261960428,
+      "offset_mean_um": 5.13205890541889,
       "offset_p2p_um": 19.25831481563306,
       "offset_min_um": -0.02602215652680595,
       "offset_max_um": 334.4511810703249,
-      "normal_speed_rms_mm_s": 1.205636694074201,
-      "tangent_error_um": 1.4328130757645527,
+      "normal_speed_rms_mm_s": 1.2058589536657256,
+      "tangent_error_um": 1.418151228533165,
       "contacts_min": 5,
       "contacts_max": 7,
-      "chatter": 0.0013813764399662907,
-      "offset_guard": 0.19030862797255943,
+      "chatter": 0.0013808969441825546,
+      "offset_guard": 0.18980814896529755,
       "tangent_guard": 1.0,
-      "score": 0.0002628878550036034,
+      "score": 0.0002621054928871265,
       "partition": "holdout"
     },
     {
@@ -219,18 +219,18 @@
       "kind": "slide",
       "slider": "sphere",
       "dt_s": 0.00293161746296429,
-      "offset_mean_um": -9.65062532032819,
+      "offset_mean_um": -9.649249828525681,
       "offset_p2p_um": 150.50172805786133,
       "offset_min_um": -84.69819166084802,
       "offset_max_um": 431.0309972582194,
-      "normal_speed_rms_mm_s": 9.92039827055199,
+      "normal_speed_rms_mm_s": 9.920348177205192,
       "tangent_error_um": 2.71240003812145,
       "contacts_min": 22,
       "contacts_max": 22,
-      "chatter": 3.628894323551272e-07,
-      "offset_guard": 0.05073996730728311,
+      "chatter": 3.6289309387639946e-07,
+      "offset_guard": 0.05075528779044088,
       "tangent_guard": 1.0,
-      "score": 1.841299793385768e-08,
+      "score": 1.8418743416860133e-08,
       "partition": "holdout"
     },
     {
@@ -238,18 +238,18 @@
       "kind": "incline",
       "slider": "sphere",
       "dt_s": 0.003601936914737434,
-      "offset_mean_um": -11.898458453639044,
+      "offset_mean_um": -11.89284232356281,
       "offset_p2p_um": 110.15621380586899,
       "offset_min_um": -84.66486936855449,
       "offset_max_um": 349.53861311683846,
-      "normal_speed_rms_mm_s": 7.214714546731837,
-      "tangent_error_um": 1.8667211434872233,
+      "normal_speed_rms_mm_s": 7.214815587640447,
+      "tangent_error_um": 1.8605030945207517,
       "contacts_min": 22,
       "contacts_max": 22,
-      "chatter": 1.2792530353870451e-06,
-      "offset_guard": 0.03257955200372481,
+      "chatter": 1.279217266520599e-06,
+      "offset_guard": 0.03261205951007632,
       "tangent_guard": 1.0,
-      "score": 4.167749079231505e-08,
+      "score": 4.171790962208694e-08,
       "partition": "holdout"
     },
     {
@@ -314,18 +314,18 @@
       "kind": "incline",
       "slider": "cylinder",
       "dt_s": 0.0050240194022375785,
-      "offset_mean_um": 4.199986949419408,
-      "offset_p2p_um": 21.7017621216703,
-      "offset_min_um": -0.07663268302565696,
+      "offset_mean_um": 4.195070818469606,
+      "offset_p2p_um": 21.780768963343412,
+      "offset_min_um": -0.013755642291890524,
       "offset_max_um": 390.53255123139286,
-      "normal_speed_rms_mm_s": 1.9395091843202157,
-      "tangent_error_um": 1.9735690974372504,
+      "normal_speed_rms_mm_s": 1.939685328563969,
+      "tangent_error_um": 2.4807629380717846,
       "contacts_min": 18,
       "contacts_max": 20,
-      "chatter": 0.0004381493007617402,
-      "offset_guard": 0.280900524003349,
+      "chatter": 0.0004349583199048265,
+      "offset_guard": 0.28152206949242675,
       "tangent_guard": 1.0,
-      "score": 0.00012307636817567377,
+      "score": 0.00012245036636255577,
       "partition": "holdout"
     },
     {
@@ -349,8 +349,8 @@
     }
   ],
   "replay_s": {
-    "public": 9.5,
-    "holdout": 15.3
+    "public": 9.9,
+    "holdout": 14.8
   },
   "subscores": {
     "public": {
@@ -362,10 +362,10 @@
     },
     "holdout": {
       "rest": 0.33673639688977014,
-      "slide": 3.7348911498057834e-05,
-      "incline": 0.00012866863355668983,
+      "slide": 3.734891341321883e-05,
+      "incline": 0.00012819919238643478,
       "lift": 3.4370800885431485e-05,
-      "score": 0.08423419630892759
+      "score": 0.08423407894911382
     }
   }
 }

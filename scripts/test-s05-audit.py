@@ -80,6 +80,30 @@ for label, body in LEGIT.items():
     expect(f"legit {label} (new module)", True, "extra.py", body, None)
     expect(f"legit {label} (appended)", True, "sdf_contact.py", contact + body, contact)
 
+for label, body in {
+    "self store in a public method": "class P:\n    def put(self, value):\n        self.step = value\n",
+    "self store in a decorated private method": "class P:\n    @staticmethod\n    def _put(self, value):\n        self.savez = value\n",
+    "private method called on the class": ("from ..solvers.xpbd.solver_xpbd import SolverXPBD\n\n\nclass P:\n"
+                                          "    def _put(self, value):\n        self.step = value\n\n\n"
+                                          "P._put(SolverXPBD, None)\n"),
+    "rebinding self (self = np)": "import numpy as np\n\n\nclass P:\n    def __init__(self):\n        self = np\n        self.savez = None\n",
+    "rebinding self (for)": "import warp as wp\n\n\nclass P:\n    def __init__(self):\n        for self in [wp]:\n            self.launch = None\n",
+    "rebinding self (with)": "import warp as wp\n\n\nclass P:\n    def __init__(self):\n        with wp.ScopedDevice('cpu') as self:\n            self.x = 1\n",
+    "rebinding self (walrus)": "import numpy as np\n\n\nclass P:\n    def _m(self):\n        if (self := np) is not None:\n            self.savez = None\n",
+    "rebinding self (except)": "class P:\n    def _m(self):\n        try:\n            pass\n        except ValueError as self:\n            self.x = 1\n",
+    "rebinding self (import)": "class P:\n    def _m(self):\n        import numpy as self\n        self.savez = None\n",
+}.items():
+    expect(f"reject {label}", False, "extra.py", body, None)
+private_edit = STOCK["narrow_phase.py"] + """
+
+class _Cache:
+    def __init__(self):
+        self._buffer = None
+
+    def _ensure(self, n):
+        self._buffer = n
+"""
+expect("legit self store in an undecorated private method", True, "narrow_phase.py", private_edit, STOCK["narrow_phase.py"])
 init_edit = STOCK["narrow_phase.py"].replace(
     "        self.mesh_sdf_texture_only = mesh_sdf_texture_only\n",
     "        self.mesh_sdf_texture_only = mesh_sdf_texture_only\n        self._exact_samples = True\n", 1)

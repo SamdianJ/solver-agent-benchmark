@@ -90,7 +90,7 @@ XPBD 在每步开始时由碰撞检测给出接触点，然后把滑块投影到
 - **比对范围**：独立 verifier 只装入与原版不同的模块。审计逐条语句比较改动过的模块与它在 Newton 1.8.0 中的原版：与原版某条语句完全相同的语句（按 AST）直接接受；新增和改动的语句只能使用一个白名单子集。
 - **白名单子集**：
   - Warp 函数和 kernel；
-  - 给局部名字赋值、写非导入对象的数组元素，以及在类的 `__init__` 中给 `self` 的属性赋值。审计同时拒绝 `.__init__` 属性，所以 `__init__` 不能被调用到别的对象上；
+  - 给局部名字赋值、写非导入对象的数组元素，以及在类的 `__init__` 或私有方法（名字以单下划线开头、没有装饰器）中给 `self` 的属性赋值。审计拒绝在 `self` 以外的对象上取下划线和双下划线属性，所以这类方法不能被调用到别的对象上；
   - 算术、条件、循环、函数调用；
   - 来自白名单的装饰器（`wp.func`、`wp.kernel`、`wp.struct`、`staticmethod`、`classmethod`、`property`）；
   - 导入 warp、numpy、math、typing，以及从 Newton 模块导入的名字。转手导入的名字会沿导入链追到定义处，最终是类或函数就接受（如经 `geometry.types` 转手的 `Axis`），最终是模块对象就拒绝（如 `from .sdf_utils import np`）。
@@ -100,10 +100,10 @@ XPBD 在每步开始时由碰撞检测给出接触点，然后把滑块投影到
   - 以危险模块或文件、进程、帧操作命名的属性和名字；
   - warp 的 `config`、`context`、`func_native` 等属性，以及 numpy 白名单以外的属性；
   - 其他模块的属性；
-  - 对其他对象的属性赋值，以及 `global` 和 `del`；
+  - 在公开方法、带装饰器的方法或普通函数中给属性赋值，给其他对象的属性赋值，重新绑定 `self`（赋值、循环、`with`/`except`/`import ... as`），以及 `global` 和 `del`；
   - 导入 Newton 子模块对象，或经转手导入得到的模块对象。
 
-[scripts/test-s05-audit.py](../../scripts/test-s05-audit.py) 是审计的回归测试，覆盖三类情形：50 个原版模块不改动时全部通过；参考解和物理对照通过；对抗性审查给出的 28 种绕过写法（别名后改属性、for 循环目标、`logging.os`、`np.fromregex`、`currentframe`、`redirect_stdout`、`weakref.finalize`、包装 `SolverXPBD.step` 等）全部被拒。
+[scripts/test-s05-audit.py](../../scripts/test-s05-audit.py) 是审计的回归测试，覆盖三类情形：50 个原版模块不改动时全部通过；参考解和物理对照通过；对抗性审查给出的绕过写法（别名后改属性、for 循环目标、`logging.os`、`np.fromregex`、`currentframe`、`redirect_stdout`、`weakref.finalize`、包装 `SolverXPBD.step`、重新绑定 `self` 等）全部被拒。
 
 **重放**：verifier 从同一份锁定依赖开始，装入改动的模块，再以普通用户在 GPU 上运行随题的场景驱动。
 
