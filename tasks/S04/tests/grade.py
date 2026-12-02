@@ -201,7 +201,7 @@ def main():
     start = time.monotonic()
     seed = int(os.environ.get("S04_SEED", "20261130"))
     holdout = holdout_case(seed)
-    report = {"task_id": "S04", "version": "1.0.2", "seed": seed, "weights": WEIGHTS, "scales": SCALES,
+    report = {"task_id": "S04", "version": "1.1.0", "seed": seed, "weights": WEIGHTS, "scales": SCALES,
               "reward": 0., "hard_failures": [], "scenes": [], "holdout_case": holdout}
     try:
         report["submission_sha256"], report["changed_modules"] = install(Path("/submission/source.json"))

@@ -3,7 +3,7 @@ artifacts = ["/submission/source.json"]
 
 [task]
 name = "solver/s04"
-version = "1.0.2"
+version = "1.1.0"
 description = "Keep Newton VBD particle-shape contact on the surface of rotating and curved rigid shapes."
 keywords = ["physics", "solver", "vbd", "particle-contact", "newton"]
 
