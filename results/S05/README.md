@@ -12,17 +12,17 @@
 | --- | --- |
 | Harbor 0.27.0 `TaskConfig` 校验，以及全部非 compose 的 lint 规则 | 通过，0 条问题 |
 | 源码审计回归测试 `scripts/test-s05-audit.py`（CPU） | 通过：50 个原版模块不改动时通过；参考解、物理对照、转手导入的类（`from .types import Axis`）和在私有方法里给 `self` 的属性赋值通过；重新绑定 `self` 的写法和其余绕过写法全部被拒 |
-| `harbor lint` 的 compose 规则 | 未运行（本机没有 Docker CLI） |
-| `harbor run` 的 NOP 与 Oracle 试验 | 未运行，发布前必须补跑；需要装有 NVIDIA Container Toolkit 的主机 |
-| 容器内 GPU 分配（`gpus = 1`）、普通用户访问 `/dev/nvidia*`、镜像中的 CUDA 12 Warp | 未运行 |
-| verifier 在容器中切换用户、经管道传随机数、清理进程、收回目录 | 只在本地脚本中走过管道传随机数这一步，其余未运行 |
+| `harbor lint` 的 compose 规则 | 未运行 |
+| `harbor run`（Docker 29.1.3、NVIDIA Container Toolkit、本机 RTX 5070 Ti） | Oracle **0.99846**，NOP **0.04136**，与本地脚本一致。用的是 `runs/rollout-tasks/S05` 副本：agent 环境去掉了 compose 里的 `network_mode: none`，改由 Harbor 声明断网并只给 agent 阶段放行模型主机；`tests/` 与本分支相同 |
+| 容器内 GPU 分配（`gpus = 1`）、普通用户访问 `/dev/nvidia*`、镜像中的 CUDA 12 Warp | 通过（上面两次运行） |
+| verifier 在容器中切换用户、经管道传随机数、清理进程、收回目录 | 通过（上面两次运行）。首次在容器中运行时，回放子进程 64 MB 的文件大小上限让 NVRTC 编译失败（`unable to obtain mapped memory`），上限已改为 2 GB |
 
 每行结果由 `scripts/verify-s05-local.py` 生成，记录在 `local/` 下。这个脚本与 verifier 使用同一套代码：源码审计、轨迹摘要校验、留出组生成和评分。区别在于提交代码运行在本地进程中，没有经过容器隔离。
 
-测量时的源码 SHA-256 如下：
+测量时的源码 SHA-256 如下（本地脚本不使用 `grade.py` 的回放函数，所以其中文件大小上限的改动不影响本地记录）：
 
 - `tasks/S05/environment/scenes.py`（与 `tests/scenes.py` 相同）：`fd5e5d972003eff4cbd4e3279d8c2d08ca89f3c34e3d88b2e9bff9eea47df0ff`
-- `tasks/S05/tests/grade.py`：`2537a5a797f8c7f7ebb8bd6486606427ea8d60de9f705d293c55767246912bc1`
+- `tasks/S05/tests/grade.py`：`a5d817a8648dc177c70c34eb276d0f34cc6ff060dfe2e840c6600a78af21f2b4`
 - `tasks/S05/tests/score.py`：`1cdf1352bd785a5c6dae0afe31eac0b21a84cfbe16f34b4bb6e540ca13f2d068`
 - `tasks/S05/tests/audit.py`：`f99cc8b530c343575aaff927af513b5d031f9c6f63d9e645bbaf414fd246139b`
 - `controls/reference.patch`：`e30f4580abd45369ff3493bf32f2e3c4e6043ad379b352a109f955d1558dcec5`

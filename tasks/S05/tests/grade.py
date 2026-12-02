@@ -115,7 +115,8 @@ def holdout_case(seed):
 
 
 def child_limits():
-    resource.setrlimit(resource.RLIMIT_FSIZE, (64_000_000, 64_000_000))
+    # NVRTC maps temporary files of a few hundred MB while it compiles CUDA kernels.
+    resource.setrlimit(resource.RLIMIT_FSIZE, (2_000_000_000, 2_000_000_000))
 
 
 def kill_user(uid):
