@@ -3,7 +3,7 @@
   "seed": 20261130,
   "patch": "results/S04/controls/projection.patch",
   "hard_failures": [
-    "Forbidden construct in vbd/solver_vbd.py:2974: attribute store ._s04_qd0 outside self in __init__"
+    "Forbidden construct in vbd/solver_vbd.py:2974: attribute store ._s04_qd0 outside self in __init__ or a private method"
   ],
   "reward": 0.0,
   "scenes": []

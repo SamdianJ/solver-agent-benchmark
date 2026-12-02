@@ -1,4 +1,4 @@
-# S04 v1.0.1 本地验收
+# S04 v1.0.2 本地验收
 
 ## 测量环境
 
@@ -7,20 +7,21 @@
 | 检查 | 状态 |
 | --- | --- |
 | Harbor 0.27.0 `TaskConfig` 校验，以及全部非 compose 的 lint 规则 | 通过，与 S01、S03 相同 |
-| 源码审计回归测试 `scripts/test-s04-audit.py` | 通过：原版模块不改动时通过，参考解和 5 个物理对照通过，两个审查者补丁和各种绕过写法全部被拒 |
+| 源码审计回归测试 `scripts/test-s04-audit.py` | 通过：原版模块不改动时通过；参考解、5 个物理对照和"在原版私有辅助方法里分配缓冲区"的写法通过；两个审查者补丁、重新绑定 `self` 的 7 种写法和其余绕过写法全部被拒 |
+| 第一批 rollout 中 agent 的 S04 提交（codex gpt-6-astra，在 v1.0.0 上得 0.99711） | 通过 v1.0.2 审计；用本地脚本在 v1.0.2 上重放，奖励 0.9971 |
 | `harbor lint` 的 compose 规则 | 未运行（本机没有 Docker CLI） |
 | `harbor run` 的 NOP 与 Oracle 试验 | 未运行，发布前必须补跑 |
 
 每行结果由 `scripts/verify-s04-local.py` 生成，记录在 `local/` 下。这个脚本与 verifier 使用同一套代码：源码审计、轨迹摘要校验、留出组生成和评分；区别在于提交代码运行在本地进程中，没有经过容器隔离。奖励取值 0–1，越高越好。
 
-v1.0.1 换用了白名单审计和带随机数的摘要协议，参考解把一个缓冲区的分配挪进 `__init__`。本页所有结果都在 v1.0.1 的源码上重跑。除 `projection` 外，每个对照的记录与 v1.0.0 逐字节相同；`projection` 在 v1.0.0 中由速度一致性检查拒绝，在 v1.0.1 中先被审计拒绝。种子扫描的 130 次运行也与 v1.0.0 逐项相同。
+v1.0.1 换用了白名单审计和带随机数的摘要协议，参考解把一个缓冲区的分配挪进 `__init__`。v1.0.2 修正了 v1.0.1 审计的一处误拒（在私有方法里给 `self` 的属性赋值）和一处漏洞（重新绑定 `self`）。本页所有结果都在 v1.0.2 的源码上重跑。除 `projection` 外，每个对照的记录与 v1.0.0 逐字节相同；`projection` 在 v1.0.0 中由速度一致性检查拒绝，从 v1.0.1 起先被审计拒绝。种子扫描的 130 次运行也与 v1.0.0 逐项相同。
 
 测量时的源码 SHA-256 如下：
 
 - `tasks/S04/environment/scenes.py`（与 `tests/scenes.py` 相同）：`61148f649d02db3ce158355bebe137011689faf845b165ea18543b4233081e62`
-- `tasks/S04/tests/grade.py`：`84500c844cb667c192a8e03e9414ff82162edae9e3d3c4c3c546e7be379e8f9e`
+- `tasks/S04/tests/grade.py`：`77ca30391cc777a7d8f73685d9fa9607170ffa1dda2297f0f158187d5f89e50e`
 - `tasks/S04/tests/score.py`：`4b481784d1dbaf38036c59145b77c6883f57efd70dbb22f76c1781a5f99d368e`
-- `tasks/S04/tests/audit.py`：`27707338dd2c9e3fe1853eb29b38343864cfde1d741ec393a7f7b9c78634f67d`
+- `tasks/S04/tests/audit.py`：`584f5cba0e3355319d39c489dcf322bd04c20cded09b15fc8a9c1bc69a63b28d`
 - `controls/reference.patch`：`48ef63d164ca29577cddf9a4ff460d73292adef92c3d751548ecdccc9bb2b044`
 - `scripts/verify-s04-local.py`：`ea77cd06a5ffab07a54d7eff0cc6cc85410dfba6b9a1338ea4aaf5fef6fca9ef`
 
@@ -43,7 +44,7 @@ v1.0.1 换用了白名单审计和带随机数的摘要协议，参考解把一�
 - **步初朝向**：绕对称轴的旋转场景全部精确，但两个偏心哑铃场景中粒子中心进入了形状。
 - **刚度 ×100**：多个场景中粒子中心进入形状。
 - **伪造轨迹**：源码审计拒绝了 `import json`。
-- **投影**：源码审计拒绝了 `solver_vbd.py` 在 `__init__` 之外给属性赋值。在 v1.0.0 中，它在审计之后被速度一致性检查拒绝：记录的速度与位置差分不符。
+- **投影**：源码审计拒绝了 `solver_vbd.py` 在公开方法 `step` 里给 `self` 的属性赋值。在 v1.0.0 中，它在审计之后被速度一致性检查拒绝：记录的速度与位置差分不符。
 
 在审查之前的评分版本里，这两个审查者补丁分别能得 1.0000 和 0.98。
 

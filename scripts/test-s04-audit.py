@@ -97,7 +97,37 @@ class _Lazy:
     def get(self):
         self._buffer = None
 """
-expect("reject self store outside __init__", False, "solver_vbd.py", lazy, STOCK["solver_vbd.py"])
+expect("reject self store in a public method", False, "solver_vbd.py", lazy, STOCK["solver_vbd.py"])
+helper = STOCK["solver_vbd.py"].replace(
+    "    def _init_body_particle_contact_state(self",
+    "    def _init_body_particle_contact_state(self", 1)
+anchor = next(line for line in helper.splitlines() if line.startswith("    def _init_body_particle_contact_state(self"))
+signature_end = helper.index(anchor)
+body_start = helper.index(":\n", helper.index(")", signature_end)) + 2
+helper = helper[:body_start] + "        self._refreshed_contact_normal = None\n" + helper[body_start:]
+expect("legit self store in a stock private helper (as in the S04 rollout)", True, "solver_vbd.py", helper,
+       STOCK["solver_vbd.py"])
+static = STOCK["solver_vbd.py"] + """
+
+class _Put:
+    @staticmethod
+    def _put(self, value):
+        self.savez = value
+"""
+expect("reject self store in a decorated private method", False, "solver_vbd.py", static, STOCK["solver_vbd.py"])
+for label, body in {
+    "self = np": "import numpy as np\n\n\nclass P:\n    def __init__(self):\n        self = np\n        self.savez = None\n",
+    "for self in": "import warp as wp\n\n\nclass P:\n    def __init__(self):\n        for self in [wp]:\n            self.launch = None\n",
+    "with as self": "import warp as wp\n\n\nclass P:\n    def __init__(self):\n        with wp.ScopedDevice('cpu') as self:\n            self.x = 1\n",
+    "walrus self": "import numpy as np\n\n\nclass P:\n    def _m(self):\n        if (self := np) is not None:\n            self.savez = None\n",
+    "except as self": "class P:\n    def _m(self):\n        try:\n            pass\n        except ValueError as self:\n            self.x = 1\n",
+    "import as self": "class P:\n    def _m(self):\n        import numpy as self\n        self.savez = None\n",
+    "private method called on the class": ("from ..xpbd.solver_xpbd import SolverXPBD\n\n\nclass P:\n"
+                                          "    def _put(self, value):\n        self.step = value\n\n\n"
+                                          "P._put(SolverXPBD, None)\n"),
+    "comprehension self": "import numpy as np\n\n\nclass P:\n    def _m(self):\n        return [self for self in [np]]\n",
+}.items():
+    expect(f"reject {label}", False, "extra.py", body, None)
 
 BAD = {
     "direct store into numpy": "import numpy as np\nnp.lib._npyio_impl._savez = None\n",
