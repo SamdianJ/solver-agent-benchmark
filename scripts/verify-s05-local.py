@@ -79,7 +79,7 @@ def replay(case, out, env, failures):
 
 
 def main():
-    for shared in ("scenes.py", "requirements.lock", "docker-compose.yaml"):
+    for shared in ("scenes.py", "neutralize_docs.py", "requirements.lock", "docker-compose.yaml"):
         if (TASK / "environment" / shared).read_bytes() != (TASK / "tests" / shared).read_bytes():
             raise SystemExit(f"Agent and verifier have different {shared}")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

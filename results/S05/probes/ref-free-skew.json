@@ -1,0 +1,92 @@
+[
+ {
+  "id": "rest-cube-240hz",
+  "variant": "free-skew",
+  "offset_mean_um": -36.712560146752786,
+  "offset_p2p_um": 5.871057510375977,
+  "normal_speed_rms_mm_s": 1.004851134067765,
+  "tangent_error_um": 0.04958080021871865,
+  "tilt_max_mrad": 0.9765625097012771,
+  "tilt_late_p2p_mrad": 0.9765625097012771,
+  "omega_rms_rad_s": 0.2145027593418963,
+  "contacts": [
+   3,
+   7
+  ]
+ },
+ {
+  "id": "rest-sphere-120hz",
+  "variant": "free-skew",
+  "offset_mean_um": -220.52203286562812,
+  "offset_p2p_um": 1337.9566371440887,
+  "normal_speed_rms_mm_s": 25.05739769102355,
+  "tangent_error_um": 0.009786384325903187,
+  "tilt_max_mrad": 3122.7556924311707,
+  "tilt_late_p2p_mrad": 2778.492765888634,
+  "omega_rms_rad_s": 13.98871393334663,
+  "contacts": [
+   9,
+   20
+  ]
+ },
+ {
+  "id": "slide-cube-240hz",
+  "variant": "free-skew",
+  "offset_mean_um": -36.668248066180176,
+  "offset_p2p_um": 8.546048775315285,
+  "normal_speed_rms_mm_s": 1.004449674279051,
+  "tangent_error_um": 0.35680639897468897,
+  "tilt_max_mrad": 0.9765625097012771,
+  "tilt_late_p2p_mrad": 0.9765625097012771,
+  "omega_rms_rad_s": 0.21431541010114177,
+  "contacts": [
+   3,
+   7
+  ]
+ },
+ {
+  "id": "slide-sphere-240hz",
+  "variant": "free-skew",
+  "offset_mean_um": -18.556992773996637,
+  "offset_p2p_um": 98.00121188163757,
+  "normal_speed_rms_mm_s": 4.581468326545794,
+  "tangent_error_um": 0.34586827775712886,
+  "tilt_max_mrad": 3135.5858407298815,
+  "tilt_late_p2p_mrad": 3027.8495163812913,
+  "omega_rms_rad_s": 4.115835768531446,
+  "contacts": [
+   8,
+   21
+  ]
+ },
+ {
+  "id": "incline-cube-240hz",
+  "variant": "free-skew",
+  "offset_mean_um": -36.533275544677544,
+  "offset_p2p_um": 7.705616247834223,
+  "normal_speed_rms_mm_s": 1.0011070455407693,
+  "tangent_error_um": 0.25054808685154567,
+  "tilt_max_mrad": 1.1735443541569186,
+  "tilt_late_p2p_mrad": 1.15400316644351,
+  "omega_rms_rad_s": 0.21366298189369431,
+  "contacts": [
+   3,
+   7
+  ]
+ },
+ {
+  "id": "lift-cube-240hz",
+  "variant": "free-skew",
+  "offset_mean_um": -36.86249549106425,
+  "offset_p2p_um": 8.243834599852562,
+  "normal_speed_rms_mm_s": 1.0095870533668792,
+  "tangent_error_um": 0.0012196834855152056,
+  "tilt_max_mrad": 0.9765625097012771,
+  "tilt_late_p2p_mrad": 0.9765625097012771,
+  "omega_rms_rad_s": 0.21543446252875117,
+  "contacts": [
+   3,
+   7
+  ]
+ }
+]

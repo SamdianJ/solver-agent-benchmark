@@ -1,0 +1,92 @@
+[
+ {
+  "id": "rest-cube-240hz",
+  "variant": "skew",
+  "offset_mean_um": 0.011920928952302567,
+  "offset_p2p_um": 0.0,
+  "normal_speed_rms_mm_s": 0.0,
+  "tangent_error_um": 0.0012196834855152056,
+  "tilt_max_mrad": 0.0,
+  "tilt_late_p2p_mrad": 0.0,
+  "omega_rms_rad_s": 0.0,
+  "contacts": [
+   5,
+   7
+  ]
+ },
+ {
+  "id": "rest-sphere-120hz",
+  "variant": "skew",
+  "offset_mean_um": -0.0010805808972962983,
+  "offset_p2p_um": 0.011175870895385742,
+  "normal_speed_rms_mm_s": 0.001341104507446289,
+  "tangent_error_um": 0.0012196834855152056,
+  "tilt_max_mrad": 0.0,
+  "tilt_late_p2p_mrad": 0.0,
+  "omega_rms_rad_s": 0.0,
+  "contacts": [
+   9,
+   9
+  ]
+ },
+ {
+  "id": "slide-cube-240hz",
+  "variant": "skew",
+  "offset_mean_um": 0.010242382451542112,
+  "offset_p2p_um": 0.017127604223787785,
+  "normal_speed_rms_mm_s": 0.001007459661378813,
+  "tangent_error_um": 0.4993677708534903,
+  "tilt_max_mrad": 0.0,
+  "tilt_late_p2p_mrad": 0.0,
+  "omega_rms_rad_s": 0.0,
+  "contacts": [
+   6,
+   7
+  ]
+ },
+ {
+  "id": "slide-sphere-240hz",
+  "variant": "skew",
+  "offset_mean_um": 0.002056954308202416,
+  "offset_p2p_um": 0.03352761268615723,
+  "normal_speed_rms_mm_s": 0.0019417305146768003,
+  "tangent_error_um": 0.33500862708092966,
+  "tilt_max_mrad": 0.0,
+  "tilt_late_p2p_mrad": 0.0,
+  "omega_rms_rad_s": 0.0,
+  "contacts": [
+   9,
+   9
+  ]
+ },
+ {
+  "id": "incline-cube-240hz",
+  "variant": "skew",
+  "offset_mean_um": 0.05046888347635207,
+  "offset_p2p_um": 0.05563395732294252,
+  "normal_speed_rms_mm_s": 0.00654826814032504,
+  "tangent_error_um": 0.4485338448028791,
+  "tilt_max_mrad": 0.38899204368225054,
+  "tilt_late_p2p_mrad": 0.38899204368225054,
+  "omega_rms_rad_s": 0.0,
+  "contacts": [
+   6,
+   7
+  ]
+ },
+ {
+  "id": "lift-cube-240hz",
+  "variant": "skew",
+  "offset_mean_um": 0.009190245138867867,
+  "offset_p2p_um": 0.015294062905013561,
+  "normal_speed_rms_mm_s": 0.0008916853442602027,
+  "tangent_error_um": 0.2131811099351472,
+  "tilt_max_mrad": 0.0,
+  "tilt_late_p2p_mrad": 0.0,
+  "omega_rms_rad_s": 0.0,
+  "contacts": [
+   6,
+   7
+  ]
+ }
+]
