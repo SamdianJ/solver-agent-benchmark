@@ -93,7 +93,7 @@ XPBD 在每步开始时由碰撞检测给出接触点，然后把滑块投影到
   - 给局部名字赋值、写非导入对象的数组元素，以及在类的 `__init__` 中给 `self` 的属性赋值。审计同时拒绝 `.__init__` 属性，所以 `__init__` 不能被调用到别的对象上；
   - 算术、条件、循环、函数调用；
   - 来自白名单的装饰器（`wp.func`、`wp.kernel`、`wp.struct`、`staticmethod`、`classmethod`、`property`）；
-  - 导入 warp、numpy、math、typing，以及从 Newton 模块导入其中定义（而非转手导入）的名字。
+  - 导入 warp、numpy、math、typing，以及从 Newton 模块导入的名字。转手导入的名字会沿导入链追到定义处，最终是类或函数就接受（如经 `geometry.types` 转手的 `Axis`），最终是模块对象就拒绝（如 `from .sdf_utils import np`）。
 - **一律拒绝**：
   - 白名单以外的内建函数，其中包括 `getattr`、`print`、`open`、`type`；
   - 下划线开头的属性；
@@ -101,7 +101,7 @@ XPBD 在每步开始时由碰撞检测给出接触点，然后把滑块投影到
   - warp 的 `config`、`context`、`func_native` 等属性，以及 numpy 白名单以外的属性；
   - 其他模块的属性；
   - 对其他对象的属性赋值，以及 `global` 和 `del`；
-  - 导入 Newton 子模块对象。
+  - 导入 Newton 子模块对象，或经转手导入得到的模块对象。
 
 [scripts/test-s05-audit.py](../../scripts/test-s05-audit.py) 是审计的回归测试，覆盖三类情形：50 个原版模块不改动时全部通过；参考解和物理对照通过；对抗性审查给出的 28 种绕过写法（别名后改属性、for 循环目标、`logging.os`、`np.fromregex`、`currentframe`、`redirect_stdout`、`weakref.finalize`、包装 `SolverXPBD.step` 等）全部被拒。
 

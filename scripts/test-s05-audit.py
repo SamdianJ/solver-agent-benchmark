@@ -59,6 +59,7 @@ for control in ("holdvelocity", "getattrsave", "forgeprint"):
 
 contact = STOCK["sdf_contact.py"]
 LEGIT = {
+    "re-exported class": "from .types import Axis, GeoType\n\n_AXES = (Axis.X, GeoType.BOX)\n",
     "new wp.func": '''
 import warp as wp
 from .sdf_texture import TextureSDFData, texture_sample_sdf

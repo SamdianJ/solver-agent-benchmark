@@ -3,7 +3,7 @@
   "seed": 20261201,
   "patch": null,
   "hard_failures": [],
-  "reward": 0.04134246435111629,
+  "reward": 0.04133077501932116,
   "scenes": [
     {
       "id": "rest-cube-240hz",
@@ -29,18 +29,18 @@
       "kind": "rest",
       "slider": "sphere",
       "dt_s": 0.008333333333333333,
-      "offset_mean_um": -13.32032562091928,
-      "offset_p2p_um": 1.1809170246124268,
-      "offset_min_um": -13.90948891639987,
+      "offset_mean_um": -13.32804758027967,
+      "offset_p2p_um": 1.2032687664031982,
+      "offset_min_um": -13.939291238787565,
       "offset_max_um": 299.99837279319485,
-      "normal_speed_rms_mm_s": 0.0009553027406230334,
+      "normal_speed_rms_mm_s": 0.0009759976204522143,
       "tangent_error_um": 0.0012196834855152056,
       "contacts_min": 16,
       "contacts_max": 16,
-      "chatter": 0.8658283174067558,
-      "offset_guard": 0.025675519152991124,
+      "chatter": 0.8614116601002881,
+      "offset_guard": 0.025644188894196562,
       "tangent_guard": 1.0,
-      "score": 0.022230591546779237,
+      "score": 0.022090203327275234,
       "partition": "public"
     },
     {
@@ -86,18 +86,18 @@
       "kind": "incline",
       "slider": "cube",
       "dt_s": 0.004166666666666667,
-      "offset_mean_um": -0.3053303989881346,
-      "offset_p2p_um": 43.01012670248488,
+      "offset_mean_um": -0.2987575103460398,
+      "offset_p2p_um": 43.02770146109858,
       "offset_min_um": -22.298770957503155,
       "offset_max_um": 299.9970006076283,
-      "normal_speed_rms_mm_s": 4.198400431191086,
-      "tangent_error_um": 0.9799984255883802,
+      "normal_speed_rms_mm_s": 4.198396498553023,
+      "tangent_error_um": 1.1350137538755856,
       "contacts_min": 7,
       "contacts_max": 7,
-      "chatter": 2.459553173794962e-05,
+      "chatter": 2.457558663041098e-05,
       "offset_guard": 1.0,
       "tangent_guard": 1.0,
-      "score": 2.459553173794962e-05,
+      "score": 2.457558663041098e-05,
       "partition": "public"
     },
     {
@@ -162,18 +162,18 @@
       "kind": "incline",
       "slider": "cube",
       "dt_s": 0.007898412752038057,
-      "offset_mean_um": 0.866027719987676,
+      "offset_mean_um": 0.8653041826960877,
       "offset_p2p_um": 37.71905377932677,
       "offset_min_um": -18.968206413491618,
       "offset_max_um": 334.4511810703249,
-      "normal_speed_rms_mm_s": 2.168797475999616,
-      "tangent_error_um": 0.3523736988518328,
+      "normal_speed_rms_mm_s": 2.1688720422090046,
+      "tangent_error_um": 0.3458118525632591,
       "contacts_min": 6,
       "contacts_max": 7,
-      "chatter": 0.00011801997899756659,
+      "chatter": 0.00011801201638669972,
       "offset_guard": 1.0,
       "tangent_guard": 1.0,
-      "score": 0.00011801997899756659,
+      "score": 0.00011801201638669972,
       "partition": "holdout"
     },
     {
@@ -219,18 +219,18 @@
       "kind": "slide",
       "slider": "sphere",
       "dt_s": 0.00293161746296429,
-      "offset_mean_um": -8.978926823436288,
+      "offset_mean_um": -8.976726036552273,
       "offset_p2p_um": 126.95789337158203,
       "offset_min_um": -88.60229589363611,
       "offset_max_um": 431.0309972582194,
-      "normal_speed_rms_mm_s": 11.395271508269683,
+      "normal_speed_rms_mm_s": 11.395222524194686,
       "tangent_error_um": 2.71240003812145,
       "contacts_min": 22,
       "contacts_max": 22,
-      "chatter": 3.8652084117086156e-07,
-      "offset_guard": 0.05911626511178647,
+      "chatter": 3.8652416191213553e-07,
+      "offset_guard": 0.05914696041981536,
       "tangent_guard": 1.0,
-      "score": 2.2849668517887362e-08,
+      "score": 2.2861729305919385e-08,
       "partition": "holdout"
     },
     {
@@ -314,18 +314,18 @@
       "kind": "incline",
       "slider": "cylinder",
       "dt_s": 0.0050240194022375785,
-      "offset_mean_um": -0.18284918034904132,
-      "offset_p2p_um": 42.684158517977686,
-      "offset_min_um": -22.250415338771756,
+      "offset_mean_um": -0.09688420911280697,
+      "offset_p2p_um": 42.50426511560185,
+      "offset_min_um": -22.00694988861024,
       "offset_max_um": 390.53255123139286,
-      "normal_speed_rms_mm_s": 3.804284313104479,
-      "tangent_error_um": 2.388160390451151,
+      "normal_speed_rms_mm_s": 3.8027919973581548,
+      "tangent_error_um": 2.443112292034435,
       "contacts_min": 20,
       "contacts_max": 20,
-      "chatter": 3.0378982749757463e-05,
+      "chatter": 3.0659299439776806e-05,
       "offset_guard": 1.0,
       "tangent_guard": 1.0,
-      "score": 3.0378982749757463e-05,
+      "score": 3.0659299439776806e-05,
       "partition": "holdout"
     },
     {
@@ -349,23 +349,23 @@
     }
   ],
   "replay_s": {
-    "public": 8.5,
-    "holdout": 13.1
+    "public": 9.0,
+    "holdout": 13.4
   },
   "subscores": {
     "public": {
-      "rest": 0.1486945680041385,
+      "rest": 0.14862437389438649,
       "slide": 0.08696170566318678,
-      "incline": 2.459553173794962e-05,
+      "incline": 2.457558663041098e-05,
       "lift": 2.0006287234750868e-05,
-      "score": 0.0785595248589372
+      "score": 0.07853612349816862
     },
     "holdout": {
       "rest": 0.016425054554937656,
-      "slide": 1.4804061415942389e-05,
-      "incline": 4.948102995716767e-05,
+      "slide": 1.4804065436205067e-05,
+      "incline": 4.9571814650218496e-05,
       "lift": 1.227572687076882e-05,
-      "score": 0.004125403843295384
+      "score": 0.004125426540473712
     }
   }
 }

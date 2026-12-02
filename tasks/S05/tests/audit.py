@@ -18,8 +18,10 @@ Rejected in a changed or new statement:
 - attributes starting with an underscore (except ``self._x``), attributes named after risky
   modules or file, process and frame operations, attributes of any imported module other than
   warp (minus WARP_DENY), numpy (only NUMPY_ALLOW), math and typing;
-- imports of other absolute modules, of Newton submodules as objects, of names that the source
-  module itself imported (a re-exported module such as ``np``), and of risky names.
+- imports of other absolute modules, of Newton submodules as objects, of names that resolve to
+  a module object through the source module's own imports (a re-exported ``np``), and of risky
+  names. A re-exported class or function (``Axis`` through ``geometry.types``) is followed to its
+  definition and accepted.
 """
 import ast
 import builtins
@@ -116,42 +118,72 @@ class _Auditor:
     def fail(self, node, what):
         raise AuditError(f"Forbidden construct in {self.name}:{getattr(node, 'lineno', '?')}: {what}")
 
-    def _source_base(self, node):
-        base = self.package_dir
-        for _ in range(node.level - 1):
+    def _base(self, directory, level, module):
+        base = directory
+        for _ in range(level - 1):
             base = base.parent
-        for part in (node.module or "").split(".") if node.module else []:
+        for part in module.split(".") if module else []:
             base = base / part
         return base
 
-    def _is_submodule(self, node, name):
-        if self.package_dir is None:
-            return False
-        base = self._source_base(node)
+    def _source_base(self, node):
+        return self._base(self.package_dir, node.level, node.module)
+
+    def _is_module_at(self, base, name):
         if base == self.package_dir and f"{name}.py" in self.submitted:
             return True
         return (base / f"{name}.py").is_file() or (base / name / "__init__.py").is_file()
 
-    def _reexports(self, node):
-        """Names that the module a relative import reads from binds by importing them itself."""
+    def _is_submodule(self, node, name):
         if self.package_dir is None:
-            return None
-        base = self._source_base(node)
+            return False
+        return self._is_module_at(self._source_base(node), name)
+
+    def _module_file(self, base):
+        """Source file of the module at ``base`` (a module path without suffix, or a package)."""
         if base.parent == self.package_dir and f"{base.name}.py" in self.submitted:
-            text = self.submitted[f"{base.name}.py"]
-        elif base == self.package_dir and "__init__.py" in self.submitted:
-            text = self.submitted["__init__.py"]
-        else:
-            source = base.with_suffix(".py") if base.with_suffix(".py").is_file() else base / "__init__.py"
-            if not source.is_file():
-                return None
-            text = source.read_text(encoding="utf-8")
-        names = set()
-        for statement in ast.walk(ast.parse(text)):
-            if isinstance(statement, (ast.Import, ast.ImportFrom)):
-                for alias in statement.names:
-                    names.add((alias.asname or alias.name).split(".")[0])
-        return names
+            return base.with_suffix(".py")
+        if base.with_suffix(".py").is_file():
+            return base.with_suffix(".py")
+        if base == self.package_dir or (base / "__init__.py").is_file():
+            return base / "__init__.py"
+        return None
+
+    def _module_text(self, path):
+        if path.parent == self.package_dir and path.name in self.submitted:
+            return self.submitted[path.name]
+        return path.read_text(encoding="utf-8") if path.is_file() else None
+
+    def _resolves_safely(self, path, name, depth=0):
+        """True if ``name`` in the module at ``path`` is defined there or re-exported from such a module."""
+        text = self._module_text(path) if path is not None and depth < 8 else None
+        if text is None:
+            return False
+        for node in ast.walk(ast.parse(text)):
+            if isinstance(node, ast.Import):
+                if any((alias.asname or alias.name).split(".")[0] == name for alias in node.names):
+                    return False
+            elif isinstance(node, ast.ImportFrom):
+                for alias in node.names:
+                    if alias.name == "*":
+                        return False
+                    if (alias.asname or alias.name) != name:
+                        continue
+                    if node.level == 0:
+                        root = (node.module or "").split(".")[0]
+                        if root not in ABSOLUTE_IMPORTS or node.module != root:
+                            return False
+                        try:
+                            self.module_attribute(node, root, alias.name)
+                        except AuditError:
+                            return False
+                    else:
+                        base = self._base(path.parent, node.level, node.module)
+                        if self._is_module_at(base, alias.name):
+                            return False
+                        if not self._resolves_safely(self._module_file(base), alias.name, depth + 1):
+                            return False
+        return True
 
     @staticmethod
     def _header(node):
@@ -248,10 +280,9 @@ class _Auditor:
                 self.module_attribute(node, root, name)
             elif self._is_submodule(node, name):
                 self.fail(node, f"import of the module object {name}")
-            else:
-                reexports = self._reexports(node)
-                if reexports is None or name in reexports:
-                    self.fail(node, f"import of {name}, which {node.module or '.'} itself imports")
+            elif self.package_dir is None or not self._resolves_safely(
+                    self._module_file(self._source_base(node)), name):
+                self.fail(node, f"import of {name}, which does not resolve to a definition in {node.module or '.'}")
 
     def check_definition(self, node):
         stock_header = self.headers.get(node.name, set())
