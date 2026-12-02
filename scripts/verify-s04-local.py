@@ -15,6 +15,7 @@ import importlib.util
 import json
 import os
 import re
+import secrets
 import shutil
 import subprocess
 import sys
@@ -44,12 +45,18 @@ def replay(case, out, env, failures):
     case_file.write_text(json.dumps(case))
     folder = out / case["name"]
     log = out / f"{case['name']}.log"
+    nonce = secrets.token_hex(16)
+    read_end, write_end = os.pipe()
+    os.write(write_end, nonce.encode())
+    os.close(write_end)
     with log.open("wb") as stream:
         subprocess.run([sys.executable, str(TASK / "environment/scenes.py"), "--case", str(case_file),
-                        "--out", str(folder)], stdout=stream, stderr=subprocess.STDOUT, env=env, check=False)
+                        "--out", str(folder), "--nonce-fd", str(read_end)], stdout=stream, stderr=subprocess.STDOUT,
+                       stdin=subprocess.DEVNULL, env=env, pass_fds=[read_end], check=False)
+    os.close(read_end)
     digests = {}
     for line in log.read_text(errors="replace").splitlines():
-        match = re.fullmatch(r"S04-DIGEST (\S+) ([0-9a-f]{64})", line.strip())
+        match = re.fullmatch(rf"S04-DIGEST {nonce} (\S+) ([0-9a-f]{{64}})", line.strip())
         if match:
             digests.setdefault(match[1], match[2])
     rows = []
@@ -86,9 +93,14 @@ def main():
             env["PYTHONPATH"] = str(package.parent)
         else:
             package = Path(importlib.util.find_spec("newton").origin).parent
+        stock = Path(importlib.util.find_spec("newton").origin).parent / "_src/solvers/vbd"
         try:
-            for path in sorted((package / "_src/solvers/vbd").glob("*.py")):
-                audit(f"vbd/{path.name}", path.read_text())
+            submitted = {path.name: path.read_text() for path in (package / "_src/solvers/vbd").glob("*.py")}
+            for name, text in sorted(submitted.items()):
+                original = stock / name
+                base = original.read_text() if original.is_file() else None
+                if text != base:
+                    audit(f"vbd/{name}", text, base, stock, submitted)
         except ValueError as error:
             report["hard_failures"].append(str(error))
         if not report["hard_failures"]:

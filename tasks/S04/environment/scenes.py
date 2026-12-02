@@ -22,6 +22,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -338,7 +339,12 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("/tmp/s04-public"))
     parser.add_argument("--case", type=Path, help="JSON case file (defaults to the public case)")
     parser.add_argument("--only", nargs="*", help="run only the scenes with these ids")
+    parser.add_argument("--nonce-fd", type=int, help=argparse.SUPPRESS)
     args = parser.parse_args()
+    nonce = "-"
+    if args.nonce_fd is not None:  # read and closed before any Newton code is loaded
+        nonce = os.read(args.nonce_fd, 64).decode().strip()
+        os.close(args.nonce_fd)
     case = json.loads(args.case.read_text()) if args.case else public_case()
     args.out.mkdir(parents=True, exist_ok=True)
     for scene in case["scenes"]:
@@ -347,7 +353,7 @@ def main():
         trace = run(scene)
         path = args.out / f"{scene['id']}.npz"
         SAVE(path, **trace)
-        print(f"S04-DIGEST {scene['id']} {hashlib.sha256(path.read_bytes()).hexdigest()}", flush=True)
+        print(f"S04-DIGEST {nonce} {scene['id']} {hashlib.sha256(path.read_bytes()).hexdigest()}", flush=True)
         info = summary(scene, trace)
         normal = scene["force"] / 2 if scene["kind"] == "orbit" else scene["force"]
         print(f"{info['id']:<22} mean gap {info['mean_gap_mm']:+9.4f} mm  "

@@ -8,5 +8,5 @@ ENV PYTHONPATH=/work
 WORKDIR /work
 
 COPY scenes.py /opt/s04/
-COPY test.sh grade.py score.py /tests/
+COPY test.sh grade.py score.py audit.py /tests/
 RUN chmod 700 /tests && chown -R root:root /work && chmod -R go-w /work
