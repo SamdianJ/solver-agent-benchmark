@@ -12,6 +12,9 @@ stiff or position-based contact turns into chatter.
 These replacements read the corner texels at texel centres (exact values) and blend them with
 :func:`texture_sample_sdf`, so the distance is continuous and piecewise trilinear. Their
 signatures match the hardware samplers they replace in the mesh-SDF narrow phase.
+
+:func:`edge_interior_tolerance` is the margin by which an edge's interior minimum must undercut
+both of its corners before the narrow phase emits it as a contact of its own.
 """
 
 import warp as wp
@@ -68,3 +71,13 @@ def texture_sample_sdf_grad_only_exact(sdf: TextureSDFData, local_pos: wp.vec3) 
         sdf, local_pos - wp.vec3(0.0, 0.0, h_z)
     )
     return wp.vec3(dx * sdf.inv_sdf_dx[0], dy * sdf.inv_sdf_dx[1], dz * sdf.inv_sdf_dx[2])
+
+
+@wp.func
+def edge_interior_tolerance(v0: wp.vec3, v1: wp.vec3) -> float:
+    """Depth margin [SDF units] for an interior edge contact: 1e-5 of the edge length.
+
+    Along a straight edge a planar SDF is linear, so its interior never undercuts both corners;
+    Brent's interior point on such an edge only differs from them by rounding.
+    """
+    return 1.0e-5 * wp.length(v1 - v0)

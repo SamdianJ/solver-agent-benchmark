@@ -46,7 +46,7 @@ for name, text in sorted(STOCK.items()):
     expect(f"stock {name} unchanged", True, name, text, text)
 
 controls = ROOT / "results/S05/controls"
-for control in ("reference", "valueonly", "searchonly", "cullonly", "bvh"):
+for control in ("reference", "samplingonly", "cornersonly", "valueonly", "searchonly", "cullonly", "bvh"):
     files = patched(controls / f"{control}.patch")
     for name, text in sorted(files.items()):
         if text != STOCK.get(name):

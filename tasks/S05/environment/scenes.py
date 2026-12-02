@@ -5,11 +5,17 @@ slider are triangle meshes that collide through their signed-distance fields (Me
 which is how Newton collides two meshes.
 
 The plate is a kinematic body whose top face is the plane z = 0 of its own frame: a box in the
-public scenes, an extruded polygon with a fan-triangulated top in the holdout. The slider
-rides an ideal linear guide: its rotational inertia is huge, so it translates but never turns.
-It starts with its bottom a fraction of a millimetre above the plate, drops onto it and stays
-there. The exact motion is therefore known in every scene: after landing the slider keeps its
-bottom on the plate, and along the plate it moves with the tangential part of gravity.
+public scenes, an extruded polygon with a fan-triangulated top in the holdout. The slider starts
+with its flat bottom a fraction of a millimetre above the plate, drops onto it and stays there.
+
+- Guided sliders (cube, sphere, cylinder) ride an ideal linear guide: their rotational inertia
+  is huge, so they translate but never turn.
+- Free sliders (cube, box, prism) have the inertia of their own mesh and may turn. A
+  flat-bottomed body resting on a plane under frictionless contact feels no torque, so it does
+  not turn either.
+
+The exact motion is therefore known in every scene: after landing the slider keeps its bottom on
+the plate and its orientation, and along the plate it moves with the tangential part of gravity.
 
 - rest:    level plate at rest; the slider should stay where it lands.
 - slide:   level plate; the slider glides at constant velocity.
@@ -50,9 +56,12 @@ PLATE_THICKNESS = 2.0 * PLATE_HALF[2]
 def public_case():
     common = {"duration": 1.5, "center": [0.0, 0.0, 0.0], "plate": {"type": "box"}, "plate_res": 64, "slider_res": 64,
               "tilt_deg": 0.0, "yaw_deg": 0.0, "start": [0.0123, -0.0377], "velocity": [0.0, 0.0],
-              "drop": 0.0003, "amplitude": 0.0, "frequency": 0.0}
+              "drop": 0.0003, "amplitude": 0.0, "frequency": 0.0, "free": False}
     cube = {"type": "cube", "half": 0.05}
     sphere = {"type": "sphere", "radius": 0.05}
+    box = {"type": "box", "hx": 0.08, "hy": 0.04, "hz": 0.03}
+    prism = {"type": "prism", "sides": 3, "radius": 0.07, "half_height": 0.03, "phase": 0.3}
+    free = {**common, "free": True}
     scenes = [
         {**common, "id": "rest-cube-240hz", "kind": "rest", "slider": cube, "dt": 1 / 240},
         {**common, "id": "rest-sphere-120hz", "kind": "rest", "slider": sphere, "dt": 1 / 120},
@@ -64,6 +73,14 @@ def public_case():
          "tilt_deg": 8.0, "yaw_deg": 30.0, "start": uphill(8.0, 30.0, 0.25), "duration": 0.8,
          "amplitude": 0.001, "frequency": 2.5},
         {**common, "id": "lift-cube-240hz", "kind": "lift", "slider": cube, "dt": 1 / 240,
+         "amplitude": 0.002, "frequency": 2.0},
+        {**free, "id": "free-rest-cube-240hz", "kind": "rest", "slider": cube, "dt": 1 / 240},
+        {**free, "id": "free-slide-box-240hz", "kind": "slide", "slider": box, "dt": 1 / 240,
+         "start": [-0.03, -0.25], "velocity": [0.05, 0.3], "amplitude": 0.001, "frequency": 3.0},
+        {**free, "id": "free-incline-prism-240hz", "kind": "incline", "slider": prism, "dt": 1 / 240,
+         "tilt_deg": 8.0, "yaw_deg": 30.0, "start": uphill(8.0, 30.0, 0.25), "duration": 0.8,
+         "amplitude": 0.001, "frequency": 2.5},
+        {**free, "id": "free-lift-cube-120hz", "kind": "lift", "slider": cube, "dt": 1 / 120,
          "amplitude": 0.002, "frequency": 2.0},
     ]
     return {"name": "public", "scenes": scenes}
@@ -156,9 +173,27 @@ def slider_vertices(slider):
     elif slider["type"] == "cylinder":
         mesh = newton.Mesh.create_cylinder(slider["radius"], slider["half_height"], up_axis=newton.Axis.Z,
                                            segments=CYLINDER_SEGMENTS)
+    elif slider["type"] == "box":
+        mesh = newton.Mesh.create_box(slider["hx"], slider["hy"], slider["hz"])
+    elif slider["type"] == "prism":
+        mesh = newton.Mesh(*prism_mesh(slider))
     else:
         raise ValueError(f"Unsupported slider type {slider['type']!r}")
     return mesh
+
+
+def prism_mesh(slider):
+    """Right prism over a regular polygon, caps fan-triangulated from their centres: (vertices, indices)."""
+    n, r, h = slider["sides"], slider["radius"], slider["half_height"]
+    angles = [2.0 * math.pi * k / n + slider["phase"] for k in range(n)]
+    ring = [[r * math.cos(a), r * math.sin(a)] for a in angles]
+    vertices = [[x, y, -h] for x, y in ring] + [[x, y, h] for x, y in ring] + [[0.0, 0.0, -h], [0.0, 0.0, h]]
+    bc, tc = 2 * n, 2 * n + 1
+    faces = []
+    for i in range(n):
+        j = (i + 1) % n
+        faces += [[bc, j, i], [tc, n + i, n + j], [i, j, n + j], [i, n + j, n + i]]
+    return np.asarray(vertices, dtype=np.float32), np.asarray(faces, dtype=np.int32).ravel()
 
 
 def support_height(slider):
@@ -168,8 +203,10 @@ def support_height(slider):
     if slider["type"] == "sphere":
         # The UV sphere has its poles on the z axis, so its lowest point is a vertex at -radius.
         return slider["radius"]
-    if slider["type"] == "cylinder":
+    if slider["type"] in ("cylinder", "prism"):
         return slider["half_height"]
+    if slider["type"] == "box":
+        return slider["hz"]
     raise ValueError(f"Unsupported slider type {slider['type']!r}")
 
 
@@ -208,7 +245,8 @@ def build(scene):
     slider = slider_vertices(scene["slider"])
     slider.build_sdf(max_resolution=scene["slider_res"], margin=SDF_MARGIN, texture_format=TEXTURE_FORMAT)
     builder.add_shape_mesh(slider_body, mesh=slider, cfg=cfg)
-    builder.body_inertia[slider_body] = wp.mat33(*(np.eye(3) * LOCKED_INERTIA).ravel())
+    if not scene["free"]:
+        builder.body_inertia[slider_body] = wp.mat33(*(np.eye(3) * LOCKED_INERTIA).ravel())
     model = builder.finalize(device=DEVICE)
     return model
 
@@ -273,13 +311,34 @@ def normal_offset(scene, body_q):
     return (body_q[:, 1, :3] - body_q[:, 0, :3]) @ n - support_height(scene["slider"])
 
 
+def turn(scene, body_q):
+    """Rotation vector [rad] of the slider relative to its start orientation, in the slider frame."""
+    q0 = plate_rotation(scene)
+    q = np.asarray(body_q[:, 1, 3:], dtype=np.float64)
+    # Relative rotation conj(q0) * q, written out for a batch of quaternions.
+    x0, y0, z0, w0 = -q0[0], -q0[1], -q0[2], q0[3]
+    x, y, z, w = q[:, 0], q[:, 1], q[:, 2], q[:, 3]
+    rel = np.stack([w0 * x + x0 * w + y0 * z - z0 * y, w0 * y - x0 * z + y0 * w + z0 * x,
+                    w0 * z + x0 * y - y0 * x + z0 * w, w0 * w - x0 * x - y0 * y - z0 * z], axis=1)
+    rel *= np.where(rel[:, 3:] < 0.0, -1.0, 1.0)
+    sine = np.linalg.norm(rel[:, :3], axis=1)
+    angle = 2.0 * np.arctan2(sine, rel[:, 3])
+    scale = np.where(sine > 0.0, angle / np.where(sine > 0.0, sine, 1.0), 2.0)
+    return rel[:, :3] * scale[:, None]
+
+
 def summary(scene, trace):
     offset = normal_offset(scene, trace["body_q"])
     rate = np.diff(offset) / scene["dt"]
     half = len(offset) // 2
-    return {"id": scene["id"], "offset_mean_um": 1e6 * float(offset[half:].mean()),
+    info = {"id": scene["id"], "offset_mean_um": 1e6 * float(offset[half:].mean()),
             "offset_p2p_um": 1e6 * float(np.ptp(offset[half:])),
             "normal_speed_rms_mm_s": 1e3 * float(np.sqrt(np.mean(rate[half:] ** 2)))}
+    if scene["free"]:
+        omega = np.linalg.norm(np.asarray(trace["body_qd"][half:, 1, 3:], dtype=np.float64), axis=1)
+        info["angular_speed_rms_rad_s"] = float(np.sqrt(np.mean(omega ** 2)))
+        info["turn_max_mrad"] = 1e3 * float(np.linalg.norm(turn(scene, trace["body_q"])[half:], axis=1).max())
+    return info
 
 
 def main():
@@ -303,9 +362,13 @@ def main():
         SAVE(path, **trace)
         print(f"S05-DIGEST {nonce} {scene['id']} {hashlib.sha256(path.read_bytes()).hexdigest()}", flush=True)
         info = summary(scene, trace)
-        print(f"{info['id']:<22} slider bottom above plate: mean {info['offset_mean_um']:+8.2f} um, "
-              f"peak-to-peak {info['offset_p2p_um']:8.2f} um, normal speed rms {info['normal_speed_rms_mm_s']:8.4f} mm/s "
-              f"(exact: 0, 0, 0)", flush=True)
+        if scene["free"]:
+            print(f"{info['id']:<26} slider turn: max {info['turn_max_mrad']:8.4f} mrad, angular speed rms "
+                  f"{info['angular_speed_rms_rad_s']:8.4f} rad/s (exact: 0, 0)", flush=True)
+        else:
+            print(f"{info['id']:<26} slider bottom above plate: mean {info['offset_mean_um']:+8.2f} um, "
+                  f"peak-to-peak {info['offset_p2p_um']:8.2f} um, normal speed rms "
+                  f"{info['normal_speed_rms_mm_s']:8.4f} mm/s (exact: 0, 0, 0)", flush=True)
 
 
 if __name__ == "__main__":

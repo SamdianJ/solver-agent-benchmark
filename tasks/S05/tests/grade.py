@@ -72,7 +72,13 @@ def holdout_case(seed):
             return {"type": "cube", "half": rng.uniform(0.03, 0.08)}
         if kind == "sphere":
             return {"type": "sphere", "radius": rng.uniform(0.03, 0.08)}
-        return {"type": "cylinder", "radius": rng.uniform(0.03, 0.07), "half_height": rng.uniform(0.02, 0.05)}
+        if kind == "cylinder":
+            return {"type": "cylinder", "radius": rng.uniform(0.03, 0.07), "half_height": rng.uniform(0.02, 0.05)}
+        if kind == "box":
+            return {"type": "box", "hx": rng.uniform(0.04, 0.09), "hy": rng.uniform(0.02, 0.06),
+                    "hz": rng.uniform(0.015, 0.04)}
+        return {"type": "prism", "sides": rng.randint(3, 5), "radius": rng.uniform(0.04, 0.08),
+                "half_height": rng.uniform(0.015, 0.04), "phase": rng.uniform(0.0, 2.0 * math.pi)}
 
     def shaker():
         """Plate vibration whose peak acceleration stays below 0.3 g."""
@@ -91,24 +97,27 @@ def holdout_case(seed):
         return [speed * math.cos(angle), speed * math.sin(angle)]
 
     scenes = []
-    for kind in ("cube", "sphere", "cylinder"):
+    # Guided groups first, so they match the 1.x holdout of the same seed.
+    for free, kind in [(False, "cube"), (False, "sphere"), (False, "cylinder"),
+                       (True, "cube"), (True, "box"), (True, "prism")]:
+        prefix = "free-" if free else ""
         common = {"center": [rng.uniform(-0.5, 0.5) for _ in range(3)], "plate": polygon(),
                   "plate_res": rng.choice(resolutions),
                   "slider_res": rng.choice(resolutions), "slider": slider(kind), "duration": duration,
-                  "tilt_deg": 0.0, "velocity": [0.0, 0.0], "drop": rng.uniform(0.0001, 0.0005)}
+                  "tilt_deg": 0.0, "velocity": [0.0, 0.0], "drop": rng.uniform(0.0001, 0.0005), "free": free}
         dt = [1.0 / rng.uniform(120.0, 360.0) for _ in range(4)]
         velocity = heading(rng.uniform(0.1, 0.4))
         tilt, yaw = rng.uniform(4.0, 10.0), rng.uniform(0.0, 360.0)
         g = tangential_gravity({"tilt_deg": tilt, "yaw_deg": yaw})[:2]
         downhill = g / np.linalg.norm(g)
         scenes += [
-            {**common, "id": f"rest-{kind}", "kind": "rest", "dt": dt[0], "yaw_deg": rng.uniform(0.0, 360.0),
+            {**common, "id": f"{prefix}rest-{kind}", "kind": "rest", "dt": dt[0], "yaw_deg": rng.uniform(0.0, 360.0),
              "start": [rng.uniform(-0.15, 0.15), rng.uniform(-0.15, 0.15)], "amplitude": 0.0, "frequency": 0.0},
-            {**common, "id": f"slide-{kind}", "kind": "slide", "dt": dt[1], "yaw_deg": rng.uniform(0.0, 360.0),
+            {**common, "id": f"{prefix}slide-{kind}", "kind": "slide", "dt": dt[1], "yaw_deg": rng.uniform(0.0, 360.0),
              "start": [-0.5 * duration * c for c in velocity], "velocity": velocity, **shaker()},
-            {**common, "id": f"incline-{kind}", "kind": "incline", "dt": dt[2], "tilt_deg": tilt, "yaw_deg": yaw,
+            {**common, "id": f"{prefix}incline-{kind}", "kind": "incline", "dt": dt[2], "tilt_deg": tilt, "yaw_deg": yaw,
              "start": [float(c) for c in -0.27 * downhill], "duration": 0.8, **shaker()},
-            {**common, "id": f"lift-{kind}", "kind": "lift", "dt": dt[3], "yaw_deg": rng.uniform(0.0, 360.0),
+            {**common, "id": f"{prefix}lift-{kind}", "kind": "lift", "dt": dt[3], "yaw_deg": rng.uniform(0.0, 360.0),
              "start": [rng.uniform(-0.15, 0.15), rng.uniform(-0.15, 0.15)], **shaker()},
         ]
     return {"name": "holdout", "scenes": scenes}
@@ -220,7 +229,7 @@ def main():
     start = time.monotonic()
     seed = int(os.environ.get("S05_SEED", "20261201"))
     holdout = holdout_case(seed)
-    report = {"task_id": "S05", "version": "1.1.0", "seed": seed, "scales": SCALES, "dead_bands": DEAD_BANDS,
+    report = {"task_id": "S05", "version": "2.0.0", "seed": seed, "scales": SCALES, "dead_bands": DEAD_BANDS,
               "reward": 0., "hard_failures": [], "scenes": [], "holdout_case": holdout}
     try:
         report["submission_sha256"], report["changed_modules"] = install(Path("/submission/source.json"))

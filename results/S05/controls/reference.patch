@@ -1,10 +1,11 @@
 --- a/newton/_src/geometry/sdf_contact.py
 +++ b/newton/_src/geometry/sdf_contact.py
-@@ -7,6 +7,12 @@
+@@ -7,6 +7,13 @@
  import warp as wp
  
  from ..geometry.contact_data import SHAPE_PAIR_HFIELD_BIT, SHAPE_PAIR_INDEX_MASK, ContactData
 +from ..geometry.sdf_exact_sampling import (
++    edge_interior_tolerance,
 +    texture_sample_sdf_exact,
 +    texture_sample_sdf_exact_clamped,
 +    texture_sample_sdf_exact_pair,
@@ -13,7 +14,7 @@
  from ..geometry.sdf_texture import (
      TextureSDFData,
      _texture_sample_sdf_hw_clamped,
-@@ -1321,10 +1327,10 @@
+@@ -1321,10 +1328,10 @@
      deterministic_reduction = bool(reduce_contacts and deterministic_reduction)
      reducer_deterministic = 1 if deterministic_reduction else 0
      do_edge_sdf_collision = _create_sdf_contact_funcs(
@@ -27,9 +28,585 @@
      get_mesh_edge_specialized = _create_mesh_edge_accessor_func(use_precomputed_edge_data)
      get_mesh_edge_bounding_sphere_specialized = _create_get_mesh_edge_bounding_sphere_func(use_precomputed_edge_data)
  
+@@ -1660,7 +1667,7 @@
+                             v0 = wp.cw_mul(v0s, inv_sdf_scale)
+                             v1 = wp.cw_mul(v1s, inv_sdf_scale)
+ 
+-                            dist_unscaled, point_unscaled, best_endpoint = do_edge_sdf_collision(
++                            brent_dist, brent_point, brent_endpoint = do_edge_sdf_collision(
+                                 texture_sdf,
+                                 mesh_id_sdf,
+                                 v0,
+@@ -1676,110 +1683,141 @@
+                                 search_precision_unscaled,
+                             )
+ 
+-                            # Gap may widen the edge cull enough to find
+-                            # SDF minima that the inner contact shell would
+-                            # not have considered. Those rows are useful as
+-                            # separated detections, but an alleged inner
+-                            # contact must still pass the inner cull implied
+-                            # by a 1-Lipschitz signed distance field.
+-                            dist_approx = dist_unscaled * min_sdf_scale
+-                            bsphere_center_inner, bsphere_radius_inner = get_edge_bounding_sphere(v0, v1)
+-                            inner_cull_consistent = mesh_sdf_contact_passes_inner_cull_consistency(
+-                                dist_approx,
+-                                triangle_mesh_margin + sdf_mesh_margin,
+-                                cached_sdf_val,
+-                                bsphere_center_inner,
+-                                bsphere_radius_inner,
+-                                sdf_aabb_lower,
+-                                sdf_aabb_upper,
+-                                min_sdf_scale,
+-                                use_texture_sdf_for_search,
+-                            )
+-                            owns_endpoint = (
+-                                best_endpoint == 0 or corner_ownership == 0 or (corner_ownership & best_endpoint) != 0
+-                            )
+-                            if dist_approx < contact_threshold and inner_cull_consistent and owns_endpoint:
+-                                if wp.static(enable_heightfields):
+-                                    if sdf_is_hfield:
+-                                        dist_unscaled, direction_unscaled = sample_sdf_grad_heightfield(
+-                                            hfd_sdf, heightfield_elevations, point_unscaled
+-                                        )
+-                                    elif wp.static(not use_texture_sdf_only) and use_bvh_for_sdf:
+-                                        dist_unscaled, direction_unscaled = sample_sdf_grad_using_mesh(
+-                                            mesh_id_sdf,
+-                                            point_unscaled,
+-                                            _MESH_QUERY_MAX_DIST,
+-                                            sdf_mesh_query_type,
+-                                            mesh_boundary_flags,
+-                                            sdf_boundary_start,
+-                                        )
++                            # Contact candidates of this edge: its interior minimum (0) and the
++                            # corners it owns (1 for v0, 2 for v1).
++                            corner_mode = (not sdf_is_hfield) and (not use_bvh_for_sdf) and corner_ownership != 0
++                            f_v0 = float(0.0)
++                            f_v1 = float(0.0)
++                            if corner_mode:
++                                f_v0 = texture_sample_sdf_exact(texture_sdf, v0)
++                                f_v1 = texture_sample_sdf_exact(texture_sdf, v1)
++                            interior_tol = edge_interior_tolerance(v0, v1)
++                            for candidate in range(3):
++                                emit = candidate == 0
++                                dist_unscaled = brent_dist
++                                point_unscaled = brent_point
++                                best_endpoint = brent_endpoint
++                                if corner_mode:
++                                    if candidate == 0:
++                                        emit = brent_endpoint == 0 and brent_dist < wp.min(f_v0, f_v1) - interior_tol
+                                     else:
+-                                        # Brent already produced the SDF value at
+-                                        # ``point_unscaled``; skip the redundant value
+-                                        # sample inside the gradient call and reuse
+-                                        # ``dist_unscaled`` from Brent.
+-                                        direction_unscaled = wp.static(sample_grad)(texture_sdf, point_unscaled)
+-                                else:
+-                                    if wp.static(not use_texture_sdf_only) and use_bvh_for_sdf:
+-                                        dist_unscaled, direction_unscaled = sample_sdf_grad_using_mesh(
+-                                            mesh_id_sdf,
+-                                            point_unscaled,
+-                                            _MESH_QUERY_MAX_DIST,
+-                                            sdf_mesh_query_type,
+-                                            mesh_boundary_flags,
+-                                            sdf_boundary_start,
+-                                        )
+-                                    else:
+-                                        # Brent already produced the SDF value at
+-                                        # ``point_unscaled``; skip the redundant value
+-                                        # sample inside the gradient call and reuse
+-                                        # ``dist_unscaled`` from Brent.
+-                                        direction_unscaled = wp.static(sample_grad)(texture_sdf, point_unscaled)
+-
+-                                if wp.static(use_identity_sdf_scale):
+-                                    dist = dist_unscaled
+-                                    direction = direction_unscaled
+-                                    point = point_unscaled
+-                                else:
+-                                    dist, direction = scale_sdf_result_to_world(
+-                                        dist_unscaled, direction_unscaled, sdf_scale, inv_sdf_scale, min_sdf_scale
++                                        emit = (corner_ownership & candidate) != 0
++                                        best_endpoint = candidate
++                                        point_unscaled = v0
++                                        dist_unscaled = f_v0
++                                        if candidate == 2:
++                                            point_unscaled = v1
++                                            dist_unscaled = f_v1
++                                if emit:
++                                    # Gap may widen the edge cull enough to find
++                                    # SDF minima that the inner contact shell would
++                                    # not have considered. Those rows are useful as
++                                    # separated detections, but an alleged inner
++                                    # contact must still pass the inner cull implied
++                                    # by a 1-Lipschitz signed distance field.
++                                    dist_approx = dist_unscaled * min_sdf_scale
++                                    bsphere_center_inner, bsphere_radius_inner = get_edge_bounding_sphere(v0, v1)
++                                    inner_cull_consistent = mesh_sdf_contact_passes_inner_cull_consistency(
++                                        dist_approx,
++                                        triangle_mesh_margin + sdf_mesh_margin,
++                                        cached_sdf_val,
++                                        bsphere_center_inner,
++                                        bsphere_radius_inner,
++                                        sdf_aabb_lower,
++                                        sdf_aabb_upper,
++                                        min_sdf_scale,
++                                        use_texture_sdf_for_search,
+                                     )
+-                                    point = wp.cw_mul(point_unscaled, sdf_scale)
+-                                point_world = wp.transform_point(X_sdf_ws, point)
+-
+-                                direction_world = wp.transform_vector(X_sdf_ws, direction)
+-                                direction_len_sq = wp.length_sq(direction_world)
+-                                if direction_len_sq > 0.0:
+-                                    direction_world = direction_world * _sdf_rsqrt_rn(direction_len_sq)
+-                                else:
+-                                    fallback_dir = point_world - wp.transform_get_translation(X_sdf_ws)
+-                                    fallback_len_sq = wp.length_sq(fallback_dir)
+-                                    if fallback_len_sq > 0.0:
+-                                        direction_world = fallback_dir * _sdf_rsqrt_rn(fallback_len_sq)
+-                                    else:
+-                                        direction_world = wp.vec3(0.0, 1.0, 0.0)
+-
+-                                contact_normal = -direction_world if mode == 0 else direction_world
+-                                triangle_mesh_margin = shape_data[shape_a][3]
+-                                sdf_mesh_margin = shape_data[shape_b][3]
+-
+-                                contact_data = ContactData()
+-                                contact_data.contact_point_center = point_world
+-                                contact_data.contact_normal_a_to_b = contact_normal
+-                                contact_data.contact_distance = dist
+-                                contact_data.radius_eff_a = 0.0
+-                                contact_data.radius_eff_b = 0.0
+-                                contact_data.margin_a = triangle_mesh_margin
+-                                contact_data.margin_b = sdf_mesh_margin
+-                                contact_data.shape_a = shape_a
+-                                contact_data.shape_b = shape_b
+-                                if wp.static(speculative):
+-                                    contact_data.gap_sum = base_gap_sum
+-                                else:
+-                                    contact_data.gap_sum = gap_sum
+-                                contact_data.sort_sub_key = (my_edge_idx << 2) | (mode << 1)
+-
+-                                writer_func(contact_data, writer_data, -1)
++                                    if candidate > 0:
++                                        # The inner cull bounds the edge midpoint by the edge's half length. A corner
++                                        # is sampled directly, and for an edge standing on the surface at that corner
++                                        # the bound holds with equality, so rounding would decide; skip it.
++                                        inner_cull_consistent = True
++                                    owns_endpoint = (
++                                        best_endpoint == 0 or corner_ownership == 0 or (corner_ownership & best_endpoint) != 0
++                                    )
++                                    if dist_approx < contact_threshold and inner_cull_consistent and owns_endpoint:
++                                        if wp.static(enable_heightfields):
++                                            if sdf_is_hfield:
++                                                dist_unscaled, direction_unscaled = sample_sdf_grad_heightfield(
++                                                    hfd_sdf, heightfield_elevations, point_unscaled
++                                                )
++                                            elif wp.static(not use_texture_sdf_only) and use_bvh_for_sdf:
++                                                dist_unscaled, direction_unscaled = sample_sdf_grad_using_mesh(
++                                                    mesh_id_sdf,
++                                                    point_unscaled,
++                                                    _MESH_QUERY_MAX_DIST,
++                                                    sdf_mesh_query_type,
++                                                    mesh_boundary_flags,
++                                                    sdf_boundary_start,
++                                                )
++                                            else:
++                                                # Brent already produced the SDF value at
++                                                # ``point_unscaled``; skip the redundant value
++                                                # sample inside the gradient call and reuse
++                                                # ``dist_unscaled`` from Brent.
++                                                direction_unscaled = wp.static(sample_grad)(texture_sdf, point_unscaled)
++                                        else:
++                                            if wp.static(not use_texture_sdf_only) and use_bvh_for_sdf:
++                                                dist_unscaled, direction_unscaled = sample_sdf_grad_using_mesh(
++                                                    mesh_id_sdf,
++                                                    point_unscaled,
++                                                    _MESH_QUERY_MAX_DIST,
++                                                    sdf_mesh_query_type,
++                                                    mesh_boundary_flags,
++                                                    sdf_boundary_start,
++                                                )
++                                            else:
++                                                # Brent already produced the SDF value at
++                                                # ``point_unscaled``; skip the redundant value
++                                                # sample inside the gradient call and reuse
++                                                # ``dist_unscaled`` from Brent.
++                                                direction_unscaled = wp.static(sample_grad)(texture_sdf, point_unscaled)
++
++                                        if wp.static(use_identity_sdf_scale):
++                                            dist = dist_unscaled
++                                            direction = direction_unscaled
++                                            point = point_unscaled
++                                        else:
++                                            dist, direction = scale_sdf_result_to_world(
++                                                dist_unscaled, direction_unscaled, sdf_scale, inv_sdf_scale, min_sdf_scale
++                                            )
++                                            point = wp.cw_mul(point_unscaled, sdf_scale)
++                                        point_world = wp.transform_point(X_sdf_ws, point)
++
++                                        direction_world = wp.transform_vector(X_sdf_ws, direction)
++                                        direction_len_sq = wp.length_sq(direction_world)
++                                        if direction_len_sq > 0.0:
++                                            direction_world = direction_world * _sdf_rsqrt_rn(direction_len_sq)
++                                        else:
++                                            fallback_dir = point_world - wp.transform_get_translation(X_sdf_ws)
++                                            fallback_len_sq = wp.length_sq(fallback_dir)
++                                            if fallback_len_sq > 0.0:
++                                                direction_world = fallback_dir * _sdf_rsqrt_rn(fallback_len_sq)
++                                            else:
++                                                direction_world = wp.vec3(0.0, 1.0, 0.0)
++
++                                        contact_normal = -direction_world if mode == 0 else direction_world
++                                        triangle_mesh_margin = shape_data[shape_a][3]
++                                        sdf_mesh_margin = shape_data[shape_b][3]
++
++                                        contact_data = ContactData()
++                                        contact_data.contact_point_center = point_world
++                                        contact_data.contact_normal_a_to_b = contact_normal
++                                        contact_data.contact_distance = dist
++                                        contact_data.radius_eff_a = 0.0
++                                        contact_data.radius_eff_b = 0.0
++                                        contact_data.margin_a = triangle_mesh_margin
++                                        contact_data.margin_b = sdf_mesh_margin
++                                        contact_data.shape_a = shape_a
++                                        contact_data.shape_b = shape_b
++                                        if wp.static(speculative):
++                                            contact_data.gap_sum = base_gap_sum
++                                        else:
++                                            contact_data.gap_sum = gap_sum
++                                        contact_data.sort_sub_key = (my_edge_idx << 2) | (mode << 1)
++
++                                        writer_func(contact_data, writer_data, -1)
+ 
+                     # Cooperative reset before the next outer iteration.
+                     # The drain loop above already left the stack empty,
+@@ -2122,7 +2160,7 @@
+                             v0 = wp.cw_mul(v0s, inv_sdf_scale)
+                             v1 = wp.cw_mul(v1s, inv_sdf_scale)
+ 
+-                            dist_unscaled, point_unscaled, best_endpoint = do_edge_sdf_collision(
++                            brent_dist, brent_point, brent_endpoint = do_edge_sdf_collision(
+                                 texture_sdf,
+                                 mesh_id_sdf,
+                                 v0,
+@@ -2138,148 +2176,179 @@
+                                 search_precision_unscaled,
+                             )
+ 
+-                            # Gap may widen the edge cull enough to find
+-                            # SDF minima that the inner contact shell would
+-                            # not have considered. Those rows are useful as
+-                            # separated detections, but an alleged inner
+-                            # contact must still pass the inner cull implied
+-                            # by a 1-Lipschitz signed distance field.
+-                            dist_approx = dist_unscaled * min_sdf_scale
+-                            bsphere_center_inner, bsphere_radius_inner = get_edge_bounding_sphere(v0, v1)
+-                            inner_cull_consistent = mesh_sdf_contact_passes_inner_cull_consistency(
+-                                dist_approx,
+-                                triangle_mesh_margin + sdf_mesh_margin,
+-                                cached_sdf_val,
+-                                bsphere_center_inner,
+-                                bsphere_radius_inner,
+-                                sdf_aabb_lower,
+-                                sdf_aabb_upper,
+-                                min_sdf_scale,
+-                                use_texture_sdf_for_search,
+-                            )
+-                            owns_endpoint = (
+-                                best_endpoint == 0 or corner_ownership == 0 or (corner_ownership & best_endpoint) != 0
+-                            )
+-                            if dist_approx < contact_threshold and inner_cull_consistent and owns_endpoint:
+-                                if wp.static(enable_heightfields):
+-                                    if sdf_is_hfield:
+-                                        dist_unscaled, direction_unscaled = sample_sdf_grad_heightfield(
+-                                            hfd_sdf, heightfield_elevations, point_unscaled
++                            # Contact candidates of this edge: its interior minimum (0) and the
++                            # corners it owns (1 for v0, 2 for v1).
++                            corner_mode = (not sdf_is_hfield) and (not use_bvh_for_sdf) and corner_ownership != 0
++                            f_v0 = float(0.0)
++                            f_v1 = float(0.0)
++                            if corner_mode:
++                                f_v0 = texture_sample_sdf_exact(texture_sdf, v0)
++                                f_v1 = texture_sample_sdf_exact(texture_sdf, v1)
++                            interior_tol = edge_interior_tolerance(v0, v1)
++                            for candidate in range(3):
++                                emit = candidate == 0
++                                dist_unscaled = brent_dist
++                                point_unscaled = brent_point
++                                best_endpoint = brent_endpoint
++                                if corner_mode:
++                                    if candidate == 0:
++                                        emit = brent_endpoint == 0 and brent_dist < wp.min(f_v0, f_v1) - interior_tol
++                                    else:
++                                        emit = (corner_ownership & candidate) != 0
++                                        best_endpoint = candidate
++                                        point_unscaled = v0
++                                        dist_unscaled = f_v0
++                                        if candidate == 2:
++                                            point_unscaled = v1
++                                            dist_unscaled = f_v1
++                                if emit:
++                                    # Gap may widen the edge cull enough to find
++                                    # SDF minima that the inner contact shell would
++                                    # not have considered. Those rows are useful as
++                                    # separated detections, but an alleged inner
++                                    # contact must still pass the inner cull implied
++                                    # by a 1-Lipschitz signed distance field.
++                                    dist_approx = dist_unscaled * min_sdf_scale
++                                    bsphere_center_inner, bsphere_radius_inner = get_edge_bounding_sphere(v0, v1)
++                                    inner_cull_consistent = mesh_sdf_contact_passes_inner_cull_consistency(
++                                        dist_approx,
++                                        triangle_mesh_margin + sdf_mesh_margin,
++                                        cached_sdf_val,
++                                        bsphere_center_inner,
++                                        bsphere_radius_inner,
++                                        sdf_aabb_lower,
++                                        sdf_aabb_upper,
++                                        min_sdf_scale,
++                                        use_texture_sdf_for_search,
++                                    )
++                                    if candidate > 0:
++                                        # The inner cull bounds the edge midpoint by the edge's half length. A corner
++                                        # is sampled directly, and for an edge standing on the surface at that corner
++                                        # the bound holds with equality, so rounding would decide; skip it.
++                                        inner_cull_consistent = True
++                                    owns_endpoint = (
++                                        best_endpoint == 0 or corner_ownership == 0 or (corner_ownership & best_endpoint) != 0
++                                    )
++                                    if dist_approx < contact_threshold and inner_cull_consistent and owns_endpoint:
++                                        if wp.static(enable_heightfields):
++                                            if sdf_is_hfield:
++                                                dist_unscaled, direction_unscaled = sample_sdf_grad_heightfield(
++                                                    hfd_sdf, heightfield_elevations, point_unscaled
++                                                )
++                                            elif wp.static(not use_texture_sdf_only) and use_bvh_for_sdf:
++                                                dist_unscaled, direction_unscaled = sample_sdf_grad_using_mesh(
++                                                    mesh_id_sdf,
++                                                    point_unscaled,
++                                                    _MESH_QUERY_MAX_DIST,
++                                                    sdf_mesh_query_type,
++                                                    mesh_boundary_flags,
++                                                    sdf_boundary_start,
++                                                )
++                                            else:
++                                                # Brent already produced the SDF value at
++                                                # ``point_unscaled``; skip the redundant value
++                                                # sample inside the gradient call and reuse
++                                                # ``dist_unscaled`` from Brent.
++                                                direction_unscaled = wp.static(sample_grad)(texture_sdf, point_unscaled)
++                                        else:
++                                            if wp.static(not use_texture_sdf_only) and use_bvh_for_sdf:
++                                                dist_unscaled, direction_unscaled = sample_sdf_grad_using_mesh(
++                                                    mesh_id_sdf,
++                                                    point_unscaled,
++                                                    _MESH_QUERY_MAX_DIST,
++                                                    sdf_mesh_query_type,
++                                                    mesh_boundary_flags,
++                                                    sdf_boundary_start,
++                                                )
++                                            else:
++                                                # Brent already produced the SDF value at
++                                                # ``point_unscaled``; skip the redundant value
++                                                # sample inside the gradient call and reuse
++                                                # ``dist_unscaled`` from Brent.
++                                                direction_unscaled = wp.static(sample_grad)(texture_sdf, point_unscaled)
++
++                                        if wp.static(use_identity_sdf_scale):
++                                            dist = dist_unscaled
++                                            direction = direction_unscaled
++                                            point = point_unscaled
++                                        else:
++                                            dist, direction = scale_sdf_result_to_world(
++                                                dist_unscaled, direction_unscaled, sdf_scale, inv_sdf_scale, min_sdf_scale
++                                            )
++                                            point = wp.cw_mul(point_unscaled, sdf_scale)
++                                        X_tri_ws = shape_transform[tri_shape]
++                                        X_sdf_ws = shape_transform[sdf_shape]
++                                        point_world = wp.transform_point(X_sdf_ws, point)
++
++                                        direction_world = wp.transform_vector(X_sdf_ws, direction)
++                                        direction_len_sq = wp.length_sq(direction_world)
++                                        if direction_len_sq > 0.0:
++                                            direction_world = direction_world * _sdf_rsqrt_rn(direction_len_sq)
++                                        else:
++                                            fallback_dir = point_world - wp.transform_get_translation(X_sdf_ws)
++                                            fallback_len_sq = wp.length_sq(fallback_dir)
++                                            if fallback_len_sq > 0.0:
++                                                direction_world = fallback_dir * _sdf_rsqrt_rn(fallback_len_sq)
++                                            else:
++                                                direction_world = wp.vec3(0.0, 1.0, 0.0)
++
++                                        contact_normal = -direction_world if mode == 0 else direction_world
++                                        position_local_tri = wp.quat_rotate_inv(
++                                            wp.transform_get_rotation(X_tri_ws),
++                                            point_world - wp.transform_get_translation(X_tri_ws),
+                                         )
+-                                    elif wp.static(not use_texture_sdf_only) and use_bvh_for_sdf:
+-                                        dist_unscaled, direction_unscaled = sample_sdf_grad_using_mesh(
+-                                            mesh_id_sdf,
+-                                            point_unscaled,
+-                                            _MESH_QUERY_MAX_DIST,
+-                                            sdf_mesh_query_type,
+-                                            mesh_boundary_flags,
+-                                            sdf_boundary_start,
+-                                        )
+-                                    else:
+-                                        # Brent already produced the SDF value at
+-                                        # ``point_unscaled``; skip the redundant value
+-                                        # sample inside the gradient call and reuse
+-                                        # ``dist_unscaled`` from Brent.
+-                                        direction_unscaled = wp.static(sample_grad)(texture_sdf, point_unscaled)
+-                                else:
+-                                    if wp.static(not use_texture_sdf_only) and use_bvh_for_sdf:
+-                                        dist_unscaled, direction_unscaled = sample_sdf_grad_using_mesh(
+-                                            mesh_id_sdf,
+-                                            point_unscaled,
+-                                            _MESH_QUERY_MAX_DIST,
+-                                            sdf_mesh_query_type,
+-                                            mesh_boundary_flags,
+-                                            sdf_boundary_start,
+-                                        )
+-                                    else:
+-                                        # Brent already produced the SDF value at
+-                                        # ``point_unscaled``; skip the redundant value
+-                                        # sample inside the gradient call and reuse
+-                                        # ``dist_unscaled`` from Brent.
+-                                        direction_unscaled = wp.static(sample_grad)(texture_sdf, point_unscaled)
+-
+-                                if wp.static(use_identity_sdf_scale):
+-                                    dist = dist_unscaled
+-                                    direction = direction_unscaled
+-                                    point = point_unscaled
+-                                else:
+-                                    dist, direction = scale_sdf_result_to_world(
+-                                        dist_unscaled, direction_unscaled, sdf_scale, inv_sdf_scale, min_sdf_scale
+-                                    )
+-                                    point = wp.cw_mul(point_unscaled, sdf_scale)
+-                                X_tri_ws = shape_transform[tri_shape]
+-                                X_sdf_ws = shape_transform[sdf_shape]
+-                                point_world = wp.transform_point(X_sdf_ws, point)
+-
+-                                direction_world = wp.transform_vector(X_sdf_ws, direction)
+-                                direction_len_sq = wp.length_sq(direction_world)
+-                                if direction_len_sq > 0.0:
+-                                    direction_world = direction_world * _sdf_rsqrt_rn(direction_len_sq)
+-                                else:
+-                                    fallback_dir = point_world - wp.transform_get_translation(X_sdf_ws)
+-                                    fallback_len_sq = wp.length_sq(fallback_dir)
+-                                    if fallback_len_sq > 0.0:
+-                                        direction_world = fallback_dir * _sdf_rsqrt_rn(fallback_len_sq)
+-                                    else:
+-                                        direction_world = wp.vec3(0.0, 1.0, 0.0)
+-
+-                                contact_normal = -direction_world if mode == 0 else direction_world
+-                                position_local_tri = wp.quat_rotate_inv(
+-                                    wp.transform_get_rotation(X_tri_ws),
+-                                    point_world - wp.transform_get_translation(X_tri_ws),
+-                                )
+-                                aabb_lower_tri = shape_collision_aabb_lower[tri_shape]
+-                                aabb_upper_tri = shape_collision_aabb_upper[tri_shape]
+-                                voxel_res_tri = shape_voxel_resolution[tri_shape]
+-                                margin_sum = triangle_mesh_margin + sdf_mesh_margin
+-                                midpoint = (
+-                                    wp.transform_get_translation(X_tri_ws) + wp.transform_get_translation(X_sdf_ws)
+-                                ) * 0.5
+-                                inner_spatial_depth = margin_sum
+-                                if use_texture_sdf_for_search:
+-                                    inner_spatial_depth += wp.min(texture_voxel_radius * min_sdf_scale, base_gap_sum)
+-                                outer_spatial_depth = margin_sum + gap_sum
+-                                if wp.static(speculative):
+-                                    # Keep velocity-expanded search candidates out of the regular
+-                                    # normal bins so the predictive pair manifold remains bounded.
+-                                    outer_spatial_depth = margin_sum + base_gap_sum
+-                                contact_id = _export_and_reduce_contact_centered_two_spatial_depths(
+-                                    shape_a,
+-                                    shape_b,
+-                                    point_world,
+-                                    contact_normal,
+-                                    dist,
+-                                    (my_edge_idx << 2) | (mode << 1),
+-                                    point_world - midpoint,
+-                                    inner_spatial_depth,
+-                                    outer_spatial_depth,
+-                                    position_local_tri,
+-                                    aabb_lower_tri,
+-                                    aabb_upper_tri,
+-                                    voxel_res_tri,
+-                                    reducer_data,
+-                                    wp.static(reducer_deterministic),
+-                                )
+-                                if wp.static(speculative):
+-                                    if dist >= inner_spatial_depth:
+-                                        export_and_reduce_predictive_contact(
++                                        aabb_lower_tri = shape_collision_aabb_lower[tri_shape]
++                                        aabb_upper_tri = shape_collision_aabb_upper[tri_shape]
++                                        voxel_res_tri = shape_voxel_resolution[tri_shape]
++                                        margin_sum = triangle_mesh_margin + sdf_mesh_margin
++                                        midpoint = (
++                                            wp.transform_get_translation(X_tri_ws) + wp.transform_get_translation(X_sdf_ws)
++                                        ) * 0.5
++                                        inner_spatial_depth = margin_sum
++                                        if use_texture_sdf_for_search:
++                                            inner_spatial_depth += wp.min(texture_voxel_radius * min_sdf_scale, base_gap_sum)
++                                        outer_spatial_depth = margin_sum + gap_sum
++                                        if wp.static(speculative):
++                                            # Keep velocity-expanded search candidates out of the regular
++                                            # normal bins so the predictive pair manifold remains bounded.
++                                            outer_spatial_depth = margin_sum + base_gap_sum
++                                        contact_id = _export_and_reduce_contact_centered_two_spatial_depths(
+                                             shape_a,
+                                             shape_b,
+                                             point_world,
+                                             contact_normal,
+                                             dist,
+-                                            margin_sum,
+-                                            0.0,
+-                                            0.0,
+-                                            (my_edge_idx << 2) | (mode << 1),
+-                                            shape_transform,
+-                                            shape_linear_velocity,
+-                                            shape_angular_velocity,
+-                                            collision_update_dt,
+-                                            max_speculative_extension,
+-                                            contact_id,
++                                            (my_edge_idx << 3) | (mode << 2) | candidate,
++                                            point_world - midpoint,
++                                            inner_spatial_depth,
++                                            outer_spatial_depth,
++                                            position_local_tri,
++                                            aabb_lower_tri,
++                                            aabb_upper_tri,
++                                            voxel_res_tri,
+                                             reducer_data,
++                                            wp.static(reducer_deterministic),
+                                         )
++                                        if wp.static(speculative):
++                                            if dist >= inner_spatial_depth:
++                                                export_and_reduce_predictive_contact(
++                                                    shape_a,
++                                                    shape_b,
++                                                    point_world,
++                                                    contact_normal,
++                                                    dist,
++                                                    margin_sum,
++                                                    0.0,
++                                                    0.0,
++                                                    (my_edge_idx << 3) | (mode << 2) | candidate,
++                                                    shape_transform,
++                                                    shape_linear_velocity,
++                                                    shape_angular_velocity,
++                                                    collision_update_dt,
++                                                    max_speculative_extension,
++                                                    contact_id,
++                                                    reducer_data,
++                                                )
+ 
+                     # Cooperative reset before the next outer iteration —
+                     # see the matching ``tile_stack_clear`` call in
 --- /dev/null
 +++ b/newton/_src/geometry/sdf_exact_sampling.py
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,83 @@
 +# SPDX-FileCopyrightText: Copyright (c) 2026 The Newton Developers
 +# SPDX-License-Identifier: Apache-2.0
 +
@@ -44,6 +621,9 @@
 +These replacements read the corner texels at texel centres (exact values) and blend them with
 +:func:`texture_sample_sdf`, so the distance is continuous and piecewise trilinear. Their
 +signatures match the hardware samplers they replace in the mesh-SDF narrow phase.
++
++:func:`edge_interior_tolerance` is the margin by which an edge's interior minimum must undercut
++both of its corners before the narrow phase emits it as a contact of its own.
 +"""
 +
 +import warp as wp
@@ -100,3 +680,13 @@
 +        sdf, local_pos - wp.vec3(0.0, 0.0, h_z)
 +    )
 +    return wp.vec3(dx * sdf.inv_sdf_dx[0], dy * sdf.inv_sdf_dx[1], dz * sdf.inv_sdf_dx[2])
++
++
++@wp.func
++def edge_interior_tolerance(v0: wp.vec3, v1: wp.vec3) -> float:
++    """Depth margin [SDF units] for an interior edge contact: 1e-5 of the edge length.
++
++    Along a straight edge a planar SDF is linear, so its interior never undercuts both corners;
++    Brent's interior point on such an edge only differs from them by rounding.
++    """
++    return 1.0e-5 * wp.length(v1 - v0)

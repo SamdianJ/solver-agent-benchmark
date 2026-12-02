@@ -3,8 +3,8 @@ artifacts = ["/submission/source.json"]
 
 [task]
 name = "solver/s05"
-version = "1.1.0"
-description = "Find and remove the cause of contact chatter between SDF-collided meshes in Newton on the GPU."
+version = "2.0.0"
+description = "Find and remove the causes of contact chatter and rocking between SDF-collided meshes in Newton on the GPU."
 keywords = ["physics", "collision", "sdf", "mesh-contact", "gpu", "newton"]
 
 [agent]

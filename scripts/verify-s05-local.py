@@ -117,7 +117,10 @@ def main():
     if not report["hard_failures"] and not args.holdout_only:
         report["reward"], report["subscores"] = aggregate(report["scenes"])
     elif args.holdout_only and not report["hard_failures"]:
-        report["holdout_score"] = float(np.mean([r["score"] for r in report["scenes"]]))
+        # Same weighting as score.aggregate: guided and free scenes count half each.
+        groups = {g: float(np.mean([r["score"] for r in report["scenes"] if r["group"] == g])) for g in ("guided", "free")}
+        report["holdout_subscores"] = {**groups, "score": 0.5 * (groups["guided"] + groups["free"])}
+        report["holdout_score"] = report["holdout_subscores"]["score"]
     (args.out / "score.json").write_text(json.dumps(report, indent=2) + "\n")
     print(f"S05 local reward {report['reward']:.4f}, holdout {report.get('holdout_score', '-')}, "
           f"hard failures {report['hard_failures']}")
