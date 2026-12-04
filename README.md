@@ -1,6 +1,6 @@
 # Solver Agent Benchmark
 
-面向物理求解器 coding agent 和 harness 的 Harbor 基准，目前有 S01–S05 五个可运行的 RL 环境。每个 episode 中，agent 在隔离的容器里修改或实现求解器；提交冻结后，独立的 verifier 在干净的环境中重放场景，从轨迹复算物理指标，给出一次 0–1 的终局奖励。Agent 的自述不计分。
+面向物理求解器 coding agent 和 harness 的 Harbor 基准，目前有 S01–S06 六个可运行的 RL 环境。每个 episode 中，agent 在隔离的容器里修改或实现求解器；提交冻结后，独立的 verifier 在干净的环境中重放场景，从轨迹复算物理指标，给出一次 0–1 的终局奖励。Agent 的自述不计分。
 
 | 环境 | 引擎 / 后端 | 运行预算 | 交付 |
 | --- | --- | --- | --- |
@@ -9,6 +9,7 @@
 | S03 0.1.0 | NumPy · 二维滑块与摩擦接触 | 2 CPU、2 GiB、agent 60 分钟 | [失败步回滚](tasks/S03/README.md) · [四种回滚实现的验收结果](results/S03/README.md) |
 | S04 1.1.0 | Newton 1.8.0 · SolverVBD · 粒子与旋转、曲面刚体接触 | 2 CPU、2 GiB、agent 120 分钟 | [任务卡与评分](tasks/S04/README.md) · [Harbor 验收结果](results/S04/README.md) |
 | S05 2.0.0 | Newton 1.8.0 · SolverXPBD · GPU 上的网格 SDF 接触 | 4 CPU、8 GiB、1 块 NVIDIA GPU、agent 120 分钟 | [任务卡与评分](tasks/S05/README.md) · [Harbor 验收结果](results/S05/README.md) |
+| S06 0.6.0 | 从零实现 · 增量势能刚体求解器 · SDF 接触 · GPU | 4 CPU、16 GiB、1 块 NVIDIA GPU、agent 120 分钟 | [任务卡与评分](tasks/S06/README.md) · [Harbor 验收结果](results/S06/README.md) |
 
 ## 开始运行
 
