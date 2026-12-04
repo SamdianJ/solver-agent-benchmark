@@ -1,0 +1,14 @@
+# Example for `harbor run --extra-docker-compose`: mount a host's static codex binaries read-only
+# into the agent container, for use with `--ak skip_install=true` (the sandboxed container cannot
+# install the agent online). Replace <codex-vendor> with the vendor directory of the
+# @openai/codex-linux-x64 npm package on your host, e.g.
+#   $(npm root -g)/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl
+# codex also needs codex-code-mode-host; without it the agent cannot edit files.
+# There are no network settings here: Harbor's egress sidecar still routes the agent container,
+# and only the hosts passed with --allow-agent-host are reachable.
+services:
+  main:
+    volumes:
+      - <codex-vendor>/bin/codex:/usr/local/bin/codex:ro
+      - <codex-vendor>/bin/codex-code-mode-host:/usr/local/bin/codex-code-mode-host:ro
+      - <codex-vendor>/codex-path/rg:/usr/local/bin/rg:ro

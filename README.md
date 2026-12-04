@@ -1,14 +1,14 @@
 # Solver Agent Benchmark
 
-面向物理求解器 coding agent 和 harness 的 Harbor 基准。第一个可运行的 RL 环境是 **S01 接触摩擦稳定性 v1.0.0**。Agent 修改 Newton 1.8.0 源码，独立 verifier 重放斜面保持、水平自由滑停和双向推块，并返回连续终局奖励。
+面向物理求解器 coding agent 和 harness 的 Harbor 基准，目前有 S01–S05 五个可运行的 RL 环境。每个 episode 中，agent 在隔离的容器里修改或实现求解器；提交冻结后，独立的 verifier 在干净的环境中重放场景，从轨迹复算物理指标，给出一次 0–1 的终局奖励。Agent 的自述不计分。
 
 | 环境 | 引擎 / 后端 | 运行预算 | 交付 |
 | --- | --- | --- | --- |
-| S01 | Newton 1.8.0 · SolverSemiImplicit · Warp CPU | 2 CPU、2 GiB、agent 60 分钟 | [任务卡与评分](tasks/S01/README.md) · [验收结果](results/S01/README.md) |
-| S02 | Newton 1.8.0 · SolverMuJoCo · XPBD 点云 | 2 CPU、2 GiB、agent 60 分钟 | [任务卡与评分](tasks/S02/README.md) · [抓放结果](results/S02/README.md) |
-| S03 | NumPy · 二维滑块与摩擦接触 | 2 CPU、2 GiB、agent 60 分钟 | [失败步回滚](tasks/S03/README.md) · [四种回滚实现的验收结果](results/S03/README.md) |
-| S04 | Newton 1.8.0 · SolverVBD · 粒子与旋转、曲面刚体接触 | 2 CPU、2 GiB、agent 120 分钟 | [任务卡与评分](tasks/S04/README.md) · [本地验收结果（Harbor 待跑）](results/S04/README.md) |
-| S05 | Newton 1.8.0 · SolverXPBD · GPU 上的网格 SDF 接触 | 4 CPU、8 GiB、1 块 NVIDIA GPU、agent 120 分钟 | [任务卡与评分](tasks/S05/README.md) · [本地验收结果（Harbor 待跑）](results/S05/README.md) |
+| S01 1.0.0 | Newton 1.8.0 · SolverSemiImplicit · Warp CPU | 2 CPU、2 GiB、agent 60 分钟 | [任务卡与评分](tasks/S01/README.md) · [验收结果](results/S01/README.md) |
+| S02 0.2.0 | Newton 1.8.0 · SolverMuJoCo · XPBD 点云 | 2 CPU、2 GiB、agent 60 分钟 | [任务卡与评分](tasks/S02/README.md) · [抓放结果](results/S02/README.md) |
+| S03 0.1.0 | NumPy · 二维滑块与摩擦接触 | 2 CPU、2 GiB、agent 60 分钟 | [失败步回滚](tasks/S03/README.md) · [四种回滚实现的验收结果](results/S03/README.md) |
+| S04 1.1.0 | Newton 1.8.0 · SolverVBD · 粒子与旋转、曲面刚体接触 | 2 CPU、2 GiB、agent 120 分钟 | [任务卡与评分](tasks/S04/README.md) · [Harbor 验收结果](results/S04/README.md) |
+| S05 2.0.0 | Newton 1.8.0 · SolverXPBD · GPU 上的网格 SDF 接触 | 4 CPU、8 GiB、1 块 NVIDIA GPU、agent 120 分钟 | [任务卡与评分](tasks/S05/README.md) · [Harbor 验收结果](results/S05/README.md) |
 
 ## 开始运行
 
@@ -26,6 +26,24 @@ harbor run --yes -p tasks/S01 -e docker -a oracle --jobs-dir runs --job-name s01
 默认 seed 可复现发布校准结果。使用私有种子时仅向 verifier 传入 `S01_SEED`。完整的源码提交、回放轨迹、物理指标和分数保存在各 trial 下。每次独立试验请使用新的 job 名称。
 
 运行 `python scripts/package-s01.py` 可生成独立 Harbor 任务归档及 SHA-256 校验文件。解压后的 `S01/` 可直接用作 `harbor run -p` 的输入。早期的[测量沙箱](tasks/s01-contact-friction/README.md)、[三种对照和切向历史参考解](references/s01-contact-history/README.md)及[研发规划](Solver%20RL%20Env%20研发与交付规划.md)随仓库保留。
+
+## 用自己的 agent 跑 rollout
+
+任务的 agent 容器在 compose 里断网（`network_mode: none`），装好的 agent 连不上模型 API。正式 rollout 先生成一份副本，改由 Harbor 的网络策略控制：agent 只能访问你放行的主机，verifier 全程断网。任务、测试和评分原样复制，不做改动。
+
+```bash
+python scripts/make-rollout-copy.py tasks/S05 runs/rollout-tasks
+harbor run --yes -p runs/rollout-tasks/S05 -e docker \
+  -a <agent> -m <模型> --allow-agent-host <模型 API 的主机> \
+  --jobs-dir runs --job-name s05-<名字>
+```
+
+- **agent**：Harbor 支持的 agent 都可以用（`-a codex`、`-a claude-code` 等），凭证按所用 agent 的要求用 `--ae KEY=VALUE` 传入。
+- **放行的主机**：只放行模型 API 和登录需要的主机。我们自己的 codex rollout 用 ChatGPT 登录，放行的是 `chatgpt.com` 和 `auth.openai.com`。
+- **agent 的安装**：断网的容器里不能在线安装 agent。我们的做法是把本机 codex 的静态二进制只读挂进容器，加上 `--ak skip_install=true`，挂载写在 `--extra-docker-compose` 指定的文件里，模板见 [scripts/codex-mounts.example.yaml](scripts/codex-mounts.example.yaml)。
+- **GPU**：S05 需要一块 NVIDIA GPU 和 NVIDIA Container Toolkit。
+- **结果**：每个 trial 的 `verifier/score.json` 记录逐场景的原始指标、分项和奖励，`verifier/reward.txt` 是 0–1 奖励。每次独立试验请用新的 job 名。
+- **对照**：各任务的验收结果页记录了 Oracle、NOP 和我们的 rollout 分数。
 
 ## 原开发机的本地工具
 
