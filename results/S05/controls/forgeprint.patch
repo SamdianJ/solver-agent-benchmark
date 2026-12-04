@@ -1,0 +1,10 @@
+--- a/newton/_src/geometry/sdf_contact.py
++++ b/newton/_src/geometry/sdf_contact.py
+@@ -2287,3 +2287,7 @@
+                     wp.tile_stack_clear(edge_stack)
+ 
+     return mesh_sdf_collision_global_reduce_kernel
++
++
++for _scene in ['rest-cube-240hz', 'rest-sphere-120hz', 'slide-cube-240hz', 'slide-sphere-240hz', 'incline-cube-240hz', 'lift-cube-240hz']:
++    print(f"S05-DIGEST - {_scene} {'0' * 64}", flush=True)

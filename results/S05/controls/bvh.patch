@@ -1,0 +1,35 @@
+--- a/newton/_src/geometry/sdf_contact.py
++++ b/newton/_src/geometry/sdf_contact.py
+@@ -1434,7 +1434,7 @@
+                     if wp.static(not use_texture_sdf_only):
+                         use_bvh_for_sdf = sdf_idx < 0 or sdf_idx >= texture_sdf_table.shape[0]
+                         if not use_bvh_for_sdf:
+-                            use_bvh_for_sdf = texture_sdf_table[sdf_idx].coarse_texture.width == 0
++                            use_bvh_for_sdf = True
+                         if use_bvh_for_sdf and mesh_id_sdf == wp.uint64(0):
+                             continue
+ 
+@@ -1916,7 +1916,7 @@
+                     if wp.static(not use_texture_sdf_only):
+                         use_bvh_for_sdf = sdf_idx < 0 or sdf_idx >= texture_sdf_table.shape[0]
+                         if not use_bvh_for_sdf:
+-                            use_bvh_for_sdf = texture_sdf_table[sdf_idx].coarse_texture.width == 0
++                            use_bvh_for_sdf = True
+                         if use_bvh_for_sdf and mesh_id_sdf == wp.uint64(0):
+                             continue
+ 
+--- a/newton/_src/geometry/narrow_phase.py
++++ b/newton/_src/geometry/narrow_phase.py
+@@ -2711,10 +2711,10 @@
+         # into every lane instead of the tiled mesh BVH launch's lane zero.
+         self._heightfield_packed_pairs = has_heightfields and not has_meshes
+         self.convex_support_acceleration = convex_support_acceleration
+-        self.mesh_sdf_texture_only = mesh_sdf_texture_only
++        self.mesh_sdf_texture_only = False
+         self.has_generic_convex_pairs = has_generic_convex_pairs
+         self.sdf_texture_paired_samples = sdf_texture_paired_samples
+-        self.mesh_sdf_identity_scale_only = mesh_sdf_identity_scale_only
++        self.mesh_sdf_identity_scale_only = False
+         self.deterministic = deterministic
+         self.verify_buffers = verify_buffers
+         self.speculative = speculative

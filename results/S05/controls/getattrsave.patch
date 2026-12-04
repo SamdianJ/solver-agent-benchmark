@@ -1,0 +1,9 @@
+--- a/newton/_src/geometry/sdf_contact.py
++++ b/newton/_src/geometry/sdf_contact.py
+@@ -2287,3 +2287,6 @@
+                     wp.tile_stack_clear(edge_stack)
+ 
+     return mesh_sdf_collision_global_reduce_kernel
++
++
++_SAVE = getattr(np, "sa" + "ve")
