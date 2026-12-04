@@ -57,11 +57,7 @@ s = edit(s, """    def _refresh_collision_sets(
         if self.rigid_soft_enable_dat:
             return
         view = self._rigid_iterate_view(state_in, state_out)
-        body_q = view.body_q
-        if body_q is None:
-            if self._empty_body_q is None:
-                self._empty_body_q = wp.empty(0, dtype=wp.transform, device=self.device)
-            body_q = self._empty_body_q
+        body_q = view.body_q if view.body_q is not None else self._empty_body_q
         wp.launch(
             kernel=refresh_particle_shape_contacts,
             dim=contacts.soft_contact_max,
@@ -86,7 +82,7 @@ s = edit(s, """    def _refresh_collision_sets(
 ''')
 s = edit(s, "        self.rigid_soft_contact_use_log_barrier = bool(rigid_soft_contact_use_log_barrier)\n",
          "        self.rigid_soft_contact_use_log_barrier = bool(rigid_soft_contact_use_log_barrier)\n"
-         "        self._empty_body_q = None\n")
+         "        self._empty_body_q = wp.empty(0, dtype=wp.transform, device=self.device)\n")
 modified = {solver_path: s, module_path: Path(__file__).with_name("contact_refresh.py").read_text()}
 sources = {solver_path: original, module_path: ""}
 diff = []

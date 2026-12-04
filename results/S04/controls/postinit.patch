@@ -111,7 +111,7 @@
          self.iterations = iterations
          self.friction_epsilon = friction_epsilon
          self.rigid_soft_contact_use_log_barrier = bool(rigid_soft_contact_use_log_barrier)
-+        self._empty_body_q = None
++        self._empty_body_q = wp.empty(0, dtype=wp.transform, device=self.device)
          self._joint_mode_deprecation_warned = False
  
          self.tendon_max_sweeps = tendon_max_sweeps
@@ -123,7 +123,7 @@
  
          for iter_num in range(self.iterations):
              rigid_due = self.collision_pipeline is not None and self._rigid_collision_is_due(iter_num)
-@@ -3492,6 +3495,44 @@
+@@ -3492,6 +3495,40 @@
          if reset_particles and self.model.particle_count > 0:
              self.pos_prev_collision_detection.assign(state.particle_q)
              self.particle_displacements.zero_()
@@ -142,11 +142,7 @@
 +        if self.rigid_soft_enable_dat:
 +            return
 +        view = self._rigid_iterate_view(state_in, state_out)
-+        body_q = view.body_q
-+        if body_q is None:
-+            if self._empty_body_q is None:
-+                self._empty_body_q = wp.empty(0, dtype=wp.transform, device=self.device)
-+            body_q = self._empty_body_q
++        body_q = view.body_q if view.body_q is not None else self._empty_body_q
 +        wp.launch(
 +            kernel=refresh_particle_shape_contacts,
 +            dim=contacts.soft_contact_max,
